@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff6b35'/%3E%3Ctext x='50' y='64' font-size='42' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23140b06'%3EDR%3C/text%3E%3C/svg%3E">
+<title>Portfolio — strony internetowe dla firm | Danil Russkikh</title>
+<meta name="author" content="Danil Russkikh">
+<link rel="alternate" hreflang="ru" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="pl" href="pl/">
+<meta name="description" content="Szybkie, responsywne strony internetowe dla firm w 2–3 dni: strony sprzedażowe, katalogi, rezerwacje online i boty Telegram. Czysty kod, bez kreatorów stron.">
+<meta property="og:title" content="Portfolio — strony internetowe dla firm">
+<meta property="og:description" content="Strony sprzedażowe w 2–3 dni: dostawa jedzenia, rzemieślnicza piekarnia, dashboard sprzedaży.">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="Danil Russkikh">
+<meta property="og:image" content="shots-pl/og-cover.jpg">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-2: #111419;
+    --panel: #151a21;
+    --line: #232b35;
+    --text: #e9eef5;
+    --muted: #94a3b3;
+    --accent: #ff6b35;
+    --accent-2: #ffb35a;
+    --radius: 18px;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: radial-gradient(1200px 600px at 85% -10%, #1d2230 0%, transparent 60%),
+                radial-gradient(900px 480px at 0% 20%, #1a1410 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap, .card, .card-body, .card-media, section, .services, .steps, .contact, .qa, table { min-width: 0; }
+  .card-body p, .card-body h3, .card-body .meta, .contact-card p, .step span, .service p { overflow-wrap: anywhere; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(11,13,16,.72); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; }
+  .logo-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #140b06; font-family: var(--mono); font-size: 14px; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+  .logo span small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .bar-right .btn-primary { white-space: nowrap; }
+  .lang-switch { position: relative; }
+  .lang-trigger { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; cursor: pointer; }
+  .lang-current { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-globe { flex: none; }
+  .lang-trigger .caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; transition: transform .2s; }
+  .lang-switch.open .lang-trigger .caret { transform: rotate(180deg); }
+  .lang-trigger:hover { border-color: #3a4656; }
+  .lang-trigger:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 176px; max-height: 360px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 18px 44px rgba(0,0,0,.45); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .16s, transform .16s, visibility .16s; z-index: 40; }
+  .lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .lang-menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600; }
+  .lang-menu a:hover { background: var(--bg-2); }
+  .lang-menu a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+  .lang-menu a[aria-current="page"] { color: var(--accent-2); }
+  .lang-menu .code { font-weight: 800; letter-spacing: .05em; font-size: 11px; color: var(--muted); }
+  .lang-menu a[aria-current="page"] .code { color: var(--accent-2); }
+  @media (max-width: 640px) {
+    .lang-trigger { padding: 7px 10px; }
+  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #ff8a4c); color: #140b06; box-shadow: 0 10px 26px rgba(255,107,53,.25); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: var(--bg-2); }
+  .btn-ghost:hover { border-color: #3a4656; }
+
+  /* hero */
+  .hero { padding: 76px 0 44px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+  h1 { margin: 20px 0 16px; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; max-width: 900px; }
+  h1 em { font-style: normal; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { max-width: 720px; color: var(--muted); font-size: 17px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+  .stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 58px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; }
+  .section-head p { color: var(--muted); max-width: 520px; }
+
+  /* projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .filter { appearance: none; font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px; transition: color .2s, border-color .2s, background .2s, box-shadow .2s; }
+  .filter:hover { color: var(--text); border-color: #3a4656; }
+  .filter.is-active { color: #140b06; border-color: transparent; background: linear-gradient(135deg, var(--accent), #ff8a4c); box-shadow: 0 8px 20px rgba(255,107,53,.22); }
+  .filter:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .cards { display: grid; gap: 22px; }
+  .card[hidden] { display: none; }
+  .card { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .card-media { position: relative; min-height: 340px; background: radial-gradient(120% 90% at 50% 0%, #1a2029 0%, #0e1218 70%); display: block; overflow: hidden; }
+  .card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top center; }
+  .card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(11,13,16,.55)); pointer-events: none; }
+  .card-media .tag { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(11,13,16,.75); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+  .card-body { padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .card-body h3 { font-size: 21px; letter-spacing: -.01em; }
+  .card-body .meta { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+  .card-body p { color: #c3cedb; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+  .chip { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--bg); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .card-links .btn { padding: 9px 15px; font-size: 13px; }
+  .result { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--accent-2); font-weight: 700; }
+  .block { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; border-left: 2px solid var(--line); background: rgba(255,255,255,.02); }
+  .block b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .block p { font-size: 13.8px; color: #c3cedb; }
+  .block.task { border-left-color: #6b7a8f; }
+  .block.did { border-left-color: #3f8cff; }
+  .block.sell { border-left-color: var(--accent); }
+  .block.sell p { color: var(--accent-2); font-weight: 600; }
+
+  /* reviews */
+  .reviews { display: grid; gap: 16px; }
+  .review-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 32px 26px; overflow: hidden; }
+  .review-card::before { content: "\201C"; position: absolute; top: -14px; left: 16px; font-size: 96px; line-height: 1; color: var(--accent); opacity: .28; pointer-events: none; font-family: Georgia, serif; }
+  .review-card blockquote { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text); }
+  .review-card figcaption { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .review-card figcaption b { color: var(--text); font-weight: 700; }
+
+  /* services */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .service { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .service .n { font-family: var(--mono); color: var(--accent); font-size: 12px; }
+  .service h3 { margin: 10px 0 8px; font-size: 18px; }
+  .service p { color: var(--muted); font-size: 14px; }
+  .service ul { margin-top: 12px; padding-left: 18px; color: #c3cedb; font-size: 13.5px; }
+  .service li { margin-bottom: 4px; }
+
+  /* benefits */
+  .benefits { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .benefit { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; }
+  .benefit h3 { font-size: 18px; margin-bottom: 8px; }
+  .benefit h3 b { color: var(--accent-2); }
+  .benefit p { color: var(--muted); font-size: 14px; }
+
+  /* process + prices */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; counter-reset: step; }
+  .step { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 20px; position: relative; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: var(--mono); font-size: 12px; color: var(--accent); display: block; margin-bottom: 8px; }
+  .step b { display: block; margin-bottom: 6px; }
+  .step span { color: var(--muted); font-size: 13.5px; }
+
+  .price-table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); }
+  .price-table th, .price-table td { padding: 15px 18px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .price-table th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #0f1319; }
+  .price-table tr:last-child td { border-bottom: 0; }
+  .price-table td.price { font-weight: 800; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-scroll .price-table { min-width: 456px; }
+
+  /* calculator */
+  .calc { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .calc h2 { margin-bottom: 6px; }
+  .calc .calc-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .calc-group { margin-bottom: 22px; }
+  .calc-group > b { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .calc-options { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .calc-option { position: relative; display: flex; }
+  .calc-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .calc-option label { display: block; flex: 1; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); cursor: pointer; transition: border-color .2s, background .2s; }
+  .calc-option label b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .calc-option label span { color: var(--muted); font-size: 12.5px; }
+  .calc-option input:checked + label { border-color: var(--accent); background: rgba(255,107,53,.08); }
+  .calc-option input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .calc-checks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .calc-check { position: relative; }
+  .calc-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .calc-check label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); cursor: pointer; font-size: 13.5px; transition: border-color .2s, background .2s; }
+  .calc-check label::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg); transition: background .2s, border-color .2s; }
+  .calc-check label .t { flex: 1; }
+  .calc-check label .p { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .calc-check input:checked + label { border-color: var(--accent); background: rgba(255,107,53,.08); }
+  .calc-check input:checked + label::before { background: var(--accent); border-color: var(--accent); }
+  .calc-check input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .calc-check input:disabled + label { cursor: not-allowed; }
+  .calc-check.is-included label { border-style: dashed; border-color: var(--accent); background: rgba(255,107,53,.05); }
+  .calc-check.is-included label::before { opacity: .45; }
+  .calc-check.is-included label .t { color: var(--muted); }
+  .calc-check.is-included label .p { color: var(--accent-2); font-weight: 700; }
+  .calc-hint { display: none; margin-top: 10px; font-size: 12.5px; color: var(--accent-2); }
+  .calc-hint.is-visible { display: block; }
+  .calc-total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .calc-total b { font-size: 15px; color: var(--muted); }
+  .calc-total .sum { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .calc-status { display: none; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); color: var(--accent-2); font-size: 13px; }
+  .calc-status.is-visible { display: block; }
+
+  /* contacts */
+  .contact { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px; align-items: stretch; }
+  .contact-card { background: linear-gradient(160deg, #171c24, #0f1217); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .contact-card h2 { margin-bottom: 12px; }
+  .contact-card p { color: var(--muted); margin-bottom: 22px; }
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-list a, .contact-list span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+  .contact-list a:hover { border-color: #3a4656; }
+  .contact-list small { color: var(--muted); }
+  .contact-card p.contact-status { display: none; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); color: var(--accent-2); font-size: 13px; }
+  .contact-card p.contact-status.is-visible { display: block; }
+  .qa { display: flex; flex-direction: column; gap: 14px; }
+  .qa details { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .qa summary { cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .qa p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+
+  @media (max-width: 1100px) {
+    nav { gap: 15px; }
+  }
+  @media (max-width: 960px) {
+    .card { grid-template-columns: 1fr; }
+    .card-media { min-height: 0; aspect-ratio: 6 / 5; }
+    .card-media img { object-position: top center; }
+    .services, .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .contact { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    nav { display: none; }
+    .bar-right .btn-primary { padding: 10px 14px; font-size: 13px; white-space: nowrap; }
+    .benefits { grid-template-columns: 1fr; }
+    .calc-options { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .calc-checks { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .services, .steps, .stats { grid-template-columns: 1fr; }
+    .hero { padding-top: 48px; }
+    .calc-options { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .bar-right .btn-primary { display: none; }
+  }
+  @media (max-width: 480px) {
+    .logo span small { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" style="text-decoration:none">
+      <span class="logo-mark">DR</span>
+      <span>Danil Russkikh<span><small>STRONY INTERNETOWE I AUTOMATYZACJA</small></span></span>
+    </a>
+    <nav>
+      <a href="#works">Realizacje</a>
+      <a href="#reviews">Opinie</a>
+      <a href="#services">Usługi</a>
+      <a href="#prices">Cennik</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+    <div class="bar-right">
+      <div class="lang-switch">
+        <button type="button" class="lang-trigger" aria-expanded="false" aria-controls="lang-menu" aria-label="Język strony">
+          <span class="lang-current"><svg class="lang-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> PL</span><span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="lang-menu" id="lang-menu">
+          <li><a href="./" hreflang="ru" lang="ru"><span>Rosyjski</span><span class="code">RU</span></a></li>
+          <li><a href="en/" hreflang="en" lang="en"><span>English</span><span class="code">EN</span></a></li>
+          <li><a href="pl/" hreflang="pl" lang="pl" aria-current="page"><span>Polski</span><span class="code">PL</span></a></li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="https://t.me/FireShafi?text=Cze%C5%9B%C4%87%21%20Widzia%C5%82em%20Twoje%20portfolio%20i%20chcia%C5%82bym%20porozmawia%C4%87%20o%20stronie%20internetowej%20dla%20mojej%20firmy." target="_blank" rel="noopener">Porozmawiajmy o projekcie</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">● Landing page w 2–3 dni · pod klucz</span>
+      <h1>Strony internetowe dla firm, które <em>zdobywają zapytania</em>, a nie tylko komplementy</h1>
+      <p class="lead">Buduję szybkie, responsywne strony sprzedażowe, katalogi, rezerwacje online i boty Telegram dla firm. Czysty kod, bez kreatorów stron, gotowe do startu w kilka dni.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/FireShafi?text=Cze%C5%9B%C4%87%21%20Widzia%C5%82em%20Twoje%20portfolio%20i%20chcia%C5%82bym%20porozmawia%C4%87%20o%20stronie%20internetowej%20dla%20mojej%20firmy." target="_blank" rel="noopener">Zacznijmy projekt →</a>
+        <a class="btn btn-ghost" href="#works">Zobacz realizacje</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>11</b><span>projektów w portfolio</span></div>
+        <div class="stat"><b>2–3 dni</b><span>średni czas realizacji strony</span></div>
+        <div class="stat"><b>100%</b><span>responsywność na każdym ekranie</span></div>
+        <div class="stat"><b>0 zł</b><span>hosting i SSL w cenie</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Realizacje</h2>
+          <p>Jedenaście projektów: studio detailingu premium z aplikacją Telegram, myjnia samochodowa, butik odzieżowy, dostawa jedzenia, piekarnia, barbershop, centrum detailingu, warsztat samochodowy, serwis naprawy konsol i padów Gamer Help, portfolio kierownika projektów IT i dashboard sprzedaży. Kliknij kartę, aby otworzyć działającą stronę — nie zrzut ekranu.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filtruj projekty według branży">
+        <button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">Wszystkie</button>
+        <button type="button" class="filter" data-filter="auto" role="tab" aria-selected="false">Motoryzacja</button>
+        <button type="button" class="filter" data-filter="food" role="tab" aria-selected="false">Gastronomia i dostawa</button>
+        <button type="button" class="filter" data-filter="shops" role="tab" aria-selected="false">Handel i usługi</button>
+        <button type="button" class="filter" data-filter="it" role="tab" aria-selected="false">IT i oprogramowanie</button>
+      </div>
+
+      <div class="cards">
+
+        <article class="card" data-category="auto it">
+          <a class="card-media" href="./cases-pl/apex-detailing/" target="_blank" rel="noopener">
+            <span class="tag">Detailing i Mini App · usługa premium</span>
+            <img src="shots-pl/apex-detailing.webp" alt="APEX DETAILING — studio detailingu i aplikacja Telegram" loading="eager" fetchpriority="high" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>APEX DETAILING — studio detailingu + aplikacja Telegram</h3>
+            <div class="meta">aplikacja webowa / Mini App · React / Tailwind / Python FastAPI</div>
+            <div class="block task"><b>Wyzwanie</b><p>Studio detailingu potrzebowało strony premium i aplikacji w Telegramie, w której klient wyceni pakiet według typu nadwozia, sprawdzi bonusy i zarezerwuje wolne stanowisko bez ciągłego pisania.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Interaktywny konfigurator usług, który przelicza cenę i czas według typu nadwozia, aplikację Telegram z bonusem powitalnym i programem poleceń oraz bezpieczny panel właściciela (/admin) ze statystykami i zarządzaniem cennikiem.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Kompletna usługa pod klucz w ciemnej, premium stylistyce — klient składa pakiet i rezerwuje termin w jednym procesie.</p></div>
+            <div class="chips">
+              <span class="chip">Konfigurator auta</span><span class="chip">Mini App w Telegramie</span><span class="chip">Bonusy i polecenia</span><span class="chip">Panel administratora</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/apex-detailing/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="auto">
+          <a class="card-media" href="./cases-pl/covin/" target="_blank" rel="noopener">
+            <span class="tag">Myjnia i detailing samochodowy · Warszawa</span>
+            <img src="shots-pl/covin.webp" alt="COVIN — sieć myjni i studia detailingu, strona główna" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>COVIN</h3>
+            <div class="meta">wiele podstron / kalkulator cen · HTML5 / CSS3 / Vanilla JS</div>
+            <p>Strona sieci myjni i detailingu (3 lokalizacje): kalkulator mycia z wyborem lokalizacji, typu nadwozia i dodatków, interaktywny suwak przed/po, aktualna dostępność stanowisk i szybka rezerwacja online.</p>
+            <div class="card-links" style="margin-top:auto">
+              <a class="btn btn-primary" href="./cases-pl/covin/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="shops">
+          <a class="card-media" href="./cases-pl/stilyagi/" target="_blank" rel="noopener">
+            <span class="tag">Butik odzieżowy · Warszawa</span>
+            <img src="shots-pl/stilyagi.webp" alt="Stilyagi — strona butiku odzieżowego, widok główny" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Stilyagi</h3>
+            <div class="meta">landing page · HTML5 / CSS3 / Vanilla JS</div>
+            <p>Zrobiłem stronę butiku w kolorach marki, z wyborem nominału karty podarunkowej. Odświeżyłem też okładkę, zdjęcie profilowe i menu społeczności. Projekt gotowy w jeden dzień.</p>
+            <div class="card-links" style="margin-top:auto">
+              <a class="btn btn-primary" href="./cases-pl/stilyagi/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="food">
+          <a class="card-media" href="./cases-pl/sushi/" target="_blank" rel="noopener">
+            <span class="tag">Dostawa jedzenia · projekt komercyjny</span>
+            <img src="shots-pl/sushi-sell.webp" alt="Sushi Sell — strona dostawy sushi, widok główny" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Sushi Sell — dostawa w 45 minut</h3>
+            <div class="meta">landing page e-commerce · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>W dostawie cena i czas decydują o zamówieniu, a menu w PDF jest nieczytelne na telefonie — klienci rezygnują, bo trzeba dzwonić.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Katalog zestawów z ceną na każdej karcie, koszyk z bieżącym podsumowaniem, wybór miasta i slider z promocją −30%.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Zamówienie w trzech kliknięciach, bez telefonu — klient sam składa zamówienie i widzi sumę.</p></div>
+            <div class="chips">
+              <span class="chip">Koszyk</span><span class="chip">Wybór miasta</span><span class="chip">Suwak promocji</span><span class="chip">Wersja mobilna</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/sushi/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="food">
+          <a class="card-media" href="./cases-pl/pekarnya/" target="_blank" rel="noopener">
+            <span class="tag">Piekarnia · lokalna firma</span>
+            <img src="shots-pl/pekarnya.webp" alt="Ziarno &amp; Karmel — strona rzemieślniczej piekarni, widok główny" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Ziarno &amp; Karmel — rzemieślnicza piekarnia</h3>
+            <div class="meta">landing page + katalog · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>Lokalna piekarnia chciała wyróżnić się na tle sieci: pokazać ręcznie wypiekany chleb i od razu jasno przedstawić cenę.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Katalog z podziałem na kategorie i cenami, koszyk z licznikiem na żywo oraz ciepła, rzemieślnicza identyfikacja z typografią vintage.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Klimat osiedlowej piekarni — zamówienie z domu, gdy bagietki w witrynie są jeszcze ciepłe.</p></div>
+            <div class="chips">
+              <span class="chip">Katalog</span><span class="chip">Koszyk</span><span class="chip">Identyfikacja marki</span><span class="chip">Animacje</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/pekarnya/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="shops">
+          <a class="card-media" href="./cases-pl/barbershop/" target="_blank" rel="noopener">
+            <span class="tag">Barbershop · Warszawa</span>
+            <img src="shots-pl/barbershop.webp" alt="STAY SHARP — strona barbershopu, widok główny" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>STAY SHARP — barbershop w centrum miasta</h3>
+            <div class="meta">landing page + rezerwacja · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>Barbershop tracił czas na odpowiedzi o ceny w komunikatorach i przez telefon przy każdej rezerwacji.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Cennik z ceną i czasem, karty barberów oraz formularz rezerwacji z walidacją telefonu i wyborem daty.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Ceny widoczne przed telefonem i rezerwacja bez pisania — zespół zajmuje się klientami na fotelu.</p></div>
+            <div class="chips">
+              <span class="chip">Cennik</span><span class="chip">Zespół</span><span class="chip">Formularz rezerwacji</span><span class="chip">Pasek przewijany</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/barbershop/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="auto">
+          <a class="card-media" href="./cases-pl/detailing/" target="_blank" rel="noopener">
+            <span class="tag">Detailing · Warszawa</span>
+            <img src="shots-pl/detailing.webp" alt="ZARYAD — strona studia detailingu, widok główny" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>ZARYAD — studio detailingu</h3>
+            <div class="meta">landing page promocyjny · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>Największą blokadą w studiu detailingu jest pytanie „ile kosztuje polerowanie?” — zanim klient dostanie odpowiedź, zdąży poszukać tańszej opcji.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Pakiety usług z cenami i czasem realizacji, galeria przed/po oraz formularz rezerwacji z wstępnie wybraną usługą.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Wybór pakietu z galerii „chcę to samo” — zapytanie przychodzi o konkretną usługę.</p></div>
+            <div class="chips">
+              <span class="chip">Pakiety usług</span><span class="chip">Galeria przed/po</span><span class="chip">Wstępny wybór usługi</span><span class="chip">Gradienty</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/detailing/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="auto">
+          <a class="card-media" href="./cases-pl/auto-serwis-krakow/" target="_blank" rel="noopener">
+            <span class="tag">Warsztat samochodowy · Kraków</span>
+            <img src="shots-pl/auto-serwis-krakow.webp" alt="AutoSerwis Kraków — strona warsztatu samochodowego z wyceną online, widok główny" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>AutoSerwis Kraków — warsztat samochodowy w Krakowie</h3>
+            <div class="meta">landing page + kalkulator online · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>Warsztat ma ocenę 4,9 w Google i ponad 140 opinii, ale zapytania przepadały przez „zadzwoń, powiemy cenę”.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Kalkulator kosztów w 15 sekund: marka + usługa → orientacyjna cena, pole telefonu i okno potwierdzenia. Dodatkowo przyciski WhatsApp i Telegram.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Natychmiastowa wycena zamiast telefonu: klient widzi kwotę i zostawia zapytanie.</p></div>
+            <div class="chips">
+              <span class="chip">Wycena online</span><span class="chip">Okna modalne</span><span class="chip">Walidacja</span><span class="chip">Ocena Google</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/auto-serwis-krakow/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="shops">
+          <a class="card-media" href="./cases-pl/gamer-help/" target="_blank" rel="noopener">
+            <span class="tag">Serwis · Warszawa</span>
+            <picture>
+              <source media="(max-width: 960px)" srcset="shots-pl/gamer-help-mobile.webp">
+              <img src="shots-pl/gamer-help.webp" alt="Strona serwisu Gamer Help — naprawa konsol i padów w Warszawie" loading="lazy" decoding="async">
+            </picture>
+          </a>
+          <div class="card-body">
+            <h3>Gamer Help — naprawa konsol i padów</h3>
+            <div class="meta">landing page + kalkulator · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>Serwis nie miał jednego cennika w mediach społecznościowych, a klienci codziennie zadawali te same pytania: „ile kosztuje czyszczenie PS5 albo wymiana gałek?”.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Strona z kalkulatorem w 15 sekund: PS5/PS4, Xbox, Switch, Steam Deck lub pad, usterka i sposób przekazania — na miejscu albo kurierem lub Paczkomatem InPost na terenie całej Polski. Treść zapytania wypełnia się automatycznie w WhatsAppie, ceny od 90 zł.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Wycena i termin zamiast serii wiadomości: klient zna cenę przed telefonem i wysyła gotowe zapytanie na WhatsAppie.</p></div>
+            <div class="chips">
+              <span class="chip">Kalkulator w 15 sekund</span><span class="chip">PS5 / Xbox / Switch</span><span class="chip">Zapytanie na WhatsAppie</span><span class="chip">Przejrzysty cennik</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/gamer-help/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="it">
+          <a class="card-media" href="./cases-pl/legaltech-pm/" target="_blank" rel="noopener">
+            <span class="tag">Portfolio · IT Project Manager</span>
+            <img src="shots-pl/legaltech-pm.webp" alt="Portfolio Aleksandra Kanatowa, IT Project Managera w LegalTech" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Aleksander Kanatow — IT PM, LegalTech</h3>
+            <div class="meta">portfolio osobiste · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Wyzwanie</b><p>Menedżer IT musiał udowodnić doświadczenie projektami — samo CV nie pokazuje głębi ani roli w zespole.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Katalog projektów: każda karta otwiera okno z wyzwaniem, rolą i rezultatem. Blok profilowy z metrykami — 7+ lat, 15+ produktów, 98% projektów dostarczonych na czas.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Portfolio w pięć minut zamiast dwustronicowego PDF — od razu widać, z kim rozmawiasz.</p></div>
+            <div class="chips">
+              <span class="chip">Katalog projektów</span><span class="chip">Karty z detalami</span><span class="chip">Metryki</span><span class="chip">Formularz kontaktowy</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/legaltech-pm/" target="_blank" rel="noopener">Otwórz stronę</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="it">
+          <a class="card-media" href="./cases-pl/dashboard/" target="_blank" rel="noopener">
+            <span class="tag">Analityka · zespół sprzedaży</span>
+            <img src="shots-pl/dashboard.webp" alt="Dashboard menedżera sprzedaży — dzienny plan" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Dashboard menedżera sprzedaży</h3>
+            <div class="meta">aplikacja webowa · HTML / CSS / JS + localStorage</div>
+            <div class="block task"><b>Wyzwanie</b><p>Menedżer prowadził konwersję i plan ręcznie w Excelu — nieaktualne dane i błędy w formułach.</p></div>
+            <div class="block did"><b>Co zbudowałem</b><p>Aplikacja jednostronicowa: wpisujesz telefony, spotkania i umowy; konwersja i postęp względem planu liczą się automatycznie i zapisują między wizytami.</p></div>
+            <div class="block sell"><b>Co sprzedaje</b><p>Liczby aktualizowane jednym kliknięciem zamiast formułek w arkuszu — menedżer widzi realizację planu na bieżąco.</p></div>
+            <div class="chips">
+              <span class="chip">Obliczanie metryk</span><span class="chip">localStorage</span><span class="chip">Pasek postępu</span><span class="chip">Ciemny motyw</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-pl/dashboard/" target="_blank" rel="noopener">Otwórz demo</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Opinie</h2>
+          <p>Co mówią klienci po starcie.</p>
+        </div>
+      </div>
+      <div class="reviews">
+        <figure class="review-card">
+          <blockquote>„Dziękuję bardzo! Wszystko udało się szybciej niż w ustalonym terminie. Jestem zachwycona efektem — i wdzięczna za tempo.”</blockquote>
+          <figcaption><b>Ewa</b>, właścicielka butiku Stilyagi</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Co robię</h2>
+          <p>Biorę na siebie to, czego firma naprawdę potrzebuje, i prowadzę projekt od pomysłu do działającej domeny.</p>
+        </div>
+      </div>
+      <div class="services">
+        <div class="service">
+          <span class="n">01</span>
+          <h3>Landing page gotowy do startu</h3>
+          <p>Jedna strona zbudowana pod konwersję: mocny pierwszy ekran, jasne korzyści, dowody społeczne i formularz zapytania.</p>
+          <ul><li>Design dopasowany do branży</li><li>Formularz → Telegram / e-mail</li><li>Responsywna i szybka</li></ul>
+        </div>
+        <div class="service">
+          <span class="n">02</span>
+          <h3>Poprawki i wydajność</h3>
+          <p>Naprawiam istniejącą stronę: układ, wersję mobilną, szybkość ładowania, formularz kontaktowy.</p>
+          <ul><li>Audyt: co jest zepsute</li><li>Lista priorytetów w ciągu dnia</li><li>Poprawki, które nie psują designu</li></ul>
+        </div>
+        <div class="service">
+          <span class="n">03</span>
+          <h3>Mini-narzędzia i dashboardy</h3>
+          <p>Analityka, kalkulatory i narzędzia wewnętrzne — rzeczy, które oszczędzają zespołowi godziny.</p>
+          <ul><li>Obliczanie metryk</li><li>Zapis w przeglądarce (localStorage)</li><li>Dashboardy w ciemnym motywie</li></ul>
+        </div>
+        <div class="service">
+          <span class="n">04</span>
+          <h3>Boty Telegram do zapytań</h3>
+          <p>Bot, który przyjmuje zamówienia, zapisuje klientów i wysyła natychmiastowe powiadomienia — zintegrowany ze stroną lub samodzielny.</p>
+          <ul><li>Zapytania i zamówienia 24/7</li><li>Natychmiastowe powiadomienia dla właściciela w Telegramie</li><li>Promocje i przypomnienia dla bazy klientów</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>Jak pracujemy</h2><p>Prosto i bez biurokracji — cztery kroki.</p></div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>Brief</b><span>15 minut w komunikatorze (Telegram lub e-mail): zadanie, referencje i budżet.</span></div>
+        <div class="step"><b>Prototyp</b><span>Struktura strony i pierwszy ekran w ciągu jednego dnia.</span></div>
+        <div class="step"><b>Budowa</b><span>Kod, treści, testy na telefonie i komputerze.</span></div>
+        <div class="step"><b>Start</b><span>Domena, hosting i przekazanie wszystkich plików.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Dlaczego własna strona bije kreator stron</h2>
+          <p>Trzy powody, dla których strona napisana ręcznie na Twoim hostingu pracuje dla Ciebie — a nie przeciwko Tobie.</p>
+        </div>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <h3><b>0 zł</b> miesięcznie</h3>
+          <p>Płacisz raz za realizację. Bez abonamentu na platformę, jak w typowych kreatorach stron.</p>
+        </div>
+        <div class="benefit">
+          <h3>Zapytania prosto na telefon</h3>
+          <p>Klient wysyła dane, a sekundę później dostajesz powiadomienie w Telegramie.</p>
+        </div>
+        <div class="benefit">
+          <h3>Szybko na 4G</h3>
+          <p>Czysty kod bez zbędnych skryptów: strona otwiera się natychmiast nawet na słabym łączu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>Orientacyjny cennik</h2><p>Dokładną cenę i termin ustalamy przed startem — bez ukrytych dopłat.</p></div>
+      </div>
+      <div class="calc">
+        <h2>Szybka wycena kosztów</h2>
+        <p class="calc-sub">Zaznacz jeden lub więcej typów projektu oraz dodatki — suma aktualizuje się od razu. To orientacyjna wycena; stałą cenę potwierdzę po briefie.</p>
+
+        <div class="calc-group">
+          <b>Typ projektu</b>
+          <div class="calc-options" role="group" aria-label="Typ projektu">
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-mini" value="490">
+              <label for="calc-mini"><b>Mini landing page</b><span>1 ekran + formularz zapytania · od 490 zł</span></label>
+            </div>
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-landing" value="1390" checked>
+              <label for="calc-landing"><b>Landing page gotowy do startu</b><span>5–8 sekcji + responsywność · od 1 390 zł</span></label>
+            </div>
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-catalog" value="2290">
+              <label for="calc-catalog"><b>Strona wizytówka / katalog</b><span>3–5 podstron · od 2 290 zł</span></label>
+            </div>
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-bot" value="590">
+              <label for="calc-bot"><b>Bot Telegram do zapytań</b><span>zapytania + powiadomienia · od 590 zł</span></label>
+            </div>
+          </div>
+          <span class="calc-hint" id="calc-hint" role="status" aria-live="polite">Wybierz co najmniej jeden typ projektu</span>
+        </div>
+
+        <div class="calc-group">
+          <b>Dodatkowe opcje</b>
+          <div class="calc-checks">
+            <div class="calc-check">
+              <input type="checkbox" id="calc-opt-calc" value="290">
+              <label for="calc-opt-calc"><span class="t">Kalkulator usług na stronie</span><span class="p">+290 zł</span></label>
+            </div>
+            <div class="calc-check" id="calc-check-bot">
+              <input type="checkbox" id="calc-opt-bot" value="390">
+              <label for="calc-opt-bot"><span class="t">Integracja bota Telegram ze stroną</span><span class="p" id="calc-opt-bot-price">+390 zł</span></label>
+            </div>
+            <div class="calc-check">
+              <input type="checkbox" id="calc-opt-urgent" value="290">
+              <label for="calc-opt-urgent"><span class="t">Realizacja ekspresowa w 24 h</span><span class="p">+290 zł</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-total">
+          <b>Szacowana inwestycja</b>
+          <span class="sum" id="calc-sum">1 390 zł</span>
+        </div>
+
+        <div class="calc-actions">
+          <a class="btn btn-primary" id="calc-tg" href="https://t.me/FireShafi?text=Cze%C5%9B%C4%87%21%20Chcia%C5%82bym%20porozmawia%C4%87%20o%20projekcie%20strony%20internetowej.%20Zakres%3A%20Landing%20page%20gotowy%20do%20startu.%20Dodatki%3A%20bez%20dodatk%C3%B3w.%20Szacowany%20bud%C5%BCet%3A%20ok.%201%20390%20z%C5%82." target="_blank" rel="noopener">Porozmawiaj na Telegramie</a>
+          <a class="btn btn-ghost" id="calc-mail" href="mailto:globaltaser08@gmail.com?subject=Wycena%20strony%20internetowej%20%28~1%20390%20z%C5%82%29&body=Cze%C5%9B%C4%87%21%0D%0A%0D%0AChcia%C5%82bym%20wycen%C4%99%20strony%20internetowej.%0D%0A%0D%0ATyp%20projektu%3A%20Landing%20page%20gotowy%20do%20startu%0D%0ADodatki%3A%20bez%20dodatk%C3%B3w%0D%0ASzacowany%20bud%C5%BCet%3A%20ok.%201%20390%20z%C5%82%0D%0A%0D%0AProsz%C4%99%20o%20potwierdzenie%20ostatecznej%20ceny%20i%20terminu.">Wyślij e-mail</a>
+          <a class="btn btn-ghost" id="calc-ig" href="https://instagram.com" target="_blank" rel="noopener" title="Kopiuje wycenę i otwiera Instagram">Skopiuj i otwórz Instagram</a>
+        </div>
+        <p class="calc-status" id="calc-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="table-scroll">
+        <table class="price-table">
+          <thead><tr><th>Usługa</th><th>Co w cenie</th><th>Termin</th><th>Cena</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mini landing page</b></td><td>1 ekran, formularz zapytania, responsywność</td><td>1 dzień</td><td class="price">od 490 zł</td></tr>
+            <tr><td><b>Landing page gotowy do startu</b></td><td>5–8 sekcji, koszyk/formularz, powiadomienia Telegram</td><td>2–3 dni</td><td class="price">od 1 390 zł</td></tr>
+            <tr><td><b>Strona wizytówka</b></td><td>3–5 podstron, katalog, dane kontaktowe, podstawowe SEO</td><td>3–5 dni</td><td class="price">od 2 290 zł</td></tr>
+            <tr><td><b>Poprawki / zmiany</b></td><td>Według listy: układ, szybkość, wersja mobilna</td><td>tego samego dnia</td><td class="price">od 150 zł</td></tr>
+            <tr><td><b>Bot Telegram pod klucz</b></td><td>Menu, zbieranie zapytań/rezerwacji, powiadomienia administratora</td><td>2–4 dni</td><td class="price">od 590 zł</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-card">
+          <h2>Zbudujmy Twoją stronę internetową</h2>
+          <p>Napisz do mnie na Telegramie, e-mailem lub na Instagramie: czego potrzebujesz (landing page, bot, poprawki), jaki masz termin i budżet. Odpowiadam w ciągu godziny.</p>
+          <div class="contact-list">
+            <a href="https://t.me/FireShafi?text=Cze%C5%9B%C4%87%21%20Widzia%C5%82em%20Twoje%20portfolio%20i%20chcia%C5%82bym%20porozmawia%C4%87%20o%20stronie%20internetowej%20dla%20mojej%20firmy." target="_blank" rel="noopener"><span>Telegram</span><small>@FireShafi →</small></a>
+            <a href="mailto:globaltaser08@gmail.com?subject=Zapytanie%20o%20stron%C4%99%20internetow%C4%85&body=Cze%C5%9B%C4%87%21%20Widzia%C5%82em%20Twoje%20portfolio%20i%20chcia%C5%82bym%20porozmawia%C4%87%20o%20stronie%20internetowej%20dla%20mojej%20firmy."><span>Email</span><small>globaltaser08@gmail.com →</small></a>
+            
+            <a id="instagram-contact" href="https://www.instagram.com/fireshafi/" target="_blank" rel="noopener" title="Kopiuje gotową wiadomość i otwiera Instagram"><span>Instagram</span><small>@fireshafi · Kopiuj wiadomość i otwórz IG →</small></a>
+          </div>
+          <p class="contact-status" id="instagram-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="qa">
+          <details open><summary>Czym różni się własny kod od kreatora stron?</summary><p>Kod jest Twój: strona ładuje się szybciej, nie ma ograniczeń designu, a Ty dostajesz wszystkie pliki. Hosting z darmowym SSL konfiguruję za Ciebie.</p></details>
+          <details><summary>Pracujesz z klientami z zagranicy?</summary><p>Tak — pracuję zdalnie z klientami z Polski i z zagranicy. Rozmawiamy po polsku lub po angielsku, jak Ci wygodniej.</p></details>
+          <details><summary>Jak wyglądają płatności?</summary><p>50% na start, 50% po wrzuceniu gotowej strony na hosting. Bez dodatkowych opłat za pliki i prawa.</p></details>
+          <details><summary>Jak szybko wprowadzasz zmiany?</summary><p>Drobne zmiany w tekście i cenach: tego samego dnia. Nowe sekcje: 1–2 dni, ustalane wcześniej na piśmie.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;width:100%">
+    <a class="logo" href="#top" style="text-decoration:none">
+      <span class="logo-mark">DR</span>
+      <span>Danil Russkikh<span><small>STRONY INTERNETOWE I AUTOMATYZACJA</small></span></span>
+    </a>
+    <span>© 2026 Danil Russkikh — strony internetowe dla firm, pisane ręcznie.</span>
+    <span>Responsywność · szybkość · czysty kod HTML/CSS/JS</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var filters = document.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('.cards .card');
+    if (!filters.length || !cards.length) return;
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter');
+        filters.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-category') || '').split(/\s+/);
+          card.hidden = !(cat === 'all' || cats.indexOf(cat) !== -1);
+        });
+      });
+    });
+  })();
+  (function () {
+    var sumEl = document.getElementById('calc-sum');
+    var tgEl = document.getElementById('calc-tg');
+    var mailEl = document.getElementById('calc-mail');
+    var igCalcEl = document.getElementById('calc-ig');
+    var calcStatusEl = document.getElementById('calc-status');
+    var lastMsg = '';
+    var calcStatusTimer = null;
+    if (!sumEl) return;
+    var fmt = function (pln) { return String(pln).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' zł'; };
+
+    var typeInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="calc-type"]'));
+    var optChecks = Array.prototype.slice.call(document.querySelectorAll('.calc-checks input[type="checkbox"]'));
+    var botType = document.getElementById('calc-bot');
+    var botOpt = document.getElementById('calc-opt-bot');
+    var botOptWrap = document.getElementById('calc-check-bot');
+    var botOptPrice = document.getElementById('calc-opt-bot-price');
+    var hintEl = document.getElementById('calc-hint');
+    var hintTimer = null;
+
+    function syncBotOption() {
+      if (!botType || !botOpt) return;
+      if (botType.checked) {
+        botOpt.checked = false;
+        botOpt.disabled = true;
+        if (botOptWrap) botOptWrap.classList.add('is-included');
+        if (botOptPrice) botOptPrice.textContent = 'w cenie bota';
+      } else {
+        botOpt.disabled = false;
+        if (botOptWrap) botOptWrap.classList.remove('is-included');
+        if (botOptPrice) botOptPrice.textContent = '+390 zł';
+      }
+    }
+
+    function showHint() {
+      if (!hintEl) return;
+      hintEl.classList.add('is-visible');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () { hintEl.classList.remove('is-visible'); }, 2200);
+    }
+
+    function showCalcStatus(text) {
+      if (!calcStatusEl) return;
+      calcStatusEl.textContent = text;
+      calcStatusEl.classList.add('is-visible');
+      clearTimeout(calcStatusTimer);
+      calcStatusTimer = setTimeout(function () { calcStatusEl.classList.remove('is-visible'); }, 6000);
+    }
+
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function recalc() {
+      syncBotOption();
+
+      var basePln = 0;
+      var typeNames = [];
+      typeInputs.forEach(function (i) {
+        if (!i.checked) return;
+        basePln += parseInt(i.value, 10) || 0;
+        typeNames.push(i.closest('.calc-option').querySelector('b').textContent.trim());
+      });
+
+      var extraPln = 0;
+      var optionNames = [];
+      optChecks.forEach(function (c) {
+        if (!c.checked || c.disabled) return;
+        extraPln += parseInt(c.value, 10) || 0;
+        optionNames.push(c.closest('.calc-check').querySelector('.t').textContent.trim());
+      });
+
+      var totalPln = basePln + extraPln;
+      sumEl.textContent = fmt(totalPln);
+
+      var typesText = typeNames.length ? typeNames.join(' + ') : 'nie wybrano typu projektu';
+      var optionsText = optionNames.length ? optionNames.join(', ') : 'bez dodatków';
+      var totalText = fmt(totalPln);
+      var plnText = String(totalPln).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      var msg = 'Cześć! Chciałbym porozmawiać o projekcie strony internetowej. Zakres: ' + typesText + '. Dodatki: ' + optionsText + '. Szacowany budżet: ok. ' + totalText + '.';
+      lastMsg = msg;
+
+      var mailBody = 'Cześć!' + '\r\n\r\n' +
+        'Chciałbym wycenę strony internetowej.' + '\r\n\r\n' +
+        'Typ projektu: ' + typesText + '\r\n' +
+        'Dodatki: ' + optionsText + '\r\n' +
+        'Szacowany budżet: ok. ' + totalText + '\r\n\r\n' +
+        'Proszę o potwierdzenie ostatecznej ceny i terminu.';
+      var encoded = encodeURIComponent(msg);
+
+      if (tgEl) tgEl.href = 'https://t.me/FireShafi?text=' + encoded;
+      if (mailEl) mailEl.href = 'mailto:globaltaser08@gmail.com?subject=' + encodeURIComponent('Wycena strony internetowej (~' + plnText + ' zł)') + '&body=' + encodeURIComponent(mailBody);
+    }
+
+    typeInputs.forEach(function (i) {
+      i.addEventListener('change', function () {
+        var anyChecked = typeInputs.some(function (t) { return t.checked; });
+        if (!anyChecked) {
+          i.checked = true;
+          showHint();
+        }
+        recalc();
+      });
+    });
+    optChecks.forEach(function (c) {
+      c.addEventListener('change', recalc);
+    });
+    if (igCalcEl) {
+      igCalcEl.addEventListener('click', function () {
+        var text = lastMsg;
+        function copied() {
+          showCalcStatus('Skopiowano wycenę — wklej ją w wiadomości na Instagramie.');
+        }
+        function failed() {
+          if (fallbackCopy(text)) {
+            copied();
+          } else {
+            showCalcStatus('Nie udało się skopiować automatycznie. Skopiuj tę wycenę: ' + text);
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied, failed);
+        } else {
+          failed();
+        }
+      });
+    }
+    recalc();
+  })();
+  (function () {
+    var igLink = document.getElementById('instagram-contact');
+    var status = document.getElementById('instagram-status');
+    if (!igLink || !status) return;
+
+    var message = 'Cześć! Widziałem Twoje portfolio i chciałbym porozmawiać o stronie internetowej dla mojej firmy.';
+    var statusTimer = null;
+
+    function showStatus(text) {
+      status.textContent = text;
+      status.classList.add('is-visible');
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { status.classList.remove('is-visible'); }, 7000);
+    }
+
+    function fallbackCopy() {
+      var area = document.createElement('textarea');
+      area.value = message;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    igLink.addEventListener('click', function () {
+      function copied() {
+        showStatus('Skopiowano wiadomość — wklej w wiadomości na Instagramie.');
+      }
+      function failed() {
+        if (fallbackCopy()) {
+          copied();
+        } else {
+          showStatus('Nie udało się skopiować automatycznie. Skopiuj tę wiadomość: ' + message);
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).then(copied, failed);
+      } else {
+        failed();
+      }
+    });
+  })();
+
+  (function () {
+    var wrap = document.querySelector('.lang-switch');
+    if (!wrap) return;
+    var trigger = wrap.querySelector('.lang-trigger');
+    var menu = wrap.querySelector('.lang-menu');
+    if (!trigger || !menu) return;
+    function close() {
+      wrap.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      wrap.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (wrap.classList.contains('open')) close(); else open();
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('open')) { close(); trigger.focus(); }
+    });
+  })();
+
+</script>
+
+</body>
+</html>

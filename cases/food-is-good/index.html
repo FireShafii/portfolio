@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Фуд Из Гуд — шашлык на углях, шаурма и бургеры в Челябинске | Вкусно • Быстро • С душой</title>
+<meta name="description" content="Фуд Из Гуд — сеть стритфуда и шашлычных в Челябинске: шашлык на углях, шаурма, люля-кебаб, бургеры. 3 филиала, доставка и самовывоз. ШОК-акция: шаурма 250 ₽, 1=2!">
+<meta name="theme-color" content="#0A0A0C">
+<meta property="og:title" content="Фуд Из Гуд — шашлык на углях, шаурма и бургеры в Челябинске">
+<meta property="og:description" content="Вкусно • Быстро • С душой. 3 филиала, доставка и самовывоз без ожидания на кассе. ШОК: шаурма 250 ₽, 1=2!">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔥</text></svg>">
+<link rel="stylesheet" href="fonts.css" />
+<script src="vendor/tailwind.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        coal: '#0A0A0C',
+        panel: '#131316',
+        flame: '#FF5722',
+        ember: '#E63946',
+        cheese: '#FFB703',
+        cream: '#FBF3E8',
+        sand: '#CFC4B2'
+      },
+      fontFamily: {
+        sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        accent: ['Caveat', 'cursive']
+      },
+      boxShadow: {
+        glow: '0 10px 35px -8px rgba(255,87,34,.55)',
+        glowCheese: '0 10px 35px -8px rgba(255,183,3,.4)'
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { -webkit-tap-highlight-color: transparent; }
+  body { background: #0A0A0C; color: #FBF3E8; }
+  .bg-scene {
+    background:
+      radial-gradient(60rem 30rem at 85% -10%, rgba(255,87,34,.16), transparent 60%),
+      radial-gradient(50rem 26rem at -10% 30%, rgba(230,57,70,.12), transparent 60%),
+      radial-gradient(44rem 24rem at 50% 110%, rgba(255,183,3,.08), transparent 60%),
+      #0A0A0C;
+  }
+  .text-fire {
+    background: linear-gradient(92deg, #FF5722 10%, #FFB703 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .btn-fire {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    border-radius: 1rem; background: linear-gradient(92deg, #FF5722, #E63946);
+    color: #fff; font-weight: 800; transition: all .2s ease;
+    box-shadow: 0 10px 30px -8px rgba(255,87,34,.6);
+  }
+  .btn-fire:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-fire:active { transform: scale(.97); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+    border-radius: 1rem; border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.05); color: #FBF3E8; font-weight: 700; transition: all .2s ease;
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); border-color: rgba(255,183,3,.4); }
+  .btn-ghost:active { transform: scale(.97); }
+  .flabel { font-size: 11px; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; color: #CFC4B2; }
+  .field {
+    width: 100%; border-radius: .8rem; border: 1px solid rgba(255,255,255,.1);
+    background: rgba(255,255,255,.05); padding: .8rem 1rem; font-size: .875rem;
+    color: #FBF3E8; transition: border-color .2s, background .2s;
+  }
+  .field::placeholder { color: rgba(207,196,178,.45); }
+  .field:focus { outline: none; border-color: rgba(255,87,34,.7); background: rgba(255,255,255,.08); }
+  .field.err { border-color: #E63946; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+  ::-webkit-scrollbar { width: 10px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0A0A0C; }
+  ::-webkit-scrollbar-thumb { background: #2b2b31; border-radius: 8px; }
+  :focus-visible { outline: 2px solid rgba(255,183,3,.7); outline-offset: 2px; }
+
+  /* Фото-обёртки: если картинка не загрузилась — стильный градиент с иконкой */
+  .photo { position: relative; overflow: hidden; background: linear-gradient(135deg, #2a1307, #1a171d 55%, #0e0e12); }
+  .photo .pf {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: .5rem; color: rgba(251,243,232,.5); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .photo img.img-dead { display: none; }
+
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.revealed { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } }
+
+  @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .floaty { animation: floaty 5s ease-in-out infinite; }
+  .floaty2 { animation: floaty 6s ease-in-out .9s infinite; }
+
+  @keyframes pulse-soft { 0%,100% { opacity: .5; } 50% { opacity: .85; } }
+  .pulse-soft { animation: pulse-soft 3.2s ease-in-out infinite; }
+
+  /* Корзина */
+  #cartModal { position: fixed; inset: 0; z-index: 70; display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  #cartModal.open { opacity: 1; pointer-events: auto; }
+  #cartBackdrop { position: absolute; inset: 0; background: rgba(5,5,8,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  #cartPanel { position: relative; display: flex; flex-direction: column; width: 100%; max-width: 32rem;
+    max-height: 92dvh; background: #131316; border: 1px solid rgba(255,255,255,.09); border-bottom: none;
+    border-radius: 1.6rem 1.6rem 0 0; transform: translateY(48px); opacity: 0;
+    transition: transform .32s cubic-bezier(.2,.9,.3,1.08), opacity .25s ease; }
+  @media (min-width: 640px) {
+    #cartModal { align-items: center; padding: 1.5rem; }
+    #cartPanel { max-height: 86dvh; border-bottom: 1px solid rgba(255,255,255,.09); border-radius: 1.6rem; }
+  }
+  #cartModal.open #cartPanel { transform: none; opacity: 1; }
+  #cartPanel ::-webkit-scrollbar { width: 6px; }
+  #cartPanel ::-webkit-scrollbar-thumb { background: #2e2e35; }
+
+  #toast { position: fixed; left: 50%; bottom: 7.5rem; z-index: 90; transform: translateX(-50%) translateY(12px);
+    opacity: 0; pointer-events: none; transition: all .3s ease; max-width: 92vw; }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  @media (min-width: 1024px) { #toast { bottom: 2.2rem; } }
+
+  body.lock { overflow: hidden; }
+
+  select.dark-select {
+    -webkit-appearance: none; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FFB703' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right .7rem center; padding-right: 2.2rem;
+  }
+</style>
+</head>
+
+<body class="font-sans antialiased selection:bg-flame/40">
+<div class="bg-scene min-h-screen pb-28 lg:pb-0">
+
+  <!-- Чистая закреплённая шапка -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#0A0A0C]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
+      <a href="#top" class="flex shrink-0 items-center gap-3">
+        <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-flame to-ember text-cream shadow-glow"><i data-lucide="flame" class="h-6 w-6"></i></span>
+        <span class="leading-tight">
+          <span class="block text-xl font-extrabold tracking-tight">Фуд <span class="font-accent text-2xl text-fire">Из</span> Гуд</span>
+          <span class="hidden lg:block text-[10px] font-bold uppercase tracking-[0.22em] text-sand">Вкусно • Быстро • С душой</span>
+        </span>
+      </a>
+
+      <!-- Переключатель филиалов: пилюли на десктопе -->
+      <div id="hdrPills" class="hidden md:flex items-center gap-1.5"></div>
+      <!-- Выпадающий список на телефоне -->
+      <select id="hdrSelect" class="dark-select md:hidden max-w-[9.5rem] flex-1 rounded-xl border border-white/10 bg-[#1B1B20] px-3 py-2.5 text-sm font-bold text-cream outline-none"></select>
+
+      <a id="hdrPhone" class="hidden lg:inline-flex items-center gap-2 text-sm font-extrabold text-cream transition hover:text-cheese">
+        <i data-lucide="phone-call" class="h-4 w-4 text-cheese"></i><span id="hdrPhoneNum"></span>
+      </a>
+      <a id="hdrPhoneBtn" href="#" class="hidden min-[480px]:grid sm:hidden h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/5 text-cheese" aria-label="Позвонить">
+        <i data-lucide="phone-call" class="h-5 w-5"></i>
+      </a>
+
+      <div class="ml-auto flex shrink-0 items-center gap-2">
+        <button id="openCartTop" class="relative inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-flame to-ember px-4 py-2.5 text-sm font-bold text-white shadow-glow transition hover:brightness-110 active:scale-95">
+          <i data-lucide="shopping-cart" class="h-4 w-4"></i>
+          <span class="hidden sm:inline">Корзина</span>
+          <span id="headCount" class="grid h-5 min-w-[20px] place-items-center rounded-full bg-black/30 px-1 text-[11px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: на всю высоту экрана -->
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-flame/20 blur-3xl pulse-soft"></div>
+      <div class="pointer-events-none absolute top-40 -left-32 h-80 w-80 rounded-full bg-ember/15 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 right-1/3 h-72 w-72 rounded-full bg-cheese/10 blur-3xl"></div>
+
+      <div class="relative mx-auto grid min-h-[85svh] max-w-6xl items-center gap-12 px-4 py-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-14 lg:py-6">
+        <div data-reveal class="reveal pt-2">
+          <span class="inline-flex items-center gap-2 rounded-full border border-flame/30 bg-flame/10 px-4 py-1.5 text-sm font-bold text-cream">
+            <i data-lucide="map-pin" class="h-4 w-4 text-flame"></i>
+            Челябинск <span class="text-sand/60">•</span> 3 филиала
+          </span>
+          <h1 class="mt-5 text-[2.15rem] font-extrabold leading-[1.07] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+            Фуд Из Гуд — <span class="font-accent font-bold text-fire">шашлык на углях</span>, шаурма и&nbsp;бургеры в&nbsp;Челябинске
+          </h1>
+          <p class="mt-4 font-accent text-3xl text-cheese sm:text-4xl">Вкусно • Быстро • С душой</p>
+          <p class="mt-4 max-w-xl text-lg leading-relaxed text-sand">
+            Доставка или самовывоз без ожидания на кассе — в одном из 3 филиалов. Готовим на живом огне, с огоньком.
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href="#menu" class="btn-fire px-7 py-4 text-base">
+              Выбрать в меню <i data-lucide="chevron-down" class="h-5 w-5"></i>
+            </a>
+            <button id="heroOrder" class="btn-ghost px-7 py-4 text-base">
+              <i data-lucide="phone-call" class="h-5 w-5 text-cheese"></i>Позвонить / Заказать
+            </button>
+          </div>
+          <!-- Плашка акции -->
+          <button data-promo="shok" class="group mt-6 inline-flex w-full max-w-md items-center gap-4 rounded-2xl border border-cheese/40 bg-gradient-to-r from-[#1B1508] to-[#1A0F0C] px-5 py-3.5 text-left transition hover:border-cheese sm:w-auto">
+            <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-flame to-ember text-cream shadow-glow"><i data-lucide="flame" class="h-5 w-5"></i></span>
+            <span class="min-w-0">
+              <span class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-cheese">Акция недели</span>
+              <span class="block truncate text-base font-extrabold">Шаурма 250 ₽ • 1 = 2</span>
+            </span>
+            <span class="ml-auto grid h-9 w-9 shrink-0 place-items-center rounded-full bg-cheese text-black transition group-hover:translate-x-0.5"><i data-lucide="arrow-right" class="h-4 w-4"></i></span>
+          </button>
+        </div>
+
+        <!-- Коллаж из сочных фото -->
+        <div data-reveal class="reveal relative mx-auto w-full max-w-xl">
+          <div class="absolute -inset-5 rounded-[3rem] bg-gradient-to-br from-flame/25 via-transparent to-cheese/20 blur-2xl"></div>
+          <div class="relative grid h-[24rem] grid-cols-[1.35fr_1fr] gap-3 sm:h-[30rem] sm:gap-4">
+            <div class="photo rounded-3xl border border-white/10">
+              <span class="pf"><i data-lucide="flame"></i>Шаурма</span>
+              <img src="images/photo_01.webp" alt="Сочная шаурма на гриле" fetchpriority="high" onerror="this.classList.add('img-dead')">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-4">
+                <p class="text-lg font-extrabold leading-tight">Шаурма с углей</p>
+                <p class="text-xs text-sand">Лаваш • мясо • фирменный соус</p>
+              </div>
+            </div>
+            <div class="flex flex-col gap-3 sm:gap-4">
+              <div class="photo flex-1 rounded-3xl border border-white/10">
+                <span class="pf"><i data-lucide="flame"></i>Шашлык</span>
+                <img src="images/photo_02.webp" alt="Шашлык на углях" loading="lazy" onerror="this.classList.add('img-dead')">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3">
+                  <p class="text-sm font-extrabold leading-tight">Шашлык на углях</p>
+                  <p class="text-[11px] text-sand">от 145 ₽ / 100 г</p>
+                </div>
+              </div>
+              <div class="photo flex-1 rounded-3xl border border-white/10">
+                <span class="pf"><i data-lucide="flame"></i>Картофель</span>
+                <img src="images/photo_03.webp" alt="Хрустящий картофель-фри" loading="lazy" onerror="this.classList.add('img-dead')">
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-3">
+                  <p class="text-sm font-extrabold leading-tight">Картофель-фри</p>
+                  <p class="text-[11px] text-sand">золотистый и хрустящий</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="floaty absolute -top-5 -right-2 rotate-6 rounded-2xl bg-gradient-to-br from-cheese to-flame px-4 py-2 text-sm font-extrabold text-white shadow-glowCheese sm:-right-4">
+            ШОК! 250 ₽
+          </div>
+          <div class="floaty2 absolute -bottom-5 -left-2 -rotate-6 rounded-2xl border border-cheese/40 bg-[#1A1508] px-4 py-2 text-sm font-extrabold text-cheese sm:-left-4">
+            1 = 2
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Преимущества -->
+    <section class="mx-auto max-w-6xl px-4 py-6">
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div data-reveal class="reveal flex items-start gap-4 rounded-2xl border border-white/10 bg-panel/80 p-5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-flame/15 text-flame"><i data-lucide="flame" class="h-5 w-5"></i></span>
+          <div>
+            <h3 class="font-extrabold">Настоящий уголь</h3>
+            <p class="mt-1 text-sm text-sand">Шашлык, люля и шаурма готовятся на живом огне — сочно и с дымком.</p>
+          </div>
+        </div>
+        <div data-reveal class="reveal flex items-start gap-4 rounded-2xl border border-white/10 bg-panel/80 p-5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-cheese/15 text-cheese"><i data-lucide="zap" class="h-5 w-5"></i></span>
+          <div>
+            <h3 class="font-extrabold">Быстро без очереди</h3>
+            <p class="mt-1 text-sm text-sand">Самовывоз без ожидания на кассе — заказ уже готов к вашему приезду.</p>
+          </div>
+        </div>
+        <div data-reveal class="reveal flex items-start gap-4 rounded-2xl border border-white/10 bg-panel/80 p-5">
+          <span class="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-ember/15 text-ember"><i data-lucide="bike" class="h-5 w-5"></i></span>
+          <div>
+            <h3 class="font-extrabold">Доставка по Челябинску</h3>
+            <p class="mt-1 text-sm text-sand">Доставка или самовывоз из любого из 3 филиалов — как вам удобнее.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- АКЦИИ: рекламные баннеры -->
+    <section id="promo" class="scroll-mt-24 mx-auto max-w-6xl px-4 py-16 sm:py-20">
+      <div data-reveal class="reveal">
+        <span class="inline-flex items-center gap-2 rounded-full border border-cheese/30 bg-cheese/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-cheese">
+          <i data-lucide="badge-percent" class="h-4 w-4"></i>Горячие акции
+        </span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Не пропусти <span class="font-accent text-fire">горячее</span></h2>
+      </div>
+
+      <div class="mt-8 grid gap-5 lg:grid-cols-2">
+        <!-- Баннер ШОК -->
+        <div data-reveal class="reveal relative min-h-[22rem] overflow-hidden rounded-[1.75rem] border border-white/10">
+          <div class="photo absolute inset-0">
+            <span class="pf"><i data-lucide="flame"></i></span>
+            <img src="images/photo_01.webp" alt="Шаурма по ШОК-цене" loading="lazy" onerror="this.classList.add('img-dead')">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15"></div>
+          <div class="relative flex h-full flex-col justify-end p-6 sm:p-8">
+            <span class="self-start rounded-full bg-gradient-to-r from-cheese to-flame px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white shadow-glowCheese">ШОК-цена • до конца апреля</span>
+            <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+              <h3 class="text-4xl font-extrabold leading-none sm:text-5xl">Шаурма <span class="text-fire">250 ₽</span></h3>
+              <span class="rotate-3 rounded-2xl bg-cheese px-5 py-2 text-2xl font-extrabold text-black shadow-glowCheese">1 = 2</span>
+            </div>
+            <p class="mt-4 max-w-md text-sand">Покупай одну шаурму за 250 ₽ — вторую получай в подарок! Покажите пост на кассе.</p>
+            <button data-promo="shok" class="btn-banner mt-6 inline-flex w-full items-center justify-center gap-2 self-start rounded-xl bg-cheese px-6 py-3.5 font-extrabold text-black shadow-glowCheese transition hover:brightness-110 active:scale-95 sm:w-auto">
+              Добавить по акции <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Баннер Студенты -->
+        <div data-reveal class="reveal relative min-h-[22rem] overflow-hidden rounded-[1.75rem] border border-white/10">
+          <div class="photo absolute inset-0">
+            <span class="pf"><i data-lucide="flame"></i></span>
+            <img src="images/photo_04.webp" alt="Большая шаурма по студенческой акции" loading="lazy" onerror="this.classList.add('img-dead')">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/15"></div>
+          <div class="relative flex h-full flex-col justify-end p-6 sm:p-8">
+            <span class="self-start rounded-full bg-gradient-to-r from-flame to-ember px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-white shadow-glow">Студентам • до апреля</span>
+            <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+              <h3 class="text-4xl font-extrabold leading-none sm:text-5xl">3+1 <span class="font-accent text-fire">студентам</span></h3>
+              <span class="-rotate-3 rounded-2xl bg-cheese px-5 py-2 text-2xl font-extrabold text-black shadow-glowCheese">350 ₽</span>
+            </div>
+            <p class="mt-4 max-w-md text-sand">3 большие — 4-я средняя в подарок при предъявлении студенческого билета. Плюс большая шаурма по акции за 350 ₽.</p>
+            <button data-promo="student" class="mt-6 inline-flex w-full items-center justify-center gap-2 self-start rounded-xl bg-gradient-to-r from-flame to-ember px-6 py-3.5 font-extrabold text-white shadow-glow transition hover:brightness-110 active:scale-95 sm:w-auto">
+              Добавить по акции <i data-lucide="arrow-right" class="h-4 w-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- МЕНЮ -->
+    <section id="menu" class="scroll-mt-24 mx-auto max-w-6xl px-4 py-16 sm:py-20">
+      <div data-reveal class="reveal">
+        <span class="inline-flex items-center gap-2 rounded-full border border-flame/30 bg-flame/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-flame">
+          <i data-lucide="utensils-crossed" class="h-4 w-4"></i>Меню
+        </span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Что сегодня <span class="font-accent text-fire">на углях</span>?</h2>
+        <p class="mt-3 max-w-2xl text-sand">36 позиций. Собирайте заказ в корзину — заберёте без ожидания или закажете доставку.</p>
+      </div>
+
+      <div data-reveal class="reveal mt-8">
+        <div id="tabs" class="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0"></div>
+        <div id="menuGrid" class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <!-- ФИЛИАЛЫ -->
+    <section id="branches" class="scroll-mt-24 mx-auto max-w-6xl px-4 py-16 sm:py-20">
+      <div data-reveal class="reveal">
+        <span class="inline-flex items-center gap-2 rounded-full border border-ember/30 bg-ember/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-ember">
+          <i data-lucide="map-pin" class="h-4 w-4"></i>Где мы
+        </span>
+        <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-4xl">Наши филиалы <span class="font-accent text-fire">в Челябинске</span></h2>
+      </div>
+
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        <div data-reveal class="reveal rounded-3xl border border-white/10 bg-panel p-6 transition hover:border-flame/50">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-flame/15 text-flame"><i data-lucide="map-pin" class="h-6 w-6"></i></span>
+            <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-sand">Филиал 1</span>
+          </div>
+          <h3 class="mt-5 text-xl font-extrabold">Воровского, 64/1</h3>
+          <p class="mt-1 text-sm text-sand">ул. Воровского, 64/1, Челябинск</p>
+          <a href="tel:+79514547503" class="mt-3 inline-flex items-center gap-2 text-lg font-extrabold text-cheese transition hover:text-flame">
+            <i data-lucide="phone-call" class="h-4 w-4"></i>+7 (951) 454-75-03
+          </a>
+          <button data-pick="vor" class="btn-ghost mt-5 w-full px-4 py-3 text-sm">
+            Выбрать этот филиал <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <div data-reveal class="reveal rounded-3xl border border-white/10 bg-panel p-6 transition hover:border-flame/50">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-cheese/15 text-cheese"><i data-lucide="map-pin" class="h-6 w-6"></i></span>
+            <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-sand">Филиал 2</span>
+          </div>
+          <h3 class="mt-5 text-xl font-extrabold">Зальцмана, 34/1</h3>
+          <p class="mt-1 text-sm text-sand">ул. Зальцмана, 34/1 (34к1), Челябинск</p>
+          <a href="tel:+79624853432" class="mt-3 inline-flex items-center gap-2 text-lg font-extrabold text-cheese transition hover:text-flame">
+            <i data-lucide="phone-call" class="h-4 w-4"></i>+7 (962) 485-34-32
+          </a>
+          <button data-pick="zal" class="btn-ghost mt-5 w-full px-4 py-3 text-sm">
+            Выбрать этот филиал <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <div data-reveal class="reveal rounded-3xl border border-white/10 bg-panel p-6 transition hover:border-flame/50">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-2xl bg-ember/15 text-ember"><i data-lucide="map-pin" class="h-6 w-6"></i></span>
+            <span class="rounded-full bg-white/5 px-3 py-1 text-xs font-bold text-sand">Филиал 3</span>
+          </div>
+          <h3 class="mt-5 text-xl font-extrabold">Доватора, 35/3</h3>
+          <p class="mt-1 text-sm text-sand">ул. Доватора, 35/3, Челябинск</p>
+          <a href="tel:+79624853959" class="mt-3 inline-flex items-center gap-2 text-lg font-extrabold text-cheese transition hover:text-flame">
+            <i data-lucide="phone-call" class="h-4 w-4"></i>+7 (962) 485-39-59
+          </a>
+          <button data-pick="dov" class="btn-ghost mt-5 w-full px-4 py-3 text-sm">
+            Выбрать этот филиал <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ПОДВАЛ -->
+  <footer class="border-t border-white/10 bg-[#0D0D10]">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.2fr_1fr_1fr]">
+      <div>
+        <a href="#top" class="flex items-center gap-3">
+          <span class="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-to-br from-flame to-ember text-cream shadow-glow"><i data-lucide="flame" class="h-6 w-6"></i></span>
+          <span class="text-xl font-extrabold leading-tight">Фуд <span class="font-accent text-2xl text-fire">Из</span> Гуд</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm text-sand">Шашлык на углях, шаурма, люля-кебаб и бургеры в Челябинске. Вкусно • Быстро • С душой.</p>
+        <p class="mt-3 text-xs text-sand/70">Оплата наличными или переводом при получении.</p>
+      </div>
+      <div>
+        <h4 class="flabel">Разделы</h4>
+        <ul class="mt-4 space-y-2.5 text-sm font-bold text-sand">
+          <li><a href="#promo" class="transition hover:text-cheese">Горячие акции</a></li>
+          <li><a href="#menu" class="transition hover:text-cheese">Меню</a></li>
+          <li><a href="#branches" class="transition hover:text-cheese">Филиалы</a></li>
+          <li><button id="footerCart" class="transition hover:text-cheese">Корзина и заказ</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="flabel">Контакты</h4>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <p class="font-bold text-cream">Воровского, 64/1</p>
+            <a href="tel:+79514547503" class="font-bold text-cheese transition hover:text-flame">+7 (951) 454-75-03</a>
+          </li>
+          <li>
+            <p class="font-bold text-cream">Зальцмана, 34/1</p>
+            <a href="tel:+79624853432" class="font-bold text-cheese transition hover:text-flame">+7 (962) 485-34-32</a>
+          </li>
+          <li>
+            <p class="font-bold text-cream">Доватора, 35/3</p>
+            <a href="tel:+79624853959" class="font-bold text-cheese transition hover:text-flame">+7 (962) 485-39-59</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5 py-4 text-center text-xs text-sand/70">
+      © <span id="year">2026</span> Фуд Из Гуд — Челябинск • Вкусно • Быстро • С душой
+    </div>
+  </footer>
+</div>
+
+<!-- Плавающая кнопка корзины (мобильный) -->
+<div id="cartBar" class="fixed inset-x-0 bottom-0 z-50 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] lg:hidden">
+  <button id="cartBarBtn" class="flex w-full items-center gap-3 rounded-2xl bg-gradient-to-r from-flame via-ember to-ember px-5 py-4 font-bold text-white shadow-[0_-6px_35px_rgba(255,87,34,.4)] transition active:scale-[.98]">
+    <span class="relative">
+      <i data-lucide="shopping-cart" class="h-6 w-6"></i>
+      <span id="barCount" class="absolute -right-2.5 -top-2 grid h-5 min-w-[20px] place-items-center rounded-full bg-cheese px-1 text-[11px] font-extrabold text-black">0</span>
+    </span>
+    Корзина
+    <span class="ml-auto text-xs font-bold uppercase tracking-wider text-sand/80">Итого</span>
+    <span id="barTotal" class="text-lg font-extrabold">0 ₽</span>
+  </button>
+</div>
+
+<!-- Тост -->
+<div id="toast" class="rounded-2xl border border-white/10 bg-[#1B1B20] px-5 py-3.5 text-sm font-bold text-cream shadow-2xl"></div>
+
+<!-- Модальное окно корзины -->
+<div id="cartModal" role="dialog" aria-modal="true" aria-label="Корзина и оформление заказа">
+  <div id="cartBackdrop"></div>
+  <div id="cartPanel" class="overflow-hidden">
+
+    <!-- Вид: корзина -->
+    <div id="cartView" class="flex min-h-0 flex-col">
+      <div class="flex shrink-0 items-center justify-between border-b border-white/10 px-5 py-4">
+        <h3 class="flex items-center gap-2.5 text-lg font-extrabold">
+          <i data-lucide="shopping-cart" class="h-5 w-5 text-flame"></i>Ваш заказ
+        </h3>
+        <button id="closeCart" class="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/5 text-sand transition hover:text-cream" aria-label="Закрыть">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div class="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div id="cartItems" class="space-y-1"></div>
+
+        <div id="cartEmpty" class="hidden py-12 text-center">
+          <div class="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-flame/10 text-flame"><i data-lucide="shopping-cart" class="h-8 w-8"></i></div>
+          <p class="mt-4 font-extrabold">Корзина пока пустая</p>
+          <p class="mt-1 text-sm text-sand">Загляните в меню — там горячее только с углей</p>
+          <button data-gomenu class="btn-fire mx-auto mt-5 px-6 py-3 text-sm">
+            Открыть меню <i data-lucide="arrow-right" class="h-4 w-4"></i>
+          </button>
+        </div>
+
+        <div id="orderBlock" class="mt-5 space-y-5">
+          <div class="flex items-center justify-between border-t border-white/10 pt-4">
+            <span class="text-sm font-bold uppercase tracking-wider text-sand">Итого</span>
+            <span id="cartTotal" class="text-2xl font-extrabold text-cheese">0 ₽</span>
+          </div>
+
+          <div>
+            <p class="flabel mb-2">Способ получения</p>
+            <div id="methodBtns" class="grid grid-cols-2 gap-1 rounded-2xl bg-white/5 p-1">
+              <button data-method="pickup" class="method-btn inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition">
+                <i data-lucide="store" class="h-4 w-4"></i>Самовывоз
+              </button>
+              <button data-method="delivery" class="method-btn inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition">
+                <i data-lucide="bike" class="h-4 w-4"></i>Доставка
+              </button>
+            </div>
+            <p id="deliveryHint" class="mt-2 hidden text-xs text-sand">Зону и стоимость доставки уточняйте по телефону филиала. Адрес укажите в комментарии.</p>
+          </div>
+
+          <div>
+            <p class="flabel mb-2">Филиал заказа</p>
+            <div id="branchOpts" class="grid gap-2"></div>
+            <p id="branchError" class="mt-2 hidden text-xs font-bold text-ember">Пожалуйста, выберите филиал</p>
+            <div id="branchPhone" class="mt-2 hidden text-sm">
+              <a id="branchPhoneLink" class="font-extrabold text-cheese transition hover:text-flame"></a>
+            </div>
+          </div>
+
+          <div class="space-y-3 border-t border-white/10 pt-4">
+            <div>
+              <label for="fName" class="flabel mb-1.5 block">Ваше имя</label>
+              <input id="fName" type="text" class="field" placeholder="Как к вам обращаться?" autocomplete="name">
+              <p id="fNameErr" class="mt-1.5 hidden text-xs font-bold text-ember">Укажите имя</p>
+            </div>
+            <div>
+              <label for="fPhone" class="flabel mb-1.5 block">Телефон</label>
+              <input id="fPhone" type="tel" inputmode="tel" class="field" placeholder="+7 (___) ___-__-__" autocomplete="tel" maxlength="18">
+              <p id="fPhoneErr" class="mt-1.5 hidden text-xs font-bold text-ember">Укажите корректный номер телефона</p>
+            </div>
+            <div>
+              <label for="fComment" class="flabel mb-1.5 block">Комментарий к заказу</label>
+              <textarea id="fComment" rows="2" class="field resize-none" placeholder="Пожелания, адрес для доставки, время..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="submitArea" class="hidden shrink-0 border-t border-white/10 p-4">
+        <button id="submitOrder" class="btn-fire w-full px-5 py-4 text-base">
+          Оформить заказ — <span id="submitTotal">0 ₽</span>
+        </button>
+        <p class="mt-2 text-center text-[11px] text-sand/70">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+      </div>
+    </div>
+
+    <!-- Вид: подтверждение -->
+    <div id="successView" class="hidden min-h-0 overflow-y-auto px-6 py-8"></div>
+  </div>
+</div>
+
+<script src="vendor/lucide.min.js"></script>
+<script>
+/* ================== ДАННЫЕ ================== */
+const BRANCHES = [
+  { id: 'vor', pill: 'Воровского', address: 'ул. Воровского, 64/1', phone: '+7 (951) 454-75-03', tel: '+79514547503' },
+  { id: 'zal', pill: 'Зальцмана', address: 'ул. Зальцмана, 34/1', phone: '+7 (962) 485-34-32', tel: '+79624853432' },
+  { id: 'dov', pill: 'Доватора', address: 'ул. Доватора, 35/3', phone: '+7 (962) 485-39-59', tel: '+79624853959' }
+];
+
+const PROMOS = {
+  shok: {
+    name: 'Шаурма по акции «ШОК»',
+    price: 250,
+    note: '1=2 — вторая шаурма в подарок! Покажите пост на кассе. Действует до конца апреля.'
+  },
+  student: {
+    name: 'Большая шаурма по студенческой акции',
+    price: 350,
+    note: '3 большие — 4-я средняя в подарок при предъявлении студенческого билета. До апреля.'
+  }
+};
+
+/* Фотопул Unsplash по категориям (все URL проверены — HTTP 200) */
+const IMG = {
+  shaurma:  ['photo_01.jpg', 'photo_04.jpg', 'photo_05.jpg', 'photo_06.jpg'],
+  shashlik: ['photo_02.jpg', 'photo_07.jpg', 'photo_08.jpg', 'photo_09.jpg'],
+  lyulya:   ['photo_09.jpg', 'photo_10.jpg', 'photo_08.jpg', 'photo_07.jpg'],
+  burger:   ['photo_11.jpg', 'photo_12.jpg', 'photo_13.jpg'],
+  tortilla: ['photo_14.jpg', 'photo_15.jpg'],
+  combo:    ['photo_16.jpg'],
+  fries:    ['photo_03.jpg', 'photo_17.jpg', 'photo_18.jpg'],
+  nuggets:  ['photo_19.jpg'],
+  salad:    ['photo_20.jpg', 'photo_21.jpg']
+};
+const IMG_DATA = {};
+const imgUrl = (id) => './images/' + id.replace(/\.jpg$/i, '.webp');
+const photoUrl = (u) => './images/' + u.replace(/\.jpg$/i, '.webp');
+
+const MENU = [
+  {
+    id: 'shaurma', label: 'Шаурма', cover: IMG.shaurma[0],
+    items: [
+      { name: 'Шаурма Курица', tag: 'средняя', price: 320, img: IMG.shaurma[0], desc: 'Курица с гриля, свежие овощи и фирменный соус в тёплом лаваше' },
+      { name: 'Шаурма Курица', tag: 'большая', price: 420, img: IMG.shaurma[1], desc: 'Вдвое больше начинки: сочная курица, овощи и двойной соус' },
+      { name: 'Шаурма Свинина', tag: 'средняя', price: 330, img: IMG.shaurma[2], desc: 'Свинина с углей, хрустящие овощи, фирменный соус' },
+      { name: 'Шаурма Свинина', tag: 'большая', price: 430, img: IMG.shaurma[3], desc: 'Большая порция — сочная свинина и максимум начинки' }
+    ]
+  },
+  {
+    id: 'shashlik', label: 'Шашлык', cover: IMG.shashlik[0], note: 'Цена указана за 100 г — заказывайте вес, какой захотите',
+    items: [
+      { name: 'Шашлык из баранины', tag: '', price: 210, per: '100 г', img: IMG.shashlik[0], desc: 'Молодая баранина в фирменном маринаде, угли и дымок' },
+      { name: 'Шашлык Корейка', tag: '', price: 155, per: '100 г', img: IMG.shashlik[1], desc: 'Нежная свиная корейка на живом огне' },
+      { name: 'Шашлык Шейка', tag: '', price: 165, per: '100 г', img: IMG.shashlik[2], desc: 'Мраморная шейка — самая сочная часть' },
+      { name: 'Шашлык Грудка / голень / крыло', tag: '', price: 145, per: '100 г', img: IMG.shashlik[3], desc: 'Курица на углях — часть на выбор' },
+      { name: 'Шашлык Сёмга', tag: '', price: 359, per: '100 г', img: IMG.shashlik[0], desc: 'Красная рыба на углях — нежно и сочно' }
+    ]
+  },
+  {
+    id: 'lyulya', label: 'Люля-кебаб и лаваш', cover: IMG.lyulya[0],
+    items: [
+      { name: 'Люля-кебаб Курица', tag: '', price: 330, img: IMG.lyulya[0], desc: 'Рубленая курица со специями, луком и зеленью' },
+      { name: 'Люля-кебаб Говядина', tag: '', price: 350, img: IMG.lyulya[1], desc: 'Рубленая говядина, пряности, свежая зелень' },
+      { name: 'Люля-кебаб в лаваше Курица', tag: '', price: 360, img: IMG.lyulya[2], desc: 'Куриный люля в лаваше с соусом и овощами' },
+      { name: 'Люля-кебаб в лаваше Говядина', tag: '', price: 380, img: IMG.lyulya[3], desc: 'Говяжий люля в лаваше с фирменным соусом' }
+    ]
+  },
+  {
+    id: 'burgers', label: 'Бургеры и Тортилья', cover: IMG.burger[0],
+    items: [
+      { name: 'Бургер Курица', tag: 'mini', price: 290, img: IMG.burger[0], desc: 'Хрустящая куриная котлета, сыр и соус в мягкой булочке' },
+      { name: 'Бургер Говядина', tag: 'mini', price: 310, img: IMG.burger[1], desc: 'Говяжья котлета с углей, сыр, соус' },
+      { name: 'Бургер Курица', tag: 'MAXI', price: 430, img: IMG.burger[2], desc: 'Двойная котлета, двойной сыр — для голодных' },
+      { name: 'Бургер Говядина', tag: 'MAXI', price: 450, img: IMG.combo[0], desc: 'Большой говяжий бургер с овощами и соусом' },
+      { name: 'Тортилья Курица', tag: '', price: 350, img: IMG.tortilla[0], desc: 'Сытная тортилья с курицей, овощами и соусом' },
+      { name: 'Тортилья Говядина', tag: '', price: 370, img: IMG.tortilla[1], desc: 'Тортилья с говядиной — плотный перекус' }
+    ]
+  },
+  {
+    id: 'combo', label: 'Комбо, Картофель и Наггетсы', cover: IMG.combo[0],
+    items: [
+      { name: 'Комбо Шаурма Курица', tag: '', price: 630, img: IMG.combo[0], desc: 'Шаурма + гарнир + дополнение — всё сразу' },
+      { name: 'Комбо Шаурма Говядина', tag: '', price: 640, img: IMG.shaurma[2], desc: 'Сытный набор с говяжьей шаурмой' },
+      { name: 'Картофель-фри', tag: 'средняя', price: 260, img: IMG.fries[0], desc: 'Золотистый, хрустящий, с солью' },
+      { name: 'Картофель-фри', tag: 'большая', price: 295, img: IMG.fries[1], desc: 'Большая порция хрустящего картофеля' },
+      { name: 'Картофель по-деревенски', tag: 'средняя', price: 270, img: IMG.fries[2], desc: 'Ароматные дольки с пряностями' },
+      { name: 'Картофель по-деревенски', tag: 'большая', price: 305, img: 'photo_22.jpg', desc: 'Большая порция деревенских долек' },
+      { name: 'Наггетсы', tag: '9 шт.', price: 330, img: IMG.nuggets[0], desc: 'Куриные кусочки в хрустящей панировке' },
+      { name: 'Наггетсы', tag: '15 шт.', price: 430, img: 'photo_23.jpg', desc: 'Большой бокс наггетсов для компании' }
+    ]
+  },
+  {
+    id: 'addons', label: 'Добавки, Соусы и Салаты', cover: IMG.salad[0], noImg: true,
+    items: [
+      { name: 'Добавка Маринованный огурец', tag: '', price: 55, desc: 'Хрустящий — в шаурму или бургер' },
+      { name: 'Добавка Картофель фри', tag: '', price: 59, desc: 'Порция в дополнение к заказу' },
+      { name: 'Добавка Сыр', tag: '', price: 65, desc: 'Расплавленный сливочный сыр' },
+      { name: 'Добавка Халапеньо', tag: '', price: 55, desc: 'Для любителей поострее' },
+      { name: 'Соус Хайнц', tag: '', price: 85, desc: 'Порционный соус к любому блюду' },
+      { name: 'Маринованный лук', tag: '', price: 65, desc: 'По фирменному рецепту' },
+      { name: 'Лаваш', tag: '', price: 55, desc: 'Свежий, тонкий, ароматный' },
+      { name: 'Салат нежный (с капустой)', tag: '', price: 100, desc: 'Лёгкий салат с капустой' },
+      { name: 'Салат овощной', tag: '', price: 100, desc: 'Свежие овощи с заправкой' }
+    ]
+  }
+];
+MENU.forEach(cat => cat.items.forEach((it, i) => { it.id = cat.id + '-' + i; }));
+
+/* ================== СОСТОЯНИЕ ================== */
+const state = { cart: [], method: 'pickup', branchId: 'vor', currentCat: 'shaurma' };
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ================== КОРЗИНА ================== */
+function cartTotal() { return state.cart.reduce((s, r) => s + r.price * r.qty, 0); }
+function cartCount() { return state.cart.reduce((s, r) => s + r.qty, 0); }
+function qtyOf(id) { const r = state.cart.find(x => x.key === id); return r ? r.qty : 0; }
+
+function addItem(key) {
+  const [kind, id] = key.split(':');
+  let name, price, note = '';
+  if (kind === 'p') {
+    const p = PROMOS[id];
+    name = p.name; price = p.price; note = p.note;
+  } else {
+    const it = MENU.flatMap(c => c.items).find(x => x.id === id);
+    if (!it) return null;
+    name = it.name + (it.tag ? ' (' + it.tag + ')' : '');
+    price = it.price;
+    if (it.per) note = 'Цена за ' + it.per;
+  }
+  const row = state.cart.find(r => r.key === key);
+  if (row) row.qty++; else state.cart.push({ key, name, price, qty: 1, note });
+  updateAll();
+  return name;
+}
+
+function changeQty(key, delta) {
+  const row = state.cart.find(r => r.key === key);
+  if (!row) return;
+  row.qty += delta;
+  if (row.qty <= 0) state.cart = state.cart.filter(r => r.key !== key);
+  updateAll();
+}
+
+function updateAll() {
+  const t = cartTotal(), n = cartCount();
+  $('#cartTotal').textContent = fmt(t);
+  $('#submitTotal').textContent = fmt(t);
+  $('#barTotal').textContent = fmt(t);
+  $('#barCount').textContent = n;
+  $('#headCount').textContent = n;
+  $('#submitOrder').disabled = n === 0;
+  $('#submitOrder').classList.toggle('opacity-50', n === 0);
+  renderCart();
+  renderMenu(state.currentCat);
+}
+
+function renderCart() {
+  const box = $('#cartItems');
+  if (state.cart.length === 0) {
+    box.innerHTML = '';
+    $('#cartEmpty').classList.remove('hidden');
+    $('#orderBlock').classList.add('hidden');
+    $('#submitArea').classList.add('hidden');
+    return;
+  }
+  $('#cartEmpty').classList.add('hidden');
+  $('#orderBlock').classList.remove('hidden');
+  $('#submitArea').classList.remove('hidden');
+  box.innerHTML = state.cart.map(r => `
+    <div class="flex items-start gap-3 py-2.5">
+      <div class="min-w-0 flex-1">
+        <p class="text-sm font-extrabold leading-snug">${esc(r.name)}</p>
+        ${r.note ? `<p class="mt-1 text-[11px] leading-snug text-sand">${esc(r.note)}</p>` : ''}
+        <p class="mt-1.5 text-sm font-extrabold text-cheese">${fmt(r.price * r.qty)}</p>
+      </div>
+      <div class="flex shrink-0 flex-col items-end gap-2">
+        <button data-del="${r.key}" class="text-sand/70 transition hover:text-ember" aria-label="Удалить">
+          <i data-lucide="trash-2" class="h-4 w-4"></i>
+        </button>
+        <div class="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1">
+          <button data-dec="${r.key}" class="grid h-7 w-7 place-items-center rounded-full transition hover:bg-white/10" aria-label="Меньше">
+            <i data-lucide="minus" class="h-3.5 w-3.5"></i>
+          </button>
+          <span class="w-6 text-center text-sm font-extrabold">${r.qty}</span>
+          <button data-inc="${r.key}" class="grid h-7 w-7 place-items-center rounded-full bg-flame/20 text-flame transition hover:bg-flame/40" aria-label="Больше">
+            <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('<div class="h-px bg-white/5"></div>');
+  lucide.createIcons();
+}
+
+/* ================== МЕНЮ ================== */
+const TAB_ACTIVE = 'border-transparent bg-gradient-to-r from-flame to-ember text-white shadow-glow';
+const TAB_IDLE = 'border-white/10 bg-white/5 text-sand hover:border-white/25 hover:text-cream';
+
+function renderTabs() {
+  $('#tabs').innerHTML = MENU.map((c, i) => `
+    <button data-cat="${c.id}" class="shrink-0 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition ${i === 0 ? TAB_ACTIVE : TAB_IDLE}">
+      ${c.label}
+    </button>
+  `).join('');
+}
+
+function setCat(id) {
+  state.currentCat = id;
+  $$('#tabs [data-cat]').forEach(b => {
+    const on = b.dataset.cat === id;
+    b.className = 'shrink-0 inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-bold transition ' + (on ? TAB_ACTIVE : TAB_IDLE);
+  });
+  renderMenu(id);
+}
+
+function renderMenu(id) {
+  const cat = MENU.find(c => c.id === id);
+  if (!cat) return;
+  const strip = cat.noImg
+    ? `<div class="col-span-full flex items-center justify-between gap-3 rounded-2xl border border-flame/20 bg-gradient-to-r from-flame/15 via-panel to-panel px-5 py-4">
+         <p class="text-xl font-extrabold sm:text-2xl">${esc(cat.label)}</p>
+         <p class="shrink-0 text-sm font-bold text-sand">${cat.items.length} позиций</p>
+       </div>`
+    : `<div class="photo col-span-full h-28 sm:h-32 rounded-2xl border border-white/10">
+         <span class="pf"><i data-lucide="flame"></i>${esc(cat.label)}</span>
+         <img src="${imgUrl(cat.cover, 1200)}" alt="${esc(cat.label)}" loading="lazy" onerror="this.classList.add('img-dead')">
+         <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"></div>
+         <div class="absolute inset-0 flex flex-col justify-center p-5">
+           <p class="text-2xl font-extrabold sm:text-3xl">${esc(cat.label)}</p>
+           <p class="mt-1 text-sm text-sand">${cat.items.length} позиций в категории</p>
+         </div>
+       </div>`;
+  const note = cat.note
+    ? `<div class="col-span-full rounded-xl border border-flame/20 bg-flame/5 px-4 py-2.5 text-xs font-bold text-sand"><i data-lucide="flame" class="mr-1.5 inline h-3.5 w-3.5 text-flame"></i>${cat.note}</div>`
+    : '';
+  $('#menuGrid').innerHTML = strip + note + cat.items.map(it => {
+    const qty = qtyOf('i:' + it.id);
+    const controls = qty > 0
+      ? `<div class="flex items-center gap-1 rounded-xl border border-flame/40 bg-flame/10 p-1">
+           <button data-dec="i:${it.id}" class="grid h-8 w-8 place-items-center rounded-lg bg-white/10 transition hover:bg-white/20" aria-label="Меньше"><i data-lucide="minus" class="h-4 w-4"></i></button>
+           <span class="w-6 text-center text-sm font-extrabold">${qty}</span>
+           <button data-inc="i:${it.id}" class="grid h-8 w-8 place-items-center rounded-lg bg-gradient-to-r from-flame to-ember text-white transition hover:brightness-110" aria-label="Больше"><i data-lucide="plus" class="h-4 w-4"></i></button>
+         </div>`
+      : `<button data-add="${it.id}" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-flame to-ember px-3.5 py-2.5 text-sm font-bold text-white shadow-[0_8px_24px_-8px_rgba(255,87,34,.7)] transition hover:brightness-110 active:scale-95">
+           <i data-lucide="plus" class="h-4 w-4"></i>В корзину
+         </button>`;
+    if (cat.noImg) {
+      return `
+      <div class="group flex items-center gap-3 rounded-2xl border border-white/10 bg-panel p-4 transition duration-300 hover:border-flame/50 hover:shadow-[0_14px_44px_-16px_rgba(255,87,34,.45)]">
+        <div class="min-w-0 flex-1">
+          <h3 class="text-[15px] font-extrabold leading-snug">${esc(it.name)}</h3>
+          <p class="mt-0.5 text-xs leading-relaxed text-sand">${esc(it.desc)}</p>
+          <div class="mt-2 text-xl font-extrabold leading-none text-cheese">${fmt(it.price)}</div>
+        </div>
+        ${controls}
+      </div>`;
+    }
+    return `
+      <div class="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-panel transition duration-300 hover:border-flame/50 hover:shadow-[0_14px_44px_-16px_rgba(255,87,34,.45)]">
+        <div class="photo relative h-40 shrink-0">
+          <span class="pf"><i data-lucide="flame"></i>${esc(cat.label)}</span>
+          <img src="${photoUrl(it.img)}" alt="${esc(it.name + (it.tag ? ' ' + it.tag : ''))}" loading="lazy" decoding="async" onerror="this.classList.add('img-dead')" class="transition-transform duration-700 group-hover:scale-110">
+          ${it.tag ? `<span class="absolute left-3 top-3 rounded-full bg-black/55 px-2.5 py-1 text-[11px] font-extrabold backdrop-blur">${esc(it.tag)}</span>` : ''}
+        </div>
+        <div class="flex flex-1 flex-col p-4">
+          <h3 class="text-[15px] font-extrabold leading-snug">${esc(it.name)}</h3>
+          <p class="mt-1 text-xs leading-relaxed text-sand">${esc(it.desc)}</p>
+          <div class="mt-auto flex items-end justify-between gap-3 pt-3">
+            <div class="text-xl font-extrabold leading-none text-cheese">
+              ${fmt(it.price)}${it.per ? `<span class="block pt-1 text-[11px] font-bold text-sand">за ${it.per}</span>` : ''}
+            </div>
+            ${controls}
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  lucide.createIcons();
+}
+
+/* ================== ФИЛИАЛЫ ================== */
+const PILL_ACTIVE = 'border-transparent bg-gradient-to-r from-flame to-ember text-white shadow-glow';
+const PILL_IDLE = 'border-white/10 bg-white/5 text-sand hover:border-white/25 hover:text-cream';
+
+function renderHeaderBranch() {
+  $('#hdrPills').innerHTML = BRANCHES.map(b => {
+    const on = b.id === state.branchId;
+    return `<button data-hdrbranch="${b.id}" class="rounded-xl border px-3.5 py-2 text-sm font-bold transition ${on ? PILL_ACTIVE : PILL_IDLE}">${b.pill}</button>`;
+  }).join('');
+  $('#hdrSelect').innerHTML = BRANCHES.map(b =>
+    `<option value="${b.id}" ${b.id === state.branchId ? 'selected' : ''}>${b.pill}</option>`
+  ).join('');
+  const b = BRANCHES.find(x => x.id === state.branchId);
+  $('#hdrPhoneNum').textContent = b.phone;
+  $('#hdrPhone').href = 'tel:' + b.tel;
+  $('#hdrPhoneBtn').href = 'tel:' + b.tel;
+}
+
+function setBranch(id) {
+  state.branchId = id;
+  renderHeaderBranch();
+  renderBranches();
+}
+
+function renderBranches() {
+  $('#branchOpts').innerHTML = BRANCHES.map(b => {
+    const sel = state.branchId === b.id;
+    return `
+      <button data-setbranch="${b.id}" class="flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition ${sel ? 'border-flame bg-flame/10' : 'border-white/10 bg-white/5 hover:border-white/25'}">
+        <span class="min-w-0">
+          <span class="block truncate text-sm font-extrabold">${b.address}</span>
+          <span class="block text-xs font-bold text-sand">${b.phone}</span>
+        </span>
+        <span class="grid h-5 w-5 shrink-0 place-items-center rounded-full border ${sel ? 'border-flame bg-flame text-white' : 'border-white/20'}">
+          ${sel ? '<i data-lucide="check" class="h-3.5 w-3.5"></i>' : ''}
+        </span>
+      </button>`;
+  }).join('');
+  const b = BRANCHES.find(x => x.id === state.branchId);
+  const ph = $('#branchPhone');
+  if (b) {
+    ph.classList.remove('hidden');
+    const link = $('#branchPhoneLink');
+    link.href = 'tel:' + b.tel;
+    link.textContent = 'Позвонить в филиал: ' + b.phone;
+  } else {
+    ph.classList.add('hidden');
+  }
+  $('#branchError').classList.toggle('hidden', !!state.branchId);
+  lucide.createIcons();
+}
+
+/* ================== СПОСОБ ПОЛУЧЕНИЯ ================== */
+function setMethod(m) {
+  state.method = m;
+  $$('#methodBtns [data-method]').forEach(b => {
+    const on = b.dataset.method === m;
+    b.className = 'method-btn inline-flex items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-bold transition '
+      + (on ? 'bg-gradient-to-r from-flame to-ember text-white shadow-glow' : 'text-sand hover:text-cream');
+  });
+  $('#deliveryHint').classList.toggle('hidden', m !== 'delivery');
+}
+
+/* ================== МОДАЛКА ================== */
+function openCart() {
+  $('#successView').classList.add('hidden');
+  $('#cartView').classList.remove('hidden');
+  $('#cartModal').classList.add('open');
+  document.body.classList.add('lock');
+}
+function closeCart() {
+  $('#cartModal').classList.remove('open');
+  document.body.classList.remove('lock');
+}
+
+/* ================== ЗАКАЗ ================== */
+function submitOrder() {
+  const name = $('#fName').value.trim();
+  const phoneDigits = $('#fPhone').value.replace(/\D/g, '');
+  let ok = true;
+
+  $('#fName').classList.toggle('err', name.length < 2);
+  $('#fNameErr').classList.toggle('hidden', name.length >= 2);
+  if (name.length < 2) ok = false;
+
+  $('#fPhone').classList.toggle('err', phoneDigits.length < 10);
+  $('#fPhoneErr').classList.toggle('hidden', phoneDigits.length >= 10);
+  if (phoneDigits.length < 10) ok = false;
+
+  if (!state.branchId) {
+    $('#branchError').classList.remove('hidden');
+    ok = false;
+  }
+
+  if (!ok || state.cart.length === 0) return;
+
+  const branch = BRANCHES.find(b => b.id === state.branchId);
+  const items = state.cart.map(r => ({ ...r }));
+  const total = cartTotal();
+  const orderNo = 'FUG-' + String(Date.now()).slice(-5);
+  const methodLabel = state.method === 'delivery' ? 'Доставка' : 'Самовывоз';
+
+  $('#successView').innerHTML = `
+    <div class="text-center">
+      <div class="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-400">
+        <i data-lucide="check" class="h-8 w-8"></i>
+      </div>
+      <h3 class="mt-4 text-2xl font-extrabold">Заказ оформлен!</h3>
+      <p class="mt-1 text-sm text-sand">Спасибо, <span class="font-bold text-cream">${esc(name)}</span>! Номер заказа: <span class="font-bold text-cheese">№ ${orderNo}</span></p>
+
+      <div class="mt-6 rounded-2xl border border-dashed border-white/15 bg-white/5 p-5 text-left text-sm">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sand">Способ получения</span>
+          <span class="font-extrabold">${methodLabel}</span>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between gap-3">
+          <span class="text-sand">Филиал</span>
+          <span class="text-right font-extrabold">${esc(branch.address)}</span>
+        </div>
+        <div class="mt-2.5 flex items-center justify-between gap-3">
+          <span class="text-sand">Телефон</span>
+          <a href="tel:${branch.tel}" class="font-extrabold text-cheese transition hover:text-flame">${branch.phone}</a>
+        </div>
+        <div class="my-3 h-px bg-white/10"></div>
+        ${items.map(r => `
+          <div class="flex items-start justify-between gap-3 py-1">
+            <span class="min-w-0">${esc(r.name)} <span class="text-sand">× ${r.qty}</span></span>
+            <span class="shrink-0 font-bold">${fmt(r.price * r.qty)}</span>
+          </div>
+        `).join('')}
+        <div class="my-3 h-px bg-white/10"></div>
+        <div class="flex items-center justify-between text-base font-extrabold">
+          <span>Итого</span><span class="text-cheese">${fmt(total)}</span>
+        </div>
+      </div>
+
+      <p class="mt-4 text-xs leading-relaxed text-sand">
+        Мы свяжемся с вами по телефону для подтверждения заказа.
+        Оплата — наличными или переводом при получении.${state.method === 'delivery' ? ' Адрес доставки оператор уточнит при звонке.' : ''}
+      </p>
+
+      <div class="mt-6 grid gap-2.5">
+        <a href="tel:${branch.tel}" class="btn-fire w-full px-5 py-3.5 text-sm">
+          <i data-lucide="phone-call" class="h-4 w-4"></i>Позвонить в филиал
+        </a>
+        <button data-done class="btn-ghost w-full px-5 py-3.5 text-sm">Готово</button>
+      </div>
+    </div>`;
+
+  state.cart = [];
+  updateAll();
+  $('#cartView').classList.add('hidden');
+  $('#successView').classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function resetForm() {
+  $('#fName').value = '';
+  $('#fPhone').value = '';
+  $('#fComment').value = '';
+  $('#fName').classList.remove('err');
+  $('#fPhone').classList.remove('err');
+  $('#fNameErr').classList.add('hidden');
+  $('#fPhoneErr').classList.add('hidden');
+  setMethod('pickup');
+}
+
+/* ================== ТОСТ ================== */
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast');
+  t.innerHTML = '<i data-lucide="check" class="mr-1.5 inline h-4 w-4 text-emerald-400"></i>' + msg;
+  t.classList.add('show');
+  lucide.createIcons();
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+/* ================== СОБЫТИЯ ================== */
+document.addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add) { const name = addItem('i:' + add.dataset.add); if (name) toast('Добавлено: ' + name); return; }
+
+  const promo = e.target.closest('[data-promo]');
+  if (promo) { addItem('p:' + promo.dataset.promo); openCart(); return; }
+
+  const pick = e.target.closest('[data-pick]');
+  if (pick) { setBranch(pick.dataset.pick); openCart(); toast('Филиал выбран: ' + BRANCHES.find(b => b.id === pick.dataset.pick).address); return; }
+
+  const hdrb = e.target.closest('[data-hdrbranch]');
+  if (hdrb) { setBranch(hdrb.dataset.hdrbranch); toast('Филиал: ' + BRANCHES.find(b => b.id === hdrb.dataset.hdrbranch).address); return; }
+
+  const setb = e.target.closest('[data-setbranch]');
+  if (setb) { setBranch(setb.dataset.setbranch); return; }
+
+  const inc = e.target.closest('[data-inc]');
+  if (inc) { changeQty(inc.dataset.inc, 1); return; }
+
+  const dec = e.target.closest('[data-dec]');
+  if (dec) { changeQty(dec.dataset.dec, -1); return; }
+
+  const del = e.target.closest('[data-del]');
+  if (del) { changeQty(del.dataset.del, -999); return; }
+
+  const cat = e.target.closest('[data-cat]');
+  if (cat) { setCat(cat.dataset.cat); return; }
+
+  const m = e.target.closest('[data-method]');
+  if (m) { setMethod(m.dataset.method); return; }
+
+  const done = e.target.closest('[data-done]');
+  if (done) { closeCart(); resetForm(); return; }
+
+  const gomenu = e.target.closest('[data-gomenu]');
+  if (gomenu) {
+    closeCart();
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    return;
+  }
+});
+
+$('#hdrSelect').addEventListener('change', e => setBranch(e.target.value));
+
+$('#openCartTop').addEventListener('click', openCart);
+$('#heroOrder').addEventListener('click', openCart);
+$('#cartBarBtn').addEventListener('click', openCart);
+$('#footerCart').addEventListener('click', openCart);
+$('#closeCart').addEventListener('click', closeCart);
+$('#cartBackdrop').addEventListener('click', closeCart);
+$('#submitOrder').addEventListener('click', submitOrder);
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && $('#cartModal').classList.contains('open')) closeCart();
+});
+
+/* Маска телефона */
+$('#fPhone').addEventListener('input', e => {
+  let d = e.target.value.replace(/\D/g, '');
+  if (d.startsWith('7') || d.startsWith('8')) d = d.slice(1);
+  d = d.slice(0, 10);
+  let out = '+7';
+  if (d.length > 0) out += ' (' + d.slice(0, 3);
+  if (d.length >= 3) out += ') ' + d.slice(3, 6);
+  if (d.length >= 6) out += '-' + d.slice(6, 8);
+  if (d.length >= 8) out += '-' + d.slice(8, 10);
+  e.target.value = d.length ? out : '';
+  $('#fPhone').classList.remove('err');
+  $('#fPhoneErr').classList.add('hidden');
+});
+
+/* Появление секций при прокрутке */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); }
+  });
+}, { threshold: 0.1 });
+$$('[data-reveal]').forEach(el => io.observe(el));
+
+/* ================== ИНИЦИАЛИЗАЦИЯ ================== */
+$('#year').textContent = new Date().getFullYear();
+renderTabs();
+renderHeaderBranch();
+renderBranches();
+setMethod('pickup');
+renderMenu('shaurma');
+updateAll();
+lucide.createIcons();
+</script>
+</body>
+</html>

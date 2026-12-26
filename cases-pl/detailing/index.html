@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>ZARYAD — studio detailingu</title>
+<meta name="description" content="ZARYAD — studio detailingu: mycie detailingowe nadwozia, polerowanie lakieru, powłoka ceramiczna i czyszczenie oraz pranie wnętrza. Rezerwacja w 2 minuty.">
+<meta property="og:locale" content="pl_PL">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #07090c;
+    --panel: #12161d;
+    --panel-2: #171c25;
+    --line: #252d3a;
+    --line-2: #313b4c;
+    --text: #f2f5fa;
+    --muted: #93a0b3;
+    --accent: #2de1c2;
+    --accent-2: #7bf7e0;
+    --accent-ink: #04211c;
+    --violet: #8b7cff;
+    --radius: 20px;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background:
+      radial-gradient(1100px 520px at 78% -8%, rgba(45, 225, 194, .16), transparent 62%),
+      radial-gradient(900px 500px at 8% 22%, rgba(139, 124, 255, .10), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .container { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  section { scroll-margin-top: 90px; }
+
+  /* ---------- header ---------- */
+  .site-header { position: sticky; top: 0; z-index: 30; backdrop-filter: blur(14px); background: rgba(7, 9, 12, .74); border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #1fb7a0); color: var(--accent-ink); font-weight: 900; font-size: 18px; box-shadow: 0 8px 24px rgba(45, 225, 194, .3); }
+  .brand-name { font-weight: 800; letter-spacing: .14em; font-size: 15px; }
+  .brand-sub { display: block; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; color: var(--muted); }
+  .nav-links { display: flex; gap: 26px; font-size: 14px; color: var(--muted); }
+  .nav-links a { text-decoration: none; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta { display: flex; align-items: center; gap: 14px; }
+  .nav-phone { font-family: var(--mono); font-size: 14px; text-decoration: none; color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 12px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s, border-color .2s; font-family: inherit; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-accent { background: linear-gradient(135deg, var(--accent), #22c4aa); color: var(--accent-ink); box-shadow: 0 12px 30px rgba(45, 225, 194, .26); }
+  .btn-accent:hover { box-shadow: 0 16px 36px rgba(45, 225, 194, .34); }
+  .btn-ghost { border-color: var(--line-2); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent-2); }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 90px 0 80px; }
+  .hero-bg { position: absolute; inset: 0; background-image: url("img/photo-1552519507-da3b142c6e3d.webp"); background-size: cover; background-position: center 30%; opacity: .38; transform: scale(1.04); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,9,12,.97) 18%, rgba(7,9,12,.72) 52%, rgba(7,9,12,.45) 100%); }
+  .hero-grid { position: relative; z-index: 2; display: grid; gap: 34px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; justify-self: start; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(45, 225, 194, .35); background: rgba(45, 225, 194, .08); color: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(45, 225, 194, .8); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(45, 225, 194, 0); } 100% { box-shadow: 0 0 0 0 rgba(45, 225, 194, 0); } }
+  h1 { font-size: clamp(38px, 5.6vw, 66px); line-height: 1.03; letter-spacing: -.03em; font-weight: 900; max-width: 760px; }
+  h1 .grad { background: linear-gradient(100deg, var(--accent), #b9fff1 55%, var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-lead { max-width: 560px; color: #c2ccd9; font-size: 17px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 12px 40px; padding-top: 26px; border-top: 1px solid var(--line); max-width: 760px; }
+  .hero-stats div { display: flex; flex-direction: column; gap: 2px; }
+  .hero-stats b { display: block; font-size: 30px; letter-spacing: -.02em; font-family: var(--mono); color: var(--accent-2); }
+  .hero-stats span { font-size: 13px; color: var(--muted); }
+
+  /* ---------- services ---------- */
+  .section { padding: 84px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  h2 { font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.02em; font-weight: 850; margin-top: 8px; }
+  .section-head p { color: var(--muted); max-width: 480px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .service { position: relative; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 12px; transition: border-color .25s, transform .25s; }
+  .service:hover { border-color: rgba(45, 225, 194, .4); transform: translateY(-3px); }
+  .service.featured { border-color: rgba(45, 225, 194, .5); box-shadow: 0 22px 50px rgba(45, 225, 194, .10); }
+  .service-badge { position: absolute; top: -12px; left: 22px; padding: 5px 11px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .service-ico { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; background: rgba(45, 225, 194, .1); color: var(--accent); }
+  .service-ico svg { width: 24px; height: 24px; }
+  .service h3 { font-size: 20px; }
+  .service p { color: var(--muted); font-size: 14.5px; }
+  .service-meta { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--line); }
+  .service-meta .price { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--accent-2); }
+  .service-meta .time { font-size: 12.5px; color: var(--muted); }
+  .service .pick { align-self: start; margin-top: 8px; }
+
+  /* ---------- works ---------- */
+  .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .work { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); min-height: 330px; background: var(--panel); }
+  .work img { width: 100%; height: 100%; min-height: 330px; object-fit: cover; transition: transform .6s ease; }
+  .work:hover img { transform: scale(1.06); }
+  .work figcaption { position: absolute; inset: auto 0 0 0; padding: 26px 22px 20px; background: linear-gradient(180deg, transparent, rgba(7,9,12,.94)); }
+  .work .tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .work h3 { font-size: 18px; }
+  .work p { font-size: 13px; color: var(--muted); }
+
+  /* ---------- booking ---------- */
+  .booking { position: relative; overflow: hidden; border-radius: 26px; border: 1px solid var(--line-2); background: radial-gradient(700px 320px at 85% 0%, rgba(45,225,194,.14), transparent 60%), linear-gradient(160deg, #111720, #0a0d12); padding: 46px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; }
+  .booking h2 { margin-bottom: 12px; }
+  .booking p { color: var(--muted); }
+  .booking-info { display: flex; flex-direction: column; gap: 16px; margin-top: 26px; }
+  .info-row { display: flex; gap: 12px; align-items: flex-start; }
+  .info-row svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
+  .info-row b { display: block; font-size: 14px; }
+  .info-row span { font-size: 13px; color: var(--muted); }
+  form { display: grid; gap: 14px; align-content: start; }
+  .field { display: grid; gap: 6px; }
+  .field label { font-size: 13px; color: var(--muted); }
+  .field input, .field textarea {
+    width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid var(--line-2);
+    background: #0b0f15; color: var(--text); font: inherit; font-size: 14.5px; transition: border-color .2s, box-shadow .2s;
+  }
+  .field textarea { resize: vertical; min-height: 86px; }
+  .field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(45, 225, 194, .16); }
+  .field .err { color: #ff8a8a; font-size: 12.5px; min-height: 16px; }
+  form .btn { width: 100%; padding: 15px; font-size: 15px; }
+  .success { display: none; margin-top: 16px; padding: 16px 18px; border-radius: 12px; border: 1px solid rgba(45,225,194,.4); background: rgba(45,225,194,.08); color: var(--accent-2); font-size: 14.5px; }
+  .success.show { display: block; }
+
+  /* ---------- reviews ---------- */
+  .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .review { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .stars { color: #ffd166; letter-spacing: 3px; font-size: 15px; }
+  .review p { color: #cfd8e3; font-size: 14.5px; margin: 12px 0 18px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent), #7bf7e0); }
+  .reviewer b { font-size: 14px; display: block; }
+  .reviewer span { font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- footer ---------- */
+  .site-footer { border-top: 1px solid var(--line); padding: 44px 0; margin-top: 40px; }
+  .footer-inner { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 1000px) {
+    .nav-links { display: none; }
+    .services-grid, .works, .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .booking { grid-template-columns: 1fr; padding: 32px; }
+  }
+  @media (max-width: 640px) {
+    .services-grid, .works, .reviews { grid-template-columns: 1fr; }
+    .nav-phone { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .nav-cta .btn { padding: 11px 15px; font-size: 13px; }
+    h1 { font-size: clamp(32px, 9vw, 44px); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="ZARYAD — studio detailingu">
+      <span class="brand-mark">Z</span>
+      <span><span class="brand-name">ZARYAD</span><span class="brand-sub">studio detailingu</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Nawigacja">
+      <a href="#services">Usługi</a>
+      <a href="#works">Realizacje</a>
+      <a href="#reviews">Opinie</a>
+      <a href="#booking">Kontakt</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+48225001020">+48 22 500 10 20</a>
+      <a class="btn btn-accent" href="#booking">Zarezerwuj</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <span class="eyebrow"><span class="pulse"></span> 3 wolne terminy w tym tygodniu</span>
+      <h1>Twój samochód<br>wygląda jak prosto z <span class="grad">salonu</span></h1>
+      <p class="hero-lead">Detailing to nie mycie — to rzemiosło. Dokładne czyszczenie, polerowanie lakieru i ceramiczna ochrona — co najmniej 4 godziny skrupulatnej pracy w naszym studiu.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="#booking">Rezerwuj online</a>
+        <a class="btn btn-ghost" href="#services">Usługi i ceny</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>4&nbsp;500+</b><span>samochodów po detailingu</span></div>
+        <div><b>9 lat</b><span>doświadczenia w studiu</span></div>
+        <div><b>4,9</b><span>ocena w Google</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">01 — usługi</span>
+          <h2>Co robimy dla twojego samochodu</h2>
+        </div>
+        <p>Stałe pakiety — bez „plus coś jeszcze”. Cenę znasz przed rozpoczęciem pracy.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service">
+          <span class="service-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13c1.5-4.5 5-7 9-7s7.5 2.5 9 7"/><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="17" r="2.2"/><path d="M8.2 17h7.6"/></svg></span>
+          <h3>Mycie detailingowe nadwozia</h3>
+          <p>Karoseria, felgi, nadkola i progi. Usuwamy brud, smołę i owady środkami bezdotykowymi.</p>
+          <div class="service-meta"><span class="price">od 110 zł</span><span class="time">≈ 2 godz.</span></div>
+          <button class="btn btn-ghost pick" type="button" data-service="Mycie detailingowe nadwozia">Zarezerwuj</button>
+        </article>
+        <article class="service featured">
+          <span class="service-badge">bestseller</span>
+          <span class="service-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.4L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.6z"/></svg></span>
+          <h3>Polerowanie + powłoka ceramiczna</h3>
+          <p>Usuwamy mikrozarysowania i chronimy lakier powłoką ceramiczną 9H — 2 lata hydrofobowej ochrony i połysku.</p>
+          <div class="service-meta"><span class="price">od 520 zł</span><span class="time">≈ 1 dzień</span></div>
+          <button class="btn btn-accent pick" type="button" data-service="Polerowanie + powłoka ceramiczna">Zarezerwuj</button>
+        </article>
+        <article class="service">
+          <span class="service-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-3.3 2.7-6 6-6h4c3.3 0 6 2.7 6 6"/><path d="M7 16v2M17 16v2M9 6h6"/><circle cx="12" cy="6" r="2"/></svg></span>
+          <h3>Czyszczenie i pranie wnętrza</h3>
+          <p>Tkanina, skóra, podsufitka i elementy plastikowe. Usuwamy plamy, zapachy oraz ślady zostawione przez dzieci i kawę.</p>
+          <div class="service-meta"><span class="price">od 280 zł</span><span class="time">≈ 5 godz.</span></div>
+          <button class="btn btn-ghost pick" type="button" data-service="Czyszczenie i pranie wnętrza">Zarezerwuj</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section" id="works">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="kicker">02 — realizacje</span>
+          <h2>Przed i po — bez filtrów</h2>
+        </div>
+        <p>Każde auto fotografujemy na jasnym tle, żebyś zobaczył rzeczywisty stan lakieru.</p>
+      </div>
+      <div class="works">
+        <figure class="work">
+          <img src="img/photo-1601362840469-51e4d8d58785.webp" alt="Polerowanie karoserii czarnego sedana">
+          <figcaption><span class="tag">Toyota Camry</span><h3>Polerowanie + powłoka ceramiczna</h3><p>Pełny proces, 2 dni</p></figcaption>
+        </figure>
+        <figure class="work">
+          <img src="img/photo-1520340356584-f9917d1eea6f.webp" alt="Mycie samochodu w studiu">
+          <figcaption><span class="tag">BMW X5</span><h3>Mycie detailingowe nadwozia</h3><p>Karoseria i komora silnika</p></figcaption>
+        </figure>
+        <figure class="work">
+          <img src="img/photo-1503376780353-7e6692767b70.webp" alt="Czarne auto sportowe po detailingu">
+          <figcaption><span class="tag">Porsche 911</span><h3>Czyszczenie i pranie wnętrza</h3><p>Skóra i Alcantara</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section" id="booking">
+    <div class="container">
+      <div class="booking">
+        <div>
+          <span class="kicker">03 — rezerwacja</span>
+          <h2>Wybierz datę —<br>resztą zajmiemy się my</h2>
+          <p>Oddzwonimy w ciągu 15 minut, ocenimy auto i potwierdzimy cenę przed rozpoczęciem pracy.</p>
+          <div class="booking-info">
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <div><b>Adres studia</b><span>ul. Puławska 18/2, Warszawa</span></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+              <div><b>Godziny otwarcia</b><span>Codziennie 09:00–21:00</span></div>
+            </div>
+            <div class="info-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg>
+              <div><b>Lub zadzwoń</b><span>+48 22 500 10 20</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <form id="bookingForm" novalidate>
+            <div class="field">
+              <label for="name">Imię</label>
+              <input id="name" name="name" type="text" placeholder="Jak możemy się do ciebie zwracać?" autocomplete="name">
+              <span class="err" data-err="name"></span>
+            </div>
+            <div class="field">
+              <label for="phone">Telefon</label>
+              <input id="phone" name="phone" type="tel" placeholder="+48 ___ ___ ___" autocomplete="tel">
+              <span class="err" data-err="phone"></span>
+            </div>
+            <div class="field">
+              <label for="service">Usługa</label>
+              <select id="service" name="service">
+                <option>Polerowanie + powłoka ceramiczna</option>
+                <option>Mycie detailingowe nadwozia</option>
+                <option>Czyszczenie i pranie wnętrza</option>
+              </select>
+              <span class="err" data-err="service"></span>
+            </div>
+            <button class="btn btn-accent" type="submit">Zarezerwuj detailing</button>
+            <div class="success" id="bookingSuccess" role="status">Dziękujemy! Twoje zgłoszenie zostało przyjęte — oddzwonimy w ciągu 15 minut.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="section-head">
+        <div><span class="kicker">04 — opinie</span><h2>Co mówią nasi klienci</h2></div>
+        <p>4,9 na 5 w Google · 412 opinii</p>
+      </div>
+      <div class="reviews">
+        <article class="review">
+          <div class="stars" aria-label="5 na 5">★★★★★</div>
+          <p>„Auto było polerowane i pokryte powłoką ceramiczną. Miesiąc później brud nawet nie łapie lakieru — w deszczu wszystko po prostu spływa. Ekipa nie spieszyła się i pokazała mi każdy etap.”</p>
+          <div class="reviewer"><span class="avatar">AK</span><div><b>Aleksander K.</b><span>Toyota Camry</span></div></div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 na 5">★★★★★</div>
+          <p>„Po dwójce dzieci i psie oddałam auto do czyszczenia i prania wnętrza — kabina wygląda jak nowa, a zapach całkiem zniknął. Cenę podali z góry i nie zmienili jej po oględzinach; to wiele warte.”</p>
+          <div class="reviewer"><span class="avatar">MS</span><div><b>Marta S.</b><span>Kia Sorento</span></div></div>
+        </article>
+        <article class="review">
+          <div class="stars" aria-label="5 na 5">★★★★★</div>
+          <p>„Zarezerwowałem online wieczorem, a autem zajęli się od razu następnego ranka. Zrobili mycie detailingowe i komorę silnika, a potem sfotografowali stan przed i po. Bez zbędnego nadęcia, bez ceregieli — po prostu bardzo dobra robota.”</p>
+          <div class="reviewer"><span class="avatar">DW</span><div><b>Dawid W.</b><span>BMW X5</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <span>© 2026 ZARYAD — studio detailingu. Warszawa.</span>
+    <span>Codziennie 09:00–21:00 · +48 22 500 10 20</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const form = document.getElementById('bookingForm');
+    const success = document.getElementById('bookingSuccess');
+    if (!form) return;
+    document.querySelectorAll('.pick').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const select = document.getElementById('service');
+        if (select) select.value = btn.getAttribute('data-service') || '';
+        const booking = document.getElementById('booking');
+        if (booking) {
+          const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+          booking.scrollIntoView({ behavior: behavior, block: 'start' });
+        }
+        const nameInput = document.getElementById('name');
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      });
+    });
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      let ok = true;
+      const name = form.name.value.trim();
+      const phone = form.phone.value.replace(/\D/g, '');
+      if (name.length < 2) {
+        form.querySelector('[data-err="name"]').textContent = 'Podaj imię';
+        ok = false;
+      } else {
+        form.querySelector('[data-err="name"]').textContent = '';
+      }
+      if (phone.length < 9) {
+        form.querySelector('[data-err="phone"]').textContent = 'Podaj numer telefonu';
+        ok = false;
+      } else {
+        form.querySelector('[data-err="phone"]').textContent = '';
+      }
+      if (!ok) return;
+      success.classList.add('show');
+      form.querySelector('button[type="submit"]').textContent = 'Zgłoszenie wysłane ✓';
+      form.querySelector('button[type="submit"]').disabled = true;
+    });
+  })();
+</script>
+</body>
+</html>

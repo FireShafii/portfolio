@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D0F12">
+  <meta name="description" content="COVIN — a car wash and detailing network in Warsaw. Touchless wash, deep interior cleaning, engine wash. 3 locations, daily 09:00–21:00. 10% off + free tire dressing with online booking.">
+  <title>COVIN — Car Washes &amp; Detailing in Warsaw | Book Online</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FF6B00'/%3E%3Ctext x='32' y='45' font-family='Arial Black, Arial' font-size='38' font-weight='900' text-anchor='middle' fill='%230D0F12'%3EC%3C/text%3E%3C/svg%3E">
+
+  <style>
+    /* ============ BASE / VARIABLES ============ */
+    :root {
+      --bg: #0D0F12;
+      --card: rgba(18, 22, 28, .55);
+      --orange: #FF6B00;
+      --gold: #FFA800;
+      --ok: #3DDC84;
+      --vk: #2688EB;
+      --text: #F5F7FA;
+      --muted: #9AA3AF;
+      --line: rgba(255, 255, 255, .08);
+      --grad: linear-gradient(135deg, #FF6B00 0%, #FFA800 100%);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background .8s ease;
+    }
+
+    [hidden] { display: none !important; }
+    /* Image failed to load — hide it and show the gradient placeholder */
+    .img-missing { display: none !important; }
+
+    ::selection { background: var(--orange); color: #0D0F12; }
+
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2A2F38; border-radius: 8px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
+
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+
+    .container { width: min(1200px, 100% - 48px); margin-inline: auto; }
+
+    /* ============ BUTTONS ============ */
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border: 1px solid transparent; border-radius: 14px;
+      font-family: inherit; font-weight: 800; font-size: 15px;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 14px 22px; cursor: pointer; text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+      -webkit-tap-highlight-color: transparent;
+      isolation: isolate;
+    }
+    .btn > * { position: relative; z-index: 2; }
+    .btn:active { transform: scale(.97); }
+
+    .btn-primary {
+      background: transparent; color: var(--text);
+      border-color: rgba(255, 168, 0, .45);
+    }
+    .btn-primary:hover { border-color: var(--gold); box-shadow: 0 0 24px rgba(255, 168, 0, .25); }
+
+    .btn-gradient {
+      background: var(--grad); color: #0D0F12;
+      box-shadow: 0 8px 28px rgba(255, 107, 0, .32);
+    }
+    .btn-gradient::after {
+      content: ''; position: absolute; top: -20%; bottom: -20%; width: 45%; left: 0; z-index: 1;
+      background: linear-gradient(115deg, transparent 0%, rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .2) 55%, transparent 100%);
+      transform: translateX(-180%) skewX(-18deg);
+      animation: shine 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .btn-gradient:hover::after { animation-duration: 1.1s; }
+    .btn-gradient:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 44px rgba(255, 107, 0, .55), 0 0 60px rgba(255, 168, 0, .25);
+    }
+    .btn-gradient .arrow { transition: transform .18s ease; }
+    .btn-gradient:hover .arrow { transform: translateX(4px); }
+
+    .btn-vk { background: var(--vk); color: #fff; box-shadow: 0 8px 26px rgba(38, 136, 235, .28); }
+    .btn-vk:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(38, 136, 235, .42); }
+
+    .btn-block { width: 100%; }
+    .btn-lg { font-size: 16px; padding: 17px 26px; border-radius: 16px; }
+    .btn-sm { font-size: 13px; padding: 11px 16px; border-radius: 12px; }
+
+    @keyframes shine {
+      0% { transform: translateX(-180%) skewX(-18deg); }
+      55%, 100% { transform: translateX(340%) skewX(-18deg); }
+    }
+
+    /* ============ INLINE SVG ICONS (instead of emoji) ============ */
+    .ic-svg { flex: 0 0 auto; display: block; }
+    .btn svg.ic-svg { color: inherit; }
+    .btn-primary svg.ic-svg { color: var(--gold); }
+    .btn-gradient svg.ic-svg { color: #0D0F12; }
+    .btn-vk svg.ic-svg { color: #fff; }
+
+    /* ============ HEADER ============ */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(13, 15, 18, .78);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; gap: 22px; min-height: 76px; }
+    .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; margin-right: auto; }
+    .logo-mark {
+      width: 44px; height: 44px; flex: 0 0 44px;
+      display: grid; place-items: center;
+      background: var(--grad); border-radius: 12px;
+      font-family: 'Unbounded', 'Arial Black', sans-serif;
+      font-weight: 900; font-size: 24px; color: #0D0F12;
+      box-shadow: 0 6px 22px rgba(255, 107, 0, .45);
+    }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-top { font-size: 10px; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
+    .logo-name { font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 900; font-size: 21px; letter-spacing: .06em; color: var(--text); }
+    .logo-name b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+    .header-location { display: flex; flex-direction: column; gap: 2px; }
+    .header-location label { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+    .header-hours { display: flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: #D6DBE3; white-space: nowrap; }
+    .header-hours .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--grad); box-shadow: 0 0 10px rgba(255, 122, 0, .8); animation: pulse 2s ease-in-out infinite; }
+    .header-hours small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); }
+
+    .header-phone { font-family: 'Unbounded', 'Arial Black', sans-serif; font-weight: 700; font-size: 15.5px; color: var(--text); text-decoration: none; white-space: nowrap; transition: color .18s ease, opacity .25s ease; }
+    .header-phone:hover { color: var(--gold); }
+    .header-phone.swap { opacity: 0; }
+
+    .burger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 12px;
+      background: rgba(255, 255, 255, .04); cursor: pointer;
+    }
+    .burger span { display: block; width: 20px; height: 2px; margin-inline: auto; background: var(--text); border-radius: 2px; transition: transform .25s ease, opacity .25s ease; }
+    .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-panel {
+      display: none; flex-direction: column; gap: 16px;
+      padding: 18px 24px 22px;
+      background: rgba(16, 19, 24, .97);
+      border-bottom: 1px solid var(--line);
+    }
+    .mobile-panel .mobile-hours, .mobile-panel .mobile-phone { font-weight: 700; }
+    .mobile-panel .mobile-hours { display: inline-flex; align-items: center; gap: 8px; }
+    .mobile-panel .mobile-hours svg { color: var(--gold); }
+    .mobile-panel .mobile-phone { color: var(--gold); text-decoration: none; font-family: 'Unbounded', sans-serif; font-size: 15px; }
+
+    /* ============ HERO / BACKGROUND ============ */
+    .hero {
+      position: relative; z-index: 2; isolation: isolate;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; align-items: center;
+      padding: 104px 0 72px;
+    }
+
+    .hero-bg-fallback {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(58% 62% at 78% 68%, rgba(255, 122, 0, .22), transparent 70%),
+        radial-gradient(42% 48% at 88% 100%, rgba(255, 168, 0, .16), transparent 65%),
+        linear-gradient(180deg, #0B0D10 0%, #14161B 52%, #1A120B 100%);
+    }
+
+    .hero-photo { position: absolute; inset: 0; overflow: hidden; transition: opacity 1.3s ease; }
+    .hero-photo img {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.02);
+      animation: photoDrift 22s ease-in-out infinite alternate;
+    }
+    @keyframes photoDrift { to { transform: scale(1.08) translateX(-1.2%); } }
+
+    /* "After rain" — car beaded with raindrops (images/hero-before.webp) */
+    .hero-photo-rain {
+      z-index: 1; opacity: 1;
+      background:
+        radial-gradient(50% 70% at 75% 60%, rgba(120, 140, 165, .12), transparent 70%),
+        linear-gradient(160deg, #23272E 0%, #14161B 45%, #1B1712 100%);
+    }
+    .hero-photo-rain img { object-position: 62% 55%; filter: saturate(.78) brightness(.86) contrast(1.02); }
+    body.mode-clean .hero-photo-rain { opacity: 0; }
+
+    /* "After COVIN" — images/hero-after.webp */
+    .hero-photo-clean {
+      z-index: 1; opacity: 0;
+      background:
+        radial-gradient(60% 80% at 75% 55%, rgba(255, 122, 0, .3), transparent 70%),
+        linear-gradient(160deg, #1A1612 0%, #16100A 45%, #0D0F12 100%);
+    }
+    .hero-photo-clean img { object-position: 68% 42%; filter: saturate(1.08) brightness(.96) contrast(1.06); }
+    body.mode-clean .hero-photo-clean { opacity: 1; }
+
+    /* File label on the placeholder (visible until the photo is added) */
+    .ph-label {
+      position: absolute; z-index: 2; right: 18px; bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(13, 15, 18, .6);
+      border: 1px dashed rgba(255, 168, 0, .55);
+      color: rgba(255, 220, 170, .9);
+      font-size: 12px; font-weight: 800; letter-spacing: .04em;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    .hero-photo img.img-missing ~ .ph-label { display: inline-flex; }
+    .hero-photo img:not(.img-missing) ~ .ph-label { display: none; }
+
+    .photo-scrim {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(90deg, #0D0F12 35%, rgba(13, 15, 18, .75) 100%);
+      transition: background 1.3s ease;
+    }
+    body.mode-clean .photo-scrim {
+      background: linear-gradient(90deg, rgba(13, 15, 18, .94) 20%, rgba(13, 15, 18, .66) 54%, rgba(13, 15, 18, .38) 100%);
+    }
+    .photo-fade-top { position: absolute; inset: 0 0 auto 0; height: 30%; z-index: 3; background: linear-gradient(180deg, rgba(13, 15, 18, .92), transparent); }
+    .photo-fade-bottom { position: absolute; inset: auto 0 0 0; height: 26%; z-index: 3; background: linear-gradient(0deg, #0D0F12 12%, transparent); }
+
+    .clean-tint {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background: radial-gradient(60% 70% at 80% 62%, rgba(255, 122, 0, .18), transparent 65%);
+      mix-blend-mode: screen;
+      opacity: .5; transition: opacity 1.4s ease;
+    }
+    .hero-glow {
+      position: absolute; z-index: 3; pointer-events: none;
+      right: -6vw; bottom: -18vh; width: min(64vw, 600px); aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(255, 107, 0, .34), rgba(255, 168, 0, .12) 45%, transparent 70%);
+      filter: blur(54px);
+      opacity: 1; transition: opacity 1.4s ease;
+    }
+
+    body.mode-rain .clean-tint { opacity: .05; }
+    body.mode-rain .hero-glow { opacity: .25; }
+    body.mode-rain .floater { opacity: .15; }
+    body.mode-rain .orb-sunset { opacity: .4; }
+
+    .orb { position: fixed; border-radius: 50%; filter: blur(70px); pointer-events: none; z-index: 0; transition: opacity 1.4s ease; }
+    .orb-sunset {
+      right: -12vw; bottom: -26vh;
+      width: min(72vw, 660px); aspect-ratio: 1;
+      background: radial-gradient(circle at 32% 30%, rgba(255, 168, 0, .3), rgba(255, 107, 0, .14) 46%, transparent 70%);
+    }
+    .orb-gold {
+      left: -14vw; top: -18vh;
+      width: min(48vw, 430px); aspect-ratio: 1;
+      background: radial-gradient(circle, rgba(255, 122, 0, .13), transparent 65%);
+    }
+    .noise {
+      position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .05;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #fx { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+
+    .floater {
+      position: fixed; bottom: -9vh; z-index: 5; pointer-events: none;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .55), rgba(255, 168, 0, .14) 48%, transparent 72%);
+      filter: blur(1px);
+      opacity: .4; transition: opacity 1.4s ease;
+      animation: floatUp linear infinite;
+    }
+    .floater:nth-child(1) { left: 6%;  width: 16px; height: 16px; animation-duration: 13s; animation-delay: -2s; }
+    .floater:nth-child(2) { left: 18%; width: 9px;  height: 9px;  animation-duration: 10s; animation-delay: -6s; }
+    .floater:nth-child(3) { left: 33%; width: 22px; height: 22px; animation-duration: 17s; animation-delay: -9s; }
+    .floater:nth-child(4) { left: 52%; width: 11px; height: 11px; animation-duration: 12s; animation-delay: -4s; }
+    .floater:nth-child(5) { left: 68%; width: 19px; height: 19px; animation-duration: 15s; animation-delay: -11s; }
+    .floater:nth-child(6) { left: 82%; width: 8px;  height: 8px;  animation-duration: 9s;  animation-delay: -1s; }
+    .floater:nth-child(7) { left: 91%; width: 14px; height: 14px; animation-duration: 14s; animation-delay: -7s; }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) translateX(0); opacity: 0; }
+      12%  { opacity: var(--fo, .4); }
+      85%  { opacity: var(--fo, .4); }
+      100% { transform: translateY(-112vh) translateX(36px); opacity: 0; }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 6;
+      display: grid; grid-template-columns: 1.06fr .94fr;
+      gap: clamp(32px, 5vw, 60px); align-items: center;
+      width: 100%;
+    }
+    .hero-inner > * { min-width: 0; }
+
+    /* ============ LEFT COLUMN ============ */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 12px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+      text-shadow: 0 0 18px rgba(255, 168, 0, .5);
+    }
+    .eyebrow::before { content: ''; width: 34px; height: 2px; background: var(--grad); border-radius: 2px; box-shadow: 0 0 12px rgba(255, 122, 0, .7); }
+
+    .live-status {
+      display: inline-flex; align-items: center; gap: 14px;
+      margin-bottom: 22px; padding: 13px 20px 13px 16px; border-radius: 18px;
+      background: rgba(13, 36, 23, .6);
+      border: 1px solid rgba(61, 220, 132, .45);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 0 30px rgba(61, 220, 132, .15);
+      transition: opacity .25s ease, background .5s ease, border-color .5s ease, box-shadow .5s ease;
+    }
+    .live-status.fade { opacity: 0; }
+    .live-status.warn { background: rgba(40, 28, 16, .6); border-color: rgba(255, 168, 0, .5); box-shadow: 0 0 30px rgba(255, 168, 0, .14); }
+    .ls-dot {
+      position: relative; width: 11px; height: 11px; flex: 0 0 11px;
+      border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 14px var(--ok);
+    }
+    .ls-dot::before {
+      content: ''; position: absolute; inset: -4px; border-radius: 50%;
+      border: 1px solid var(--ok); opacity: .8;
+      animation: ping 1.9s cubic-bezier(0, 0, .2, 1) infinite;
+    }
+    .live-status.warn .ls-dot { background: var(--gold); box-shadow: 0 0 14px var(--gold); }
+    .live-status.warn .ls-dot::before { border-color: var(--gold); }
+    .ls-body { display: flex; flex-direction: column; gap: 3px; }
+    .ls-text { font-size: 15px; font-weight: 800; line-height: 1.3; }
+    .ls-text b { color: #fff; }
+    .ls-meta { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+
+    @keyframes ping {
+      0% { transform: scale(.55); opacity: .85; }
+      75%, 100% { transform: scale(1.7); opacity: 0; }
+    }
+
+    .hero-title {
+      font-family: 'Unbounded', 'Arial Black', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.7rem, 1rem + 3vw, 3.15rem);
+      line-height: 1.14;
+      letter-spacing: -.01em;
+      text-wrap: balance;
+      text-shadow: 0 2px 30px rgba(0, 0, 0, .55);
+    }
+    .grad-text {
+      background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 26px rgba(255, 122, 0, .4));
+    }
+
+    .promo {
+      display: inline-flex; align-items: center; gap: 8px;
+      white-space: nowrap;
+      max-width: 640px; margin-top: 20px;
+      padding: 10px 16px; border-radius: 14px;
+      background: linear-gradient(120deg, rgba(255, 107, 0, .15), rgba(255, 168, 0, .05));
+      border: 1px solid rgba(255, 122, 0, .5);
+      box-shadow: 0 0 28px rgba(255, 107, 0, .22), inset 0 0 22px rgba(255, 122, 0, .06);
+      font-size: 13px; font-weight: 800; line-height: 1.5; color: #FFE3C2;
+      animation: promoGlow 3.2s ease-in-out infinite;
+    }
+    .promo b { color: var(--gold); }
+    @keyframes promoGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(255, 107, 0, .2), inset 0 0 20px rgba(255, 122, 0, .05); }
+      50% { box-shadow: 0 0 44px rgba(255, 107, 0, .4), inset 0 0 26px rgba(255, 122, 0, .1); }
+    }
+
+    .hero-sub {
+      margin-top: 18px; max-width: 560px;
+      font-size: clamp(1rem, .92rem + .5vw, 1.18rem);
+      color: #C4CCD6; font-weight: 500;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, .6);
+    }
+
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 10px 16px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .12); background: rgba(13, 15, 18, .5);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      font-size: 13.5px; font-weight: 700; color: #E2E7EE;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    }
+    .tag:hover { border-color: rgba(255, 168, 0, .55); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255, 122, 0, .15); }
+    .tag svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--gold); filter: drop-shadow(0 0 6px rgba(255, 168, 0, .6)); }
+
+    /* ============ RIGHT COLUMN: MODE + CALCULATOR ============ */
+    .calc-col { display: flex; flex-direction: column; gap: 14px; }
+
+    .mode-switch {
+      display: flex; align-items: center; gap: 14px;
+      padding: 9px 14px; border-radius: 16px;
+      background: rgba(15, 18, 23, .55);
+      border: 1px solid rgba(255, 255, 255, .1);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    }
+    .mode-label { font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); flex: 0 0 auto; }
+    .mode-track { position: relative; display: flex; flex: 1 1 auto; border-radius: 12px; background: rgba(255, 255, 255, .05); padding: 3px; }
+    .mode-knob {
+      position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px);
+      background: var(--grad); border-radius: 10px;
+      box-shadow: 0 2px 14px rgba(255, 122, 0, .45);
+      transform: translateX(100%); transition: transform .4s cubic-bezier(.2, .7, .3, 1);
+    }
+    .mode-track.is-rain .mode-knob { transform: translateX(0); }
+    .mode-btn {
+      position: relative; z-index: 1; flex: 1 1 50%;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; background: transparent; border-radius: 10px;
+      padding: 9px 8px; cursor: pointer;
+      font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--muted); transition: color .3s ease;
+    }
+    .mode-btn.is-active { color: #0D0F12; }
+
+    .calc-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid rgba(255, 168, 0, .38);
+      border-radius: 24px;
+      padding: clamp(20px, 3vw, 28px);
+      backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%);
+      box-shadow:
+        0 0 80px rgba(255, 107, 0, .25),
+        0 34px 90px rgba(0, 0, 0, .55),
+        inset 0 0 0 1px rgba(255, 168, 0, .06);
+      animation: rise .7s cubic-bezier(.2, .7, .3, 1) .15s both;
+      transition: box-shadow .6s ease;
+    }
+    .calc-card::before {
+      content: ''; position: absolute; inset: 0 0 auto 0; height: 2px;
+      background: var(--grad); border-radius: 24px 24px 0 0; opacity: .95;
+    }
+    .calc-card.glow-flash { animation: cardFlash .9s ease; }
+    @keyframes cardFlash {
+      0% { box-shadow: 0 0 80px rgba(255, 107, 0, .25), 0 34px 90px rgba(0, 0, 0, .55); }
+      35% { box-shadow: 0 0 150px rgba(255, 168, 0, .7), 0 34px 90px rgba(0, 0, 0, .55); }
+      100% { box-shadow: 0 0 80px rgba(255, 107, 0, .25), 0 34px 90px rgba(0, 0, 0, .55); }
+    }
+
+    .calc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .calc-head h2 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(1.02rem, 1rem + .5vw, 1.28rem); line-height: 1.25; }
+    .calc-badge {
+      flex: 0 0 auto; display: inline-flex; align-items: center;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 122, 0, .16); border: 1px solid rgba(255, 168, 0, .45);
+      color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .05em; white-space: nowrap;
+      box-shadow: 0 0 16px rgba(255, 122, 0, .2);
+    }
+
+    .mode-status {
+      display: flex; align-items: center; gap: 8px;
+      margin-top: 10px; font-size: 13px; font-weight: 700;
+      color: #B9C1CC; transition: opacity .22s ease;
+    }
+    .mode-status .ms-dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: #7A8494; box-shadow: 0 0 8px #7A8494; transition: background .5s ease, box-shadow .5s ease; }
+    .mode-status.is-clean { color: var(--gold); }
+    .mode-status.is-clean .ms-dot { background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+    .mode-status.swap { opacity: 0; }
+
+    .calc-fields { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 8px; }
+    .field label { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+    .control {
+      width: 100%; padding: 13px 16px;
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px;
+      color: var(--text); font-family: inherit; font-size: 15px; font-weight: 600;
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .control:hover { border-color: rgba(255, 168, 0, .4); }
+    .control:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 3px rgba(255, 107, 0, .2); }
+    select.control {
+      appearance: none; -webkit-appearance: none;
+      padding-right: 44px; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFA800' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 16px center;
+    }
+
+    .types {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+      padding: 5px; background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px;
+    }
+    .type-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      padding: 9px 2px 7px; border: none; background: transparent; border-radius: 10px;
+      color: var(--muted); cursor: pointer; font-family: inherit;
+      font-weight: 800; font-size: 11px; letter-spacing: .02em;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .type-btn svg { width: 46px; height: auto; color: inherit; transition: color .2s ease; }
+    .type-btn:hover { color: var(--text); }
+    .type-btn.is-active { background: var(--grad); color: #0D0F12; box-shadow: 0 4px 18px rgba(255, 122, 0, .45); }
+    .type-btn.is-active svg { color: #0D0F12; }
+
+    .segmented {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 4px; background: rgba(255, 255, 255, .05);
+      border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px;
+    }
+    .seg-btn {
+      border: none; background: transparent; border-radius: 10px;
+      padding: 10px 4px; cursor: pointer;
+      color: var(--muted); font-family: inherit; font-weight: 800; font-size: 13px;
+      transition: background .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .seg-btn:hover { color: var(--text); }
+    .seg-btn.is-active { background: var(--grad); color: #0D0F12; box-shadow: 0 4px 16px rgba(255, 122, 0, .4); }
+
+    .addons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .addon {
+      position: relative; display: flex; align-items: center; gap: 9px;
+      padding: 11px 12px; border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04);
+      cursor: pointer; transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .addon:hover { border-color: rgba(255, 168, 0, .45); }
+    .addon.on { border-color: var(--orange); background: rgba(255, 107, 0, .13); box-shadow: 0 0 20px rgba(255, 107, 0, .2); }
+    .addon input { position: absolute; opacity: 0; pointer-events: none; }
+    .check {
+      width: 18px; height: 18px; flex: 0 0 18px; border-radius: 6px;
+      border: 2px solid rgba(255, 255, 255, .28); position: relative; transition: .2s;
+    }
+    input:checked + .check { background: var(--grad); border-color: transparent; box-shadow: 0 0 10px rgba(255, 122, 0, .5); }
+    input:checked + .check::after {
+      content: '✓'; position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 11px; font-weight: 900; color: #0D0F12;
+    }
+    .addon-body { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+    .addon-name { font-size: 12.5px; font-weight: 800; }
+    .addon-price { font-size: 12.5px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+    .addon-price s { color: var(--muted); font-weight: 600; }
+    .addon-price .gift { color: var(--ok); display: inline-flex; align-items: center; gap: 3px; }
+
+    .price-box {
+      display: flex; flex-direction: column; gap: 8px;
+      padding: 18px 20px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 107, 0, .13), rgba(255, 168, 0, .05));
+      border: 1px solid rgba(255, 168, 0, .3);
+      box-shadow: 0 0 30px rgba(255, 107, 0, .12) inset;
+    }
+    .price-label { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+    .price-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .price-old { font-size: 15px; font-weight: 600; color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255, 107, 0, .85); }
+    .price-new {
+      font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: clamp(1.7rem, 1.4rem + 1.2vw, 2.2rem);
+      background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 18px rgba(255, 122, 0, .4));
+    }
+    .price-new.bump { animation: bump .4s ease; }
+    .price-note { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .price-note b { color: var(--gold); font-weight: 800; }
+
+    .calc-book { margin-top: 4px; }
+
+    /* ============ STATUS ROW ============ */
+    .hero-stats {
+      position: relative; z-index: 6;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px;
+      margin-top: 52px;
+    }
+    .stat { padding: 16px 18px 0; border-top: 1px solid rgba(255, 168, 0, .35); position: relative; }
+    .stat::before { content: ''; position: absolute; top: -1px; left: 0; width: 42px; height: 2px; background: var(--grad); box-shadow: 0 0 14px rgba(255, 122, 0, .6); }
+    .stat-value { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 17px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .stat-label { margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    /* ============ SHARED SECTION HEADINGS ============ */
+    .results-head { text-align: center; margin-bottom: 40px; position: relative; }
+    .results-head .eyebrow { justify-content: center; }
+    .results-title { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2.4vw, 2.5rem); line-height: 1.2; }
+
+    /* ============ BEFORE / AFTER RESULT ============ */
+    .results {
+      position: relative; z-index: 2;
+      padding: 84px 0;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #0D0F12 0%, #11141A 60%, #0D0F12 100%);
+      overflow: hidden;
+    }
+    .results::before {
+      content: ''; position: absolute; left: 50%; top: -20%; width: 900px; height: 500px;
+      transform: translateX(-50%);
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 107, 0, .1), transparent 70%);
+      pointer-events: none;
+    }
+    .results-grid {
+      position: relative;
+      display: grid; grid-template-columns: 1.15fr .85fr;
+      gap: clamp(20px, 3vw, 36px); align-items: stretch;
+    }
+
+    .case-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .case-tab {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .04);
+      color: var(--muted); font-family: inherit; font-weight: 800; font-size: 12.5px;
+      transition: .2s ease;
+    }
+    .case-tab:hover { color: var(--text); border-color: rgba(255, 168, 0, .45); }
+    .case-tab.is-active { background: var(--grad); color: #0D0F12; border-color: transparent; box-shadow: 0 6px 20px rgba(255, 122, 0, .4); }
+    .case-tab svg { width: 15px; height: 15px; }
+
+    .case-info { margin-bottom: 14px; }
+    .case-info h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 17px; }
+    .case-info p { margin-top: 6px; font-size: 14px; color: var(--muted); max-width: 560px; }
+
+    .ba-slider {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 440px;
+      border-radius: 20px; overflow: hidden;
+      border: 1px solid rgba(255, 168, 0, .35);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, .55), 0 0 60px rgba(255, 107, 0, .14);
+      user-select: none; -webkit-user-select: none;
+      touch-action: none; cursor: ew-resize;
+      background: linear-gradient(180deg, #15181E, #0C0E11);
+    }
+    /* Gradient placeholders until the files are added */
+    .ba-ph {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .ba-ph span {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 15px; border-radius: 999px;
+      background: rgba(13, 15, 18, .58);
+      border: 1px dashed rgba(255, 168, 0, .55);
+      color: rgba(255, 220, 170, .92);
+      font-size: 12px; font-weight: 800; letter-spacing: .04em;
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    .ph-before {
+      background:
+        radial-gradient(50% 70% at 35% 55%, rgba(110, 125, 145, .16), transparent 70%),
+        linear-gradient(160deg, #20242B, #15181D 60%, #221B13);
+    }
+    .ph-after {
+      background:
+        radial-gradient(70% 90% at 70% 50%, rgba(255, 122, 0, .28), transparent 70%),
+        linear-gradient(160deg, #191510, #15100A 60%, #0D0F12);
+    }
+    .ba-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; pointer-events: none; user-select: none;
+      z-index: 1;
+    }
+    .ba-before-wrap {
+      position: absolute; inset: 0; z-index: 2;
+      clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+    }
+    /* "Before" — dirty photo (the dirt is in the image itself) */
+    .ba-before-wrap .ba-img { filter: contrast(.99) brightness(.99); }
+    /* "After" — rich gloss */
+    #baAfter { filter: contrast(1.12) saturate(1.18) brightness(1.05); }
+    .ba-handle {
+      position: absolute; top: 0; bottom: 0; left: var(--pos, 50%);
+      width: 3px; transform: translateX(-50%);
+      background: var(--grad);
+      box-shadow: 0 0 20px rgba(255, 122, 0, .8);
+      cursor: ew-resize; z-index: 3;
+    }
+    .ba-handle:focus-visible { outline: none; }
+    .ba-grip {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--grad);
+      display: grid; place-items: center;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, .45), 0 0 26px rgba(255, 122, 0, .55);
+      transition: transform .15s ease;
+    }
+    .ba-slider:active .ba-grip, .ba-slider.dragging .ba-grip { transform: translate(-50%, -50%) scale(1.12); }
+    .ba-grip svg { width: 20px; height: 20px; color: #0D0F12; }
+    .ba-tag {
+      position: absolute; top: 14px; z-index: 4;
+      padding: 6px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+      pointer-events: none;
+    }
+    .ba-tag.before { left: 14px; background: rgba(13, 15, 18, .78); color: #C9CFD8; border: 1px solid rgba(255, 255, 255, .22); backdrop-filter: blur(6px); }
+    .ba-tag.after { right: 14px; background: var(--grad); color: #0D0F12; box-shadow: 0 4px 18px rgba(255, 122, 0, .45); }
+    .ba-hint { margin-top: 12px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .06em; }
+
+    .checklist {
+      position: relative;
+      display: flex; flex-direction: column;
+      padding: clamp(22px, 3vw, 30px);
+      border-radius: 22px;
+      background: rgba(18, 22, 28, .6);
+      border: 1px solid rgba(255, 168, 0, .35);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 60px rgba(255, 107, 0, .16), 0 30px 80px rgba(0, 0, 0, .5);
+    }
+    .checklist::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--grad); border-radius: 22px 22px 0 0; }
+    .checklist h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 18px; }
+    .checklist-sub { margin-top: 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .checklist ul { list-style: none; display: flex; flex-direction: column; gap: 14px; margin: 20px 0 24px; }
+    .checklist li { display: flex; gap: 13px; align-items: flex-start; }
+    .cl-ic {
+      flex: 0 0 26px; width: 26px; height: 26px; margin-top: 1px;
+      display: grid; place-items: center;
+      background: var(--grad); border-radius: 8px;
+      font-size: 13px; font-weight: 900; color: #0D0F12;
+      box-shadow: 0 4px 14px rgba(255, 122, 0, .35);
+    }
+    .cl-body b { display: block; font-size: 14.5px; font-weight: 800; }
+    .cl-body small { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* ============ SERVICES & PACKAGES ============ */
+    .packages {
+      position: relative; z-index: 2;
+      padding: 84px 0;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #0D0F12 0%, #131009 55%, #0D0F12 100%);
+      overflow: hidden;
+    }
+    .pkg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .pkg-card {
+      position: relative;
+      display: flex; flex-direction: column;
+      padding: 26px 24px 22px; border-radius: 22px;
+      background: rgba(18, 22, 28, .62);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .pkg-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 168, 0, .45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .45), 0 0 44px rgba(255, 107, 0, .14);
+    }
+    .pkg-ic {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      border-radius: 14px;
+      background: rgba(255, 122, 0, .12); border: 1px solid rgba(255, 168, 0, .3);
+      box-shadow: 0 0 20px rgba(255, 122, 0, .12);
+    }
+    .pkg-ic svg { color: var(--gold); }
+    .pkg-hit {
+      position: absolute; top: 20px; right: 20px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--grad); color: #0D0F12;
+      font-size: 10.5px; font-weight: 900; letter-spacing: .12em;
+      box-shadow: 0 4px 14px rgba(255, 122, 0, .45);
+    }
+    .pkg-card h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 17px; margin-top: 16px; }
+    .pkg-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 14px 0 18px; }
+    .pkg-card li { display: flex; gap: 9px; font-size: 13.5px; color: #B9C1CC; font-weight: 600; line-height: 1.4; }
+    .pkg-card li::before { content: '✓'; flex: 0 0 auto; color: var(--gold); font-weight: 900; }
+    .pkg-meta {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+      margin-top: auto; padding-top: 14px; padding-bottom: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .pkg-time { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .pkg-time svg { color: var(--gold); }
+    .pkg-price {
+      font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 19px;
+      background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 0 14px rgba(255, 122, 0, .3));
+      white-space: nowrap;
+    }
+
+    /* ============ REVIEWS ============ */
+    .reviews {
+      position: relative; z-index: 2;
+      padding: 84px 0;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #0D0F12 0%, #10131A 100%);
+      overflow: hidden;
+    }
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .rev-card {
+      display: flex; flex-direction: column;
+      padding: 24px; border-radius: 20px;
+      background: rgba(18, 22, 28, .6);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    }
+    .rev-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 168, 0, .4);
+      box-shadow: 0 16px 44px rgba(0, 0, 0, .4), 0 0 30px rgba(255, 107, 0, .1);
+    }
+    .rev-stars { color: var(--gold); letter-spacing: 2px; font-size: 15px; text-shadow: 0 0 12px rgba(255, 168, 0, .5); }
+    .rev-text { margin-top: 12px; font-size: 14.5px; color: #C9CFD8; line-height: 1.6; }
+    .rev-meta { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 18px; }
+    .rev-ava {
+      width: 42px; height: 42px; flex: 0 0 42px; border-radius: 50%;
+      background: var(--grad); display: grid; place-items: center;
+      font-family: 'Unbounded', sans-serif; font-weight: 900; font-size: 17px; color: #0D0F12;
+      box-shadow: 0 4px 14px rgba(255, 122, 0, .35);
+    }
+    .rev-meta b { display: block; font-size: 14px; }
+    .rev-meta small { color: var(--muted); font-size: 12px; font-weight: 600; }
+    .rev-cta { text-align: center; margin-top: 32px; }
+
+    /* ============ COMFORTABLE WAITING ============ */
+    .comfort {
+      position: relative; z-index: 2;
+      padding: 84px 0;
+      background: linear-gradient(180deg, #0D0F12 0%, #16110A 55%, #0D0F12 100%);
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .comfort::before {
+      content: ''; position: absolute; right: -10%; top: 50%; width: 560px; height: 560px;
+      transform: translateY(-50%);
+      background: radial-gradient(50% 50% at 50% 50%, rgba(255, 122, 0, .14), transparent 70%);
+      pointer-events: none;
+    }
+    .comfort-inner {
+      position: relative;
+      display: grid; grid-template-columns: 1.1fr .9fr;
+      gap: clamp(28px, 4vw, 56px); align-items: center;
+    }
+    .comfort-copy h2 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1rem + 2.2vw, 2.3rem); line-height: 1.2; }
+    .comfort-copy p { margin-top: 16px; max-width: 540px; font-size: 16px; color: #C4CCD6; }
+    .comfort-copy p b { color: var(--gold); }
+    .comfort-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .comfort-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 16px; border-radius: 14px;
+      border: 1px solid rgba(255, 168, 0, .3); background: rgba(255, 122, 0, .08);
+      font-size: 13.5px; font-weight: 800;
+    }
+    .comfort-tag svg { color: var(--gold); }
+    .comfort-visual { display: flex; justify-content: center; align-items: center; position: relative; }
+    .lounge-stage {
+      position: relative; width: min(380px, 100%);
+      padding: 12px;
+      background: rgba(18, 22, 28, .55);
+      border: 1px solid rgba(255, 168, 0, .35);
+      border-radius: 26px;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 0 60px rgba(255, 107, 0, .18), 0 30px 80px rgba(0, 0, 0, .5);
+    }
+    .lounge-frame {
+      position: relative; width: 100%; aspect-ratio: 4 / 3;
+      border-radius: 18px; overflow: hidden;
+      background:
+        radial-gradient(70% 80% at 65% 45%, rgba(255, 122, 0, .22), transparent 70%),
+        linear-gradient(160deg, #1B1510, #140F0A 60%, #0D0F12);
+    }
+    .lounge-img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lounge-ph {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    }
+    .lounge-ph svg { width: 96px; height: auto; color: rgba(255, 168, 0, .55); }
+    .lounge-ph span {
+      padding: 7px 14px; border-radius: 999px;
+      background: rgba(13, 15, 18, .58);
+      border: 1px dashed rgba(255, 168, 0, .55);
+      color: rgba(255, 220, 170, .92);
+      font-size: 12px; font-weight: 800; letter-spacing: .04em;
+    }
+    .lounge-stage .cup-note {
+      margin-top: 12px; text-align: center;
+      font-size: 13px; font-weight: 800; color: var(--gold);
+      letter-spacing: .08em; text-transform: uppercase;
+    }
+
+    /* ============ LOCATIONS / MAP / Google / VK ============ */
+    .locations {
+      position: relative; z-index: 2;
+      padding: 84px 0 96px;
+      border-top: 1px solid var(--line);
+      background: linear-gradient(180deg, #0D0F12 0%, #10131A 100%);
+      overflow: hidden;
+    }
+    .loc-grid {
+      position: relative;
+      display: grid; grid-template-columns: 1.05fr .95fr;
+      gap: clamp(20px, 3vw, 36px); align-items: start;
+    }
+    .loc-map-panel {
+      position: sticky; top: 96px;
+      background: rgba(18, 22, 28, .65);
+      border: 1px solid rgba(255, 168, 0, .3);
+      border-radius: 24px; padding: 16px;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 0 60px rgba(255, 107, 0, .14), 0 30px 80px rgba(0, 0, 0, .5);
+    }
+    .loc-map { width: 100%; height: auto; display: block; border-radius: 16px; }
+    .map-pin { cursor: pointer; }
+    .map-pin:focus-visible { outline: none; }
+    .map-pin .pin-ring {
+      fill: rgba(255, 168, 0, .16);
+      transform-box: fill-box; transform-origin: center;
+      opacity: 0;
+    }
+    .map-pin:hover .pin-core, .map-pin.is-active .pin-core { filter: drop-shadow(0 0 12px rgba(255, 150, 0, .95)); }
+    .map-pin.is-active .pin-ring { opacity: 1; animation: pinPing 1.9s ease-out infinite; }
+    .map-pin:hover .pin-ring { opacity: 1; animation: pinPing 1.9s ease-out infinite; }
+    .pin-label { fill: #C9CFD8; font-size: 13px; font-weight: 800; transition: fill .25s ease; }
+    .map-pin.is-active .pin-label { fill: var(--gold); }
+    .map-pin:hover .pin-label { fill: var(--gold); }
+    @keyframes pinPing {
+      0% { transform: scale(.4); opacity: .9; }
+      80%, 100% { transform: scale(1.75); opacity: 0; }
+    }
+    .loc-map-hint { margin-top: 12px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+    .loc-cards { display: flex; flex-direction: column; gap: 14px; }
+    .loc-card {
+      position: relative;
+      padding: 20px 22px; border-radius: 20px;
+      background: rgba(18, 22, 28, .6);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+    .loc-card:hover { border-color: rgba(255, 168, 0, .4); transform: translateY(-2px); }
+    .loc-card.is-active {
+      border-color: rgba(255, 168, 0, .65);
+      background: rgba(30, 26, 20, .55);
+      box-shadow: 0 0 44px rgba(255, 107, 0, .18);
+    }
+    .loc-card.is-active::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--grad); border-radius: 20px 20px 0 0; }
+    .loc-chosen {
+      position: absolute; top: 16px; right: 16px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      background: var(--grad); color: #0D0F12;
+      font-size: 10.5px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(255, 122, 0, .4);
+    }
+    .loc-card-top { display: flex; align-items: center; gap: 10px; padding-right: 90px; }
+    .loc-ic { font-size: 19px; }
+    .loc-ic svg { width: 20px; height: 20px; color: var(--gold); display: block; }
+    .loc-card-top h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 16.5px; }
+    .loc-live { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 12px; font-weight: 800; color: var(--ok); white-space: nowrap; }
+    .loc-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 1.8s ease-in-out infinite; }
+    .loc-addr { margin-top: 8px; font-size: 14.5px; font-weight: 700; color: #D6DBE3; }
+    .loc-phone { display: inline-block; margin-top: 4px; font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 17px; color: var(--gold); text-decoration: none; transition: color .2s ease; }
+    .loc-phone:hover { color: #FFC65C; }
+    .loc-hours { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+    .loc-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .loc-actions .btn { font-size: 12.5px; padding: 11px 16px; }
+
+    /* ============ FOOTER ============ */
+    .site-footer {
+      position: relative; z-index: 2;
+      border-top: 1px solid var(--line);
+      background: #0A0C0F;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.25fr .8fr 1.25fr .9fr;
+      gap: 36px; padding: 56px 0 44px;
+    }
+    .f-col h4 {
+      font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 12.5px;
+      letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .f-col a { color: #B9C1CC; text-decoration: none; font-size: 14px; font-weight: 600; transition: color .2s ease; }
+    .f-col a:hover { color: var(--gold); }
+    .f-brand .logo { margin-bottom: 14px; }
+    .f-tagline { font-size: 13.5px; color: var(--muted); font-weight: 600; max-width: 280px; margin-bottom: 18px; }
+    .f-addr li { font-size: 13.5px; color: #B9C1CC; font-weight: 600; line-height: 1.5; }
+    .f-addr .phone { color: var(--gold); font-size: 13px; font-weight: 800; }
+    .f-hours b { display: block; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+    .f-hours span { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+    .footer-bottom {
+      border-top: 1px solid var(--line);
+      padding: 20px 0; text-align: center;
+      font-size: 12.5px; color: var(--muted); font-weight: 600;
+    }
+    .footer-bottom b { color: #C9CFD8; }
+
+    /* ============ MODAL WINDOW ============ */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background: rgba(7, 9, 12, .72);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      opacity: 0; transition: opacity .25s ease;
+    }
+    .modal-overlay.show { opacity: 1; }
+    .modal {
+      position: relative; width: 100%; max-width: 430px;
+      max-height: calc(100vh - 40px); overflow-y: auto;
+      background: linear-gradient(180deg, rgba(27, 31, 39, .92), rgba(13, 16, 21, .96));
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 168, 0, .42); border-radius: 24px;
+      padding: 32px 28px 28px;
+      box-shadow: 0 0 70px rgba(255, 107, 0, .28), 0 44px 110px rgba(0, 0, 0, .65);
+      transform: translateY(18px) scale(.97);
+      transition: transform .28s cubic-bezier(.2, .7, .3, 1);
+    }
+    .modal::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 2px; background: var(--grad); border-radius: 24px 24px 0 0; }
+    .modal-overlay.show .modal { transform: none; }
+
+    .modal-close {
+      position: absolute; top: 16px; right: 16px; z-index: 1;
+      width: 38px; height: 38px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, .05);
+      color: var(--muted); font-size: 17px; cursor: pointer;
+      transition: color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .modal-close:hover { color: var(--orange); border-color: rgba(255, 168, 0, .5); transform: rotate(90deg); }
+
+    .modal-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 122, 0, .15); border: 1px solid rgba(255, 168, 0, .4);
+      color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .05em;
+    }
+    .modal-badge svg { color: var(--gold); }
+    .modal h3 { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 20px; margin-top: 12px; line-height: 1.3; }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 18px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 168, 0, .3);
+      font-size: 12.5px; font-weight: 700; color: #E9EDF3;
+    }
+    .chip b { color: var(--gold); }
+    .chip svg { color: var(--gold); flex: 0 0 auto; }
+
+    .modal form { display: flex; flex-direction: column; gap: 16px; }
+    .modal .control { font-size: 15px; }
+    .form-error { display: none; font-size: 12px; font-weight: 700; color: #FF5C5C; margin-top: -8px; }
+    .control.invalid { border-color: #FF5C5C; box-shadow: 0 0 0 3px rgba(255, 92, 92, .15); }
+    .modal-note { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+    .modal-branch { margin-top: 10px; text-align: center; font-size: 12.5px; font-weight: 700; color: #C9CFD8; }
+    .modal-branch a { color: var(--gold); text-decoration: none; }
+    .modal-branch a:hover { text-decoration: underline; }
+
+    .success-box { text-align: center; padding: 18px 6px 8px; }
+    .success-icon {
+      width: 72px; height: 72px; margin: 0 auto 18px;
+      display: grid; place-items: center;
+      background: var(--grad); border-radius: 50%;
+      font-size: 32px; font-weight: 900; color: #0D0F12;
+      box-shadow: 0 0 44px rgba(255, 122, 0, .55);
+      animation: pop .5s cubic-bezier(.2, .7, .3, 1) both;
+    }
+    .success-box p { margin: 12px 0 22px; color: #B9C1CC; font-size: 15px; }
+    .success-box p b { color: var(--text); }
+    .success-gift { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 20px; padding: 8px 14px; border-radius: 999px; background: rgba(61, 220, 132, .12); border: 1px solid rgba(61, 220, 132, .4); color: var(--ok); font-size: 13px; font-weight: 800; }
+
+    body.no-scroll { overflow: hidden; }
+
+    /* ============ ANIMATIONS ============ */
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: .55; }
+    }
+    @keyframes bump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes pop {
+      from { transform: scale(.4); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .fade-up { animation: rise .7s cubic-bezier(.2, .7, .3, 1) both; }
+    .fade-up-1 { animation-delay: .05s; }
+    .fade-up-2 { animation-delay: .15s; }
+    .fade-up-3 { animation-delay: .25s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1080px) {
+      .header-hours { display: none; }
+    }
+    @media (max-width: 1024px) {
+      .hero { padding-top: 76px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero-sub { max-width: 640px; }
+      .calc-col { max-width: 620px; }
+      .hero-stats { margin-top: 40px; }
+      .hero-photo-rain img { object-position: 70% 50%; }
+      .hero-photo-clean img { object-position: 72% 45%; }
+      .results-grid { grid-template-columns: 1fr; }
+      .checklist ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+      .comfort-inner { grid-template-columns: 1fr; }
+      .comfort-visual { order: -1; }
+      .loc-grid { grid-template-columns: 1fr; }
+      .loc-map-panel { position: static; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: calc(100% - 32px); }
+      .header-inner { gap: 8px; min-height: 66px; }
+      .header-location label { display: none; }
+      .header-location { flex: 1 1 auto; min-width: 0; }
+      .header-location select { max-width: 100%; width: 100%; font-size: 11.5px; padding: 9px 30px 9px 10px; }
+      .logo { gap: 9px; margin-right: 0; flex: 0 0 auto; }
+      .logo-mark { width: 38px; height: 38px; flex-basis: 38px; font-size: 20px; border-radius: 11px; }
+      .logo-name { font-size: 16px; }
+      .logo-top { display: none; }
+      .header-phone, .header-hours, .header-cta { display: none; }
+      .burger { display: flex; margin-left: 0; flex: 0 0 44px; }
+      .mobile-panel { display: flex; }
+      .mobile-panel:not(.open) { display: none; }
+
+      .hero { padding: 52px 0 52px; align-items: flex-start; }
+      .hero-title {
+        letter-spacing: 0;
+        font-size: clamp(1.4rem, 1rem + 2.1vw, 2.4rem);
+        overflow-wrap: break-word;
+      }
+      .photo-scrim { background: linear-gradient(90deg, #0D0F12 20%, rgba(13, 15, 18, .72) 100%); }
+      body.mode-clean .photo-scrim { background: linear-gradient(90deg, rgba(13, 15, 18, .96) 8%, rgba(13, 15, 18, .7) 48%, rgba(13, 15, 18, .42) 100%); }
+      .photo-fade-bottom { height: 34%; }
+      .ph-label { right: 10px; bottom: 10px; font-size: 10.5px; padding: 6px 10px; }
+
+      .live-status { padding: 12px 16px; border-radius: 16px; max-width: 100%; }
+      .ls-body { min-width: 0; }
+      .ls-text { font-size: 14px; }
+      .promo { font-size: 12.5px; white-space: normal; max-width: 100%; }
+
+      .hero-tags { gap: 8px; }
+      .tag { font-size: 12.5px; padding: 8px 13px; }
+
+      .mode-label { display: none; }
+      .mode-btn { font-size: 11px; padding: 8px 4px; }
+
+      .calc-card { padding: 20px 16px; border-radius: 20px; }
+      .type-btn { font-size: 10px; }
+      .type-btn svg { width: 38px; }
+      .seg-btn { font-size: 12.5px; padding: 10px 2px; }
+      .addons { grid-template-columns: 1fr; gap: 7px; }
+      .calc-head { flex-direction: column; }
+      .stat-value { font-size: 16px; }
+
+      .results, .packages, .reviews, .comfort, .locations { padding: 56px 0; }
+      .results-head { margin-bottom: 28px; }
+      .case-tab { font-size: 12px; padding: 9px 13px; }
+      .ba-slider { aspect-ratio: 4 / 3; }
+      .ba-grip { width: 40px; height: 40px; }
+      .checklist ul { display: flex; }
+
+      .pkg-grid { grid-template-columns: 1fr; }
+      .rev-grid { grid-template-columns: 1fr; }
+
+      .lounge-stage { width: 100%; }
+      .lounge-ph svg { width: 74px; }
+
+      .loc-card-top { padding-right: 0; flex-wrap: wrap; }
+      .loc-chosen { position: static; margin-left: auto; }
+      .loc-actions .btn { flex: 1 1 auto; }
+
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; padding: 44px 0 36px; }
+    }
+  </style>
+<link rel="stylesheet" href="fonts.css" />
+</head>
+<body class="mode-clean">
+
+  <div class="orb orb-sunset" aria-hidden="true"></div>
+  <div class="orb orb-gold" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="floaters" aria-hidden="true">
+    <span class="floater"></span><span class="floater"></span><span class="floater"></span>
+    <span class="floater"></span><span class="floater"></span><span class="floater"></span><span class="floater"></span>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#top" aria-label="COVIN car wash — home">
+        <span class="logo-mark" aria-hidden="true">C</span>
+        <span class="logo-text">
+          <span class="logo-top">Car Wash</span>
+          <span class="logo-name">COVIN</span>
+        </span>
+      </a>
+
+      <div class="header-location">
+        <label for="headerLocation">Your city / location</label>
+        <select id="headerLocation" class="control">
+          <option value="m1">Warsaw, Puławska 12 (Mokotów)</option>
+          <option value="m2">Warsaw, Wolska 84 (Wola)</option>
+          <option value="cb">Warsaw, Jagiellońska 55 (Praga)</option>
+        </select>
+      </div>
+
+      <div class="header-hours">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          Daily 09:00–21:00
+          <small>open now</small>
+        </div>
+      </div>
+
+      <a class="header-phone" id="headerPhone" href="tel:+48225001020">+48 22 500 10 20</a>
+
+      <button type="button" class="btn btn-gradient header-cta js-book">Book now</button>
+
+      <button type="button" class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <div class="mobile-panel" id="mobilePanel">
+      <div class="mobile-hours"><svg class="ic-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Daily 09:00–21:00</div>
+      <a class="mobile-phone" id="mobilePhone" href="tel:+48225001020">+48 22 500 10 20</a>
+      <button type="button" class="btn btn-gradient btn-block js-book">Book now</button>
+    </div>
+  </header>
+
+  <!-- ============ HERO / FIRST SCREEN ============ -->
+  <main class="hero" id="top">
+    <div class="hero-bg-fallback" aria-hidden="true"></div>
+
+    <!-- "After rain" background: car beaded with raindrops -->
+    <div class="hero-photo hero-photo-rain" aria-hidden="true">
+      <img id="heroRainPhoto" src="images/hero-before.webp" alt="" draggable="false" onerror="this.classList.add('img-missing')">
+      <span class="ph-label">Photo: images/hero-before.webp</span>
+    </div>
+    <!-- "After COVIN" background: images/hero-after.webp -->
+    <div class="hero-photo hero-photo-clean" aria-hidden="true">
+      <img id="heroCleanPhoto" src="images/hero-after.webp" alt="" draggable="false" onerror="this.classList.add('img-missing')">
+      <span class="ph-label">Photo: images/hero-after.webp</span>
+    </div>
+
+    <div class="photo-scrim" aria-hidden="true"></div>
+    <div class="photo-fade-top" aria-hidden="true"></div>
+    <div class="photo-fade-bottom" aria-hidden="true"></div>
+    <div class="clean-tint" aria-hidden="true"></div>
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <section class="hero-copy">
+          <span class="eyebrow fade-up">Warsaw · 3 locations</span>
+
+          <div class="live-status fade-up" id="liveStatus" aria-live="polite">
+            <span class="ls-dot" id="lsDot" aria-hidden="true"></span>
+            <span class="ls-body">
+              <span class="ls-text" id="lsText">Available now: <b>2 bays</b> · next booking in <b>15 min</b></span>
+              <span class="ls-meta" id="lsMeta">Warsaw, Puławska 12 · updated just now</span>
+            </span>
+          </div>
+
+          <h1 class="hero-title fade-up fade-up-1">
+            Professional car wash and detailing in Warsaw — <span class="grad-text">shine without the queue</span>
+          </h1>
+
+          <div class="promo fade-up fade-up-2">
+            <svg class="ic-svg" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#FF6B00" d="M12 2c1.2 3.2-1.6 4.6-1.6 7.2a3.6 3.6 0 0 0 3.6 3.5 3.6 3.6 0 0 1-2 7.3 6 6 0 0 1-6-6c0-3.6 3.1-5.2 4.2-8.4.3 1.2.7 2.6 1.8 3.6z"/><path fill="#FFA800" d="M12 20a6 6 0 0 1-6-6c0-1.9.7-3.4 1.7-4.7.5 2.3 1.7 3.6 3.1 4.3A5.3 5.3 0 0 0 12 20z"/></svg>
+            Launch offer: <b>10% off</b> + <b>free tire dressing</b> with online booking
+          </div>
+
+          <p class="hero-sub fade-up fade-up-2">
+            Gentle hand washes, deep interior detailing and protective coatings.
+            Open daily from 09:00 to 21:00 at 3 locations.
+          </p>
+
+          <div class="hero-tags fade-up fade-up-3">
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c3.1 4.6 5.9 8 5.9 10.8a5.9 5.9 0 1 1-11.8 0C6.1 11.2 8.9 7.8 12 3.2z"/><path d="M9.2 14.6a3.4 3.4 0 0 0 2.8 1.6 3.4 3.4 0 0 0 2.8-1.6"/></svg>
+              Hand wash
+            </span>
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v2.5"/><path d="M3 16.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 17.5z"/><path d="M6 19v1.5M18 19v1.5"/></svg>
+              Interior detailing
+            </span>
+            <span class="tag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.8v5.4c0 4.8-3 7.9-7 9.8-4-1.9-7-5-7-9.8V5.8z"/><path d="M8.8 11.8l2.3 2.3 4.2-4.4"/></svg>
+              Protective coatings
+            </span>
+          </div>
+        </section>
+
+        <section class="calc-col">
+          <div class="mode-switch">
+            <span class="mode-label">Mode</span>
+            <div class="mode-track" id="modeTrack" role="group" aria-label="View mode">
+              <span class="mode-knob" aria-hidden="true"></span>
+              <button type="button" class="mode-btn" data-mode="rain" aria-pressed="false"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 14.5a4 4 0 1 1 .6-7.9A5.5 5.5 0 0 1 18 9 3.5 3.5 0 0 1 17.5 14.5z"/><path d="M8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/></svg> After rain</button>
+              <button type="button" class="mode-btn is-active" data-mode="covin" aria-pressed="true"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></svg> After COVIN</button>
+            </div>
+          </div>
+
+          <div class="calc-card" id="calcCard" aria-label="Car wash price calculator">
+            <div class="calc-head">
+              <h2>Get your wash price in&nbsp;5 seconds</h2>
+              <span class="calc-badge">−10% online</span>
+            </div>
+            <p class="mode-status is-clean" id="modeStatus">
+              <span class="ms-dot" aria-hidden="true"></span>
+              <span id="modeStatusText">Mirror shine + hydrophobic wax in 25 minutes</span>
+            </p>
+
+            <div class="calc-fields">
+              <div class="field">
+                <label for="calcLocation">Location</label>
+                <select id="calcLocation" class="control">
+                  <option value="m1">Warsaw, Puławska 12 (Mokotów)</option>
+                  <option value="m2">Warsaw, Wolska 84 (Wola)</option>
+                  <option value="cb">Warsaw, Jagiellońska 55 (Praga)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Body type</label>
+                <div class="types" role="group" aria-label="Body type">
+                  <button type="button" class="type-btn" data-body="sedan" aria-pressed="false">
+                    <svg viewBox="0 0 56 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26h5c0-1.7.9-2.5 2.6-2.5l1.8-3.7c1.1-1.7 2.9-1.7 4-0l2 2.8h6.6l2.4-3.8c1.2-1.7 3-1.7 4.2 0l2 3.8c1.7 0 2.6.8 2.6 2.4V26"/><circle cx="17" cy="26.6" r="3"/><circle cx="34" cy="26.6" r="3"/><path d="M4 31.5h48"/></svg>
+                    Sedan
+                  </button>
+                  <button type="button" class="type-btn is-active" data-body="crossover" aria-pressed="true">
+                    <svg viewBox="0 0 56 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 26h5c0-1.7.9-2.5 2.6-2.5l1.8-4.5c1-1.7 2.8-1.7 3.8 0l1.8 2.4h5.6l2.4-3.8c1.2-1.7 3-1.7 4.2 0l2 3.8c1.8 0 2.7.8 2.7 2.5V26"/><circle cx="16.6" cy="26.8" r="3.3"/><circle cx="32.8" cy="26.8" r="3.3"/><path d="M4 31.5h48"/></svg>
+                    Crossover
+                  </button>
+                  <button type="button" class="type-btn" data-body="suv" aria-pressed="false">
+                    <svg viewBox="0 0 56 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26h4.6c0-1.7.9-2.5 2.6-2.5l1.2-5.3c.8-1.6 2.4-1.6 3.2 0v4.2h8.4l1-4c.8-1.6 2.4-1.6 3.2 0l1.2 4c1.8 0 2.7.8 2.7 2.5V26"/><circle cx="38.2" cy="21.2" r="3.4"/><path d="M32.4 26H37"/><circle cx="15.4" cy="26.8" r="3.6"/><circle cx="28.4" cy="26.8" r="3.6"/><path d="M4 31.5h48"/></svg>
+                    SUV
+                  </button>
+                  <button type="button" class="type-btn" data-body="van" aria-pressed="false">
+                    <svg viewBox="0 0 56 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 26h4c0-1.7.9-2.5 2.6-2.5l1-10.3c.2-1.4 1.4-1.4 1.6 0l.6 10.3h16.8l.6-10.3c.2-1.4 1.4-1.4 1.6 0l1 10.3c1.6 0 2.6.8 2.6 2.5V26"/><circle cx="15" cy="26.6" r="3"/><circle cx="30" cy="26.6" r="3"/><path d="M4 31.5h48"/></svg>
+                    Van
+                  </button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Service</label>
+                <div class="segmented" role="group" aria-label="Service">
+                  <button type="button" class="seg-btn" data-service="express" aria-pressed="false">Express</button>
+                  <button type="button" class="seg-btn is-active" data-service="complex" aria-pressed="true">Full wash</button>
+<button type="button" class="seg-btn" data-service="detailing" aria-pressed="false">Interior</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Extras</label>
+                <div class="addons">
+                  <label class="addon">
+                    <input type="checkbox" data-addon="wax">
+                    <span class="check" aria-hidden="true"></span>
+                    <span class="addon-body">
+                      <span class="addon-name">Wax</span>
+                      <span class="addon-price">+€1.50</span>
+                    </span>
+                  </label>
+                  <label class="addon">
+                    <input type="checkbox" data-addon="tires">
+                    <span class="check" aria-hidden="true"></span>
+                    <span class="addon-body">
+                      <span class="addon-name">Tire dressing</span>
+                      <span class="addon-price"><s>€1</s> <span class="gift">€0 <svg class="ic-svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M2 10h20v3H2z"/><path d="M12 10v11"/><path d="M12 10s-2.8-4.8-4.3-4.8c-1 0-1.7.9-1.7 1.8 0 2 2.3 3 6 3zm0 0s2.8-4.8 4.3-4.8c1 0 1.7.9 1.7 1.8 0 2-2.3 3-6 3z"/></svg></span></span>
+                    </span>
+                  </label>
+                  <label class="addon">
+                    <input type="checkbox" data-addon="rain">
+                    <span class="check" aria-hidden="true"></span>
+                    <span class="addon-body">
+                      <span class="addon-name">Rain repellent</span>
+                      <span class="addon-price">+€3.00</span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="price-box" aria-live="polite">
+                <span class="price-label">Estimated price</span>
+                <div class="price-row">
+                  <span class="price-old" id="priceOld">€9.50</span>
+                  <span class="price-new" id="priceNew">€8.55</span>
+                </div>
+                <span class="price-note" id="priceNote">Crossover · Full wash · <b>≈ 40 min</b></span>
+              </div>
+
+              <button type="button" class="btn btn-gradient btn-block btn-lg calc-book js-book">
+                Book with 10% off <span class="arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">3 locations</div>
+          <div class="stat-label">Warsaw: Mokotów, Wola and Praga</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">09:00–21:00</div>
+          <div class="stat-label">Open daily, 7 days a week</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">−10%</div>
+          <div class="stat-label">10% off when you book online</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ BEFORE / AFTER RESULT ============ -->
+  <section class="results" id="results">
+    <div class="container">
+      <div class="results-head">
+        <span class="eyebrow">The result in detail</span>
+        <h2 class="results-title">Before / After — <span class="grad-text">see the difference for yourself</span></h2>
+      </div>
+
+      <div class="results-grid">
+        <div class="case-panel">
+          <div class="case-tabs" role="tablist" aria-label="Before &amp; after services">
+            <button type="button" class="case-tab is-active" data-case="body" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h2l1.5-4h9L18 15h2M7 15l1 3h8l1-3"/><circle cx="8.5" cy="19" r="1.6"/><circle cx="15.5" cy="19" r="1.6"/></svg>
+              Body wash
+            </button>
+            <button type="button" class="case-tab" data-case="interior" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10.5V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v2.5"/><path d="M3 16.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 17.5z"/><path d="M6 19v1.5M18 19v1.5"/></svg>
+              Interior detailing
+            </button>
+            <button type="button" class="case-tab" data-case="engine" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h6v4H7z"/><path d="M13 6h4l2 4v6h-3"/><path d="M3 16h4l2-5h6l2 5h4v2H3z"/><circle cx="7" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/></svg>
+              Engine wash
+            </button>
+            <button type="button" class="case-tab" data-case="cabin" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14M5 12h14M5 16h14"/><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22h6"/></svg>
+              Interior clean-up
+            </button>
+          </div>
+
+          <div class="case-info">
+            <h3 id="caseTitle">Gentle body wash</h3>
+            <p id="caseText">Touchless, thorough body wash for a mirror shine with no streaks.</p>
+          </div>
+
+          <div class="ba-slider" id="baSlider" aria-label="Before and after comparison">
+            <!-- "After" — bottom layer -->
+            <div class="ba-ph ph-after"><span id="baAfterPh">images/wash-after.webp</span></div>
+            <img loading="lazy" decoding="async" class="ba-img" id="baAfter" src="images/wash-after.webp" alt="Result after a COVIN wash" draggable="false" onerror="this.classList.add('img-missing')">
+            <!-- "Before" — top clipped layer -->
+            <div class="ba-before-wrap">
+              <div class="ba-ph ph-before"><span id="baBeforePh">images/wash-before.webp</span></div>
+              <img loading="lazy" decoding="async" class="ba-img" id="baBefore" src="images/wash-before.webp" alt="Car before the wash" draggable="false" onerror="this.classList.add('img-missing')">
+            </div>
+            <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+              <span class="ba-grip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+              </span>
+            </div>
+            <span class="ba-tag before">Before</span>
+            <span class="ba-tag after">After</span>
+          </div>
+          <p class="ba-hint">← drag the slider →</p>
+        </div>
+
+        <aside class="checklist">
+          <h3>What's included</h3>
+          <p class="checklist-sub">Our premium wash routine on every visit</p>
+          <ul>
+            <li>
+              <span class="cl-ic">✓</span>
+              <span class="cl-body"><b>2-phase wash</b><small>Active foam + a gentle hand-contact stage</small></span>
+            </li>
+            <li>
+              <span class="cl-ic">✓</span>
+              <span class="cl-body"><b>Safe chemistry</b><small>No harsh acids — paintwork and plastics stay protected</small></span>
+            </li>
+            <li>
+              <span class="cl-ic">✓</span>
+              <span class="cl-body"><b>Turbo dry</b><small>No towels — zero micro-scratches on the paint</small></span>
+            </li>
+            <li>
+              <span class="cl-ic">✓</span>
+              <span class="cl-body"><b>Final inspection</b><small>Torch-lit check before handover — just like a detailing studio</small></span>
+            </li>
+          </ul>
+          <button type="button" class="btn btn-gradient btn-block btn-lg js-book">
+            Book now and see the result <span class="arrow" aria-hidden="true">→</span>
+          </button>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ POPULAR SERVICES & PACKAGES ============ -->
+  <section class="packages" id="services">
+    <div class="container">
+      <div class="results-head">
+        <span class="eyebrow">Services &amp; packages</span>
+        <h2 class="results-title">Popular services <span class="grad-text">&amp; packages</span></h2>
+      </div>
+
+      <div class="pkg-grid">
+        <article class="pkg-card">
+          <div class="pkg-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3.1 4.6 5.9 8 5.9 10.8a5.9 5.9 0 1 1-11.8 0C6.1 11.2 8.9 7.8 12 3.2z"/><path d="M9.2 14.6a3.4 3.4 0 0 0 2.8 1.6 3.4 3.4 0 0 0 2.8-1.6"/></svg></div>
+          <h3>Express Wash</h3>
+          <ul>
+            <li>2-phase wash: active foam + hand wash</li>
+            <li>Scratch-free turbo dry</li>
+            <li>Final body inspection</li>
+          </ul>
+          <div class="pkg-meta">
+            <span class="pkg-time"><svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ≈ 20 min</span>
+            <span class="pkg-price">from €4.50</span>
+          </div>
+          <button type="button" class="btn btn-gradient btn-block btn-sm js-book-pkg" data-package="express">Book now</button>
+        </article>
+
+        <article class="pkg-card">
+          <span class="pkg-hit">HOT</span>
+          <div class="pkg-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></svg></div>
+          <h3>Luxe Full Wash</h3>
+          <ul>
+            <li>Body wash + wheels and sills</li>
+            <li>Interior clean-up: vacuum, glass, plastics</li>
+            <li>Free tire dressing <svg class="ic-svg" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M2 10h20v3H2z"/><path d="M12 10v11"/><path d="M12 10s-2.8-4.8-4.3-4.8c-1 0-1.7.9-1.7 1.8 0 2 2.3 3 6 3zm0 0s2.8-4.8 4.3-4.8c1 0 1.7.9 1.7 1.8 0 2-2.3 3-6 3z"/></svg></li>
+          </ul>
+          <div class="pkg-meta">
+            <span class="pkg-time"><svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ≈ 40 min</span>
+            <span class="pkg-price">from €8.50</span>
+          </div>
+          <button type="button" class="btn btn-gradient btn-block btn-sm js-book-pkg" data-package="complex">Book now</button>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.7 3.4 3.7.5-2.1 3.2 2.1 3.2-3.7.5L12 21.2l-1.7-3.4-3.7-.5 2.1-3.2-2.1-3.2 3.7-.5z"/></svg></div>
+          <h3>Engine Wash</h3>
+          <ul>
+            <li>Safe dielectric cleaning</li>
+            <li>Under-hood plastic dressing</li>
+            <li>Compressed-air dry</li>
+          </ul>
+          <div class="pkg-meta">
+            <span class="pkg-time"><svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> ≈ 30 min</span>
+            <span class="pkg-price">€15</span>
+          </div>
+          <button type="button" class="btn btn-gradient btn-block btn-sm js-book-pkg" data-package="engine">Book now</button>
+        </article>
+
+        <article class="pkg-card">
+          <div class="pkg-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v2.5"/><path d="M3 16.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 17.5z"/><path d="M6 19v1.5M18 19v1.5"/></svg></div>
+          <h3>Deep Interior Cleaning</h3>
+          <ul>
+            <li>Extractor cleaning for fabric and leather</li>
+            <li>Removes stubborn stains and odors</li>
+            <li>Interior drying after treatment</li>
+          </ul>
+          <div class="pkg-meta">
+            <span class="pkg-time"><svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> from 2 hours</span>
+            <span class="pkg-price">from €25</span>
+          </div>
+          <button type="button" class="btn btn-gradient btn-block btn-sm js-book-pkg" data-package="detailing">Book now</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="results-head">
+        <span class="eyebrow">Reviews</span>
+        <h2 class="results-title">What drivers say <span class="grad-text">in Warsaw</span></h2>
+      </div>
+
+      <div class="rev-grid">
+        <article class="rev-card">
+          <div class="rev-stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <p class="rev-text">“Booked online at Mokotów, arrived and drove straight into the bay — no queues. The wash was flawless: no streaks, not a drop on the wheels. I'm coming here from now on.”</p>
+          <div class="rev-meta">
+            <span class="rev-ava" aria-hidden="true">A</span>
+            <div><b>Aleksander</b><small>Warsaw · Mokotów</small></div>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <div class="rev-stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <p class="rev-text">“Had the interior cleaned after the kids — the cabin looks factory-fresh, even the smell is gone. While I waited, I enjoyed free coffee and sweets. So cozy!”</p>
+          <div class="rev-meta">
+            <span class="rev-ava" aria-hidden="true">M</span>
+            <div><b>Marta</b><small>Warsaw · Praga</small></div>
+          </div>
+        </article>
+
+        <article class="rev-card">
+          <div class="rev-stars" aria-label="Rated 5 out of 5">★★★★★</div>
+          <p class="rev-text">“The engine wash was done with real care, including the plastic dressing — under the hood it looks brand new. These guys know their stuff.”</p>
+          <div class="rev-meta">
+            <span class="rev-ava" aria-hidden="true">D</span>
+            <div><b>Dawid</b><small>Warsaw · Wola</small></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="rev-cta">
+        <a class="btn btn-primary" id="reviewsGis" href="https://www.google.com/maps/search/?api=1&query=COVIN+Warsaw" target="_blank" rel="noopener">Read reviews on Google <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COMFORTABLE WAITING ============ -->
+  <section class="comfort" id="comfort">
+    <div class="container comfort-inner">
+      <div class="comfort-copy">
+        <span class="eyebrow">Relax while you wait</span>
+        <h2>While our team washes your car — <span class="grad-text">you relax</span></h2>
+        <p>
+          At every COVIN location you'll find a <b>cozy customer lounge</b> — take a seat
+          while we wash your car. We're open daily 09:00–21:00, and throughout that time
+          <b>free hot tea, freshly brewed coffee and delicious sweets</b> await our guests.
+        </p>
+        <div class="comfort-tags">
+          <span class="comfort-tag"><svg class="ic-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M15 12h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M7 5.5c0-1.5 1-2.5 2-2.5M11 5.5c0-1 1-1.5 2-1.5"/></svg> Fresh coffee</span>
+          <span class="comfort-tag"><svg class="ic-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h10v4a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M15 13h2.5a2.5 2.5 0 0 1 0 5H15"/><path d="M2.5 20.5h15"/><path d="M7 7c0-1.5 1-2 2-2M10.5 7c0-1 1-1.5 2-1.5"/></svg> Hot tea</span>
+          <span class="comfort-tag"><svg class="ic-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M12 14v6"/><path d="M9.5 15.5a3 3 0 0 0 3 3"/></svg> Tasty sweets</span>
+          <span class="comfort-tag"><svg class="ic-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v2.5"/><path d="M3 16.5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 17.5z"/><path d="M6 19v1.5M18 19v1.5"/></svg> Cozy lounge</span>
+        </div>
+      </div>
+      <div class="comfort-visual">
+        <div class="lounge-stage">
+          <div class="lounge-frame">
+            <div class="lounge-ph" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 30h28v10a8 8 0 0 1-8 8h-12a8 8 0 0 1-8-8V30z"/>
+                <path d="M42 34h6a4 4 0 0 1 0 8h-6"/>
+                <path d="M12 48h32" opacity=".6"/>
+                <path d="M20 24c1-1.5 3-2 4-1M28 23c1.5-1 3.5-.5 4 1" opacity=".7"/>
+              </svg>
+              <span>images/lounge-coffee.webp</span>
+            </div>
+            <img loading="lazy" decoding="async" class="lounge-img" id="loungeImg" src="images/lounge-coffee.webp" alt="Cozy lounge: free coffee, tea and sweets" draggable="false" onerror="this.classList.add('img-missing')">
+          </div>
+          <div class="cup-note">Hot coffee — on us</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOCATIONS / Google / VK ============ -->
+  <section class="locations" id="locations">
+    <div class="container">
+      <div class="results-head">
+        <span class="eyebrow">Our locations</span>
+        <h2 class="results-title">3 locations — <span class="grad-text">pick the nearest one</span></h2>
+      </div>
+
+      <div class="loc-grid">
+        <div class="loc-map-panel">
+          <svg class="loc-map" id="locMap" viewBox="0 0 520 400" role="img" aria-label="COVIN locations map: Mokotów, Wola, Praga">
+            <defs>
+              <linearGradient id="pinGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#FF6B00"/>
+                <stop offset="1" stop-color="#FFA800"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="400" rx="18" fill="#0F1216"/>
+            <g stroke="rgba(255,255,255,.045)" stroke-width="2">
+              <path d="M0 92H520"/><path d="M0 196H520"/><path d="M0 306H520"/>
+              <path d="M118 0V400"/><path d="M252 0V400"/><path d="M396 0V400"/>
+            </g>
+            <path d="M60 150 C140 130 190 190 252 216 S420 260 470 336" stroke="rgba(255,168,0,.14)" stroke-width="3" fill="none"/>
+            <path d="M140 122 C200 150 220 180 252 216" stroke="rgba(255,255,255,.09)" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+            <path d="M320 252 C380 268 420 286 458 322" stroke="rgba(255,255,255,.09)" stroke-width="2" stroke-dasharray="4 7" fill="none"/>
+            <!-- City watermarks: they don't overlap the pins or addresses -->
+            <text x="164" y="56" fill="rgba(255,255,255,.32)" font-size="16" font-weight="800" letter-spacing="6" font-family="Manrope, sans-serif">WARSAW</text>
+            <text x="508" y="46" text-anchor="end" fill="rgba(255,255,255,.32)" font-size="16" font-weight="800" letter-spacing="6" font-family="Manrope, sans-serif">PRAGA</text>
+
+            <g class="map-pin" data-loc="m2" tabindex="0" role="button" aria-label="Warsaw, Wola — Wolska 84">
+              <circle class="pin-ring" cx="140" cy="122" r="24"/>
+              <circle class="pin-core" cx="140" cy="122" r="12" fill="url(#pinGrad)"/>
+              <circle cx="140" cy="122" r="4.5" fill="#0D0F12"/>
+              <text class="pin-label" x="140" y="164" text-anchor="middle" font-family="Manrope, sans-serif">Wola</text>
+              <text x="140" y="180" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="11" font-family="Manrope, sans-serif">Wolska 84</text>
+            </g>
+            <g class="map-pin is-active" data-loc="m1" tabindex="0" role="button" aria-label="Warsaw, Mokotów — Puławska 12">
+              <circle class="pin-ring" cx="252" cy="216" r="24"/>
+              <circle class="pin-core" cx="252" cy="216" r="12" fill="url(#pinGrad)"/>
+              <circle cx="252" cy="216" r="4.5" fill="#0D0F12"/>
+              <text class="pin-label" x="252" y="258" text-anchor="middle" font-family="Manrope, sans-serif">Mokotów</text>
+              <text x="252" y="274" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="11" font-family="Manrope, sans-serif">Puławska 12</text>
+            </g>
+            <g class="map-pin" data-loc="cb" tabindex="0" role="button" aria-label="Warsaw, Praga — Jagiellońska 55">
+              <circle class="pin-ring" cx="458" cy="322" r="24"/>
+              <circle class="pin-core" cx="458" cy="322" r="12" fill="url(#pinGrad)"/>
+              <circle cx="458" cy="322" r="4.5" fill="#0D0F12"/>
+              <text class="pin-label" x="458" y="364" text-anchor="middle" font-family="Manrope, sans-serif">Praga</text>
+              <text x="458" y="380" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="11" font-family="Manrope, sans-serif">Jagiellońska 55</text>
+            </g>
+          </svg>
+          <p class="loc-map-hint">Click a point on the map to update phone numbers and booking details</p>
+        </div>
+
+        <div class="loc-cards">
+          <article class="loc-card is-active" data-loc="m1" tabindex="0">
+            <span class="loc-chosen" hidden>✓ selected</span>
+            <div class="loc-card-top">
+              <span class="loc-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V10l5 3.2V10l5 3.2V10l5 3.2V21"/><path d="M3 21h18"/><path d="M6.5 17h2M13.5 17h2"/></svg></span>
+              <h3>Mokotów</h3>
+              <span class="loc-live">open now</span>
+            </div>
+            <p class="loc-addr">Warsaw, Puławska 12</p>
+            <a class="loc-phone" href="tel:+48225001020">+48 22 500 10 20</a>
+            <p class="loc-hours">Daily 09:00–21:00</p>
+            <div class="loc-actions">
+              <a class="btn btn-primary btn-sm loc-gis" href="#" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg> Directions in Google</a>
+              <a class="btn btn-vk btn-sm loc-vk" href="#" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </article>
+
+          <article class="loc-card" data-loc="m2" tabindex="0">
+            <span class="loc-chosen" hidden>✓ selected</span>
+            <div class="loc-card-top">
+              <span class="loc-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+              <h3>Wola</h3>
+              <span class="loc-live">open now</span>
+            </div>
+            <p class="loc-addr">Warsaw, Wolska 84</p>
+            <a class="loc-phone" href="tel:+48225001020">+48 22 500 10 20</a>
+            <p class="loc-hours">Daily 09:00–21:00</p>
+            <div class="loc-actions">
+              <a class="btn btn-primary btn-sm loc-gis" href="#" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg> Directions in Google</a>
+              <a class="btn btn-vk btn-sm loc-vk" href="#" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </article>
+
+          <article class="loc-card" data-loc="cb" tabindex="0">
+            <span class="loc-chosen" hidden>✓ selected</span>
+            <div class="loc-card-top">
+              <span class="loc-ic"><svg class="ic-svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3L5 13h4l-3 7h12l-3-7h4z"/><path d="M12 21v2"/></svg></span>
+              <h3>Praga</h3>
+              <span class="loc-live">open now</span>
+            </div>
+            <p class="loc-addr">Warsaw, Jagiellońska 55 (Praga)</p>
+            <a class="loc-phone" href="tel:+48225001021">+48 22 500 10 21</a>
+            <p class="loc-hours">Daily 09:00–21:00</p>
+            <div class="loc-actions">
+              <a class="btn btn-primary btn-sm loc-gis" href="#" target="_blank" rel="noopener"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg> Directions in Google</a>
+              <a class="btn btn-vk btn-sm loc-vk" href="#" target="_blank" rel="noopener">Google Maps</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer" id="footer">
+    <div class="container footer-grid">
+      <div class="f-col f-brand">
+        <a class="logo" href="#top" aria-label="COVIN car wash — back to top">
+          <span class="logo-mark" aria-hidden="true">C</span>
+          <span class="logo-text">
+            <span class="logo-top">Car Wash</span>
+            <span class="logo-name">COVIN</span>
+          </span>
+        </a>
+        <p class="f-tagline">Premium car washes and detailing in Warsaw. Shine without the queue — every day.</p>
+        <a class="btn btn-vk btn-sm" href="#" id="footerVk" target="_blank" rel="noopener">Find us on Google Maps</a>
+      </div>
+
+      <div class="f-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#top">Booking &amp; calculator</a></li>
+          <li><a href="#results">Before / After results</a></li>
+          <li><a href="#services">Services &amp; packages</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#comfort">Relax while you wait</a></li>
+          <li><a href="#locations">Locations on the map</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>Addresses</h4>
+        <ul class="f-addr">
+          <li>Warsaw, Puławska 12 (Mokotów)<br><a class="phone" href="tel:+48225001020">+48 22 500 10 20</a></li>
+          <li>Warsaw, Wolska 84 (Wola)<br><a class="phone" href="tel:+48225001020">+48 22 500 10 20</a></li>
+          <li>Warsaw, Jagiellońska 55 (Praga)<br><a class="phone" href="tel:+48225001021">+48 22 500 10 21</a></li>
+        </ul>
+      </div>
+
+      <div class="f-col">
+        <h4>Opening hours</h4>
+        <div class="f-hours">
+          <b>Daily 09:00–21:00</b>
+          <span>Open every day, no breaks.<br>Online booking — 24/7.</span>
+        </div>
+        <div style="height: 18px;"></div>
+        <ul>
+          <li><a href="tel:+48225001020">+48 22 500 10 20</a></li>
+          <li><a href="tel:+48225001021">+48 22 500 10 21</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © <span id="year">2026</span> <b>COVIN</b> · Car washes and detailing in Warsaw · Deals and giveaways — check our current offers.
+    </div>
+  </footer>
+
+  <!-- ============ QUICK BOOKING MODAL ============ -->
+  <div class="modal-overlay" id="overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close booking dialog">✕</button>
+
+      <div id="modalFormWrap">
+        <span class="modal-badge"><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg> Book in 30 seconds</span>
+        <h3 id="modalTitle">Quick booking — one click</h3>
+        <div class="modal-chips" id="modalChips">
+          <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="chipAddress">Warsaw, Puławska 12</span></span>
+          <span class="chip"><svg class="ic-svg" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15h2l1.5-4h9L18 15h2"/><path d="M7 15l1 3h8l1-3"/><circle cx="8.5" cy="19" r="1.6"/><circle cx="15.5" cy="19" r="1.6"/></svg><span id="chipService">Crossover · Full wash</span></span>
+          <span class="chip"><b id="chipPrice">€8.55</b> · −10%</span>
+        </div>
+
+        <form id="bookForm" novalidate>
+          <div class="field">
+            <label for="fName">Your name</label>
+            <input id="fName" class="control" name="name" type="text" placeholder="e.g. Alex" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone</label>
+            <input id="fPhone" class="control" name="phone" type="tel" inputmode="tel" placeholder="+48 ___ ___ ___" autocomplete="tel" required>
+          </div>
+          <p class="form-error" id="formError">Please check your name and phone number — something looks off.</p>
+          <button type="submit" class="btn btn-gradient btn-block btn-lg">Call me back in 2 min <svg class="ic-svg" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></button>
+          <p class="modal-note">An operator will call you back within 2 minutes (daily 09:00–21:00) to confirm the time and price.</p>
+          <p class="modal-branch">Location: <span id="modalBranchName">Mokotów · Warsaw, Puławska 12</span> · <a id="modalBranchPhone" href="tel:+48225001020">+48 22 500 10 20</a></p>
+        </form>
+      </div>
+
+      <div class="success-box" id="successBox" hidden>
+        <div class="success-icon" aria-hidden="true"><svg class="ic-svg" viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h3>Request sent!</h3>
+        <p id="successText">We'll call you back within 2 minutes.</p>
+        <span class="success-gift" id="successGift" hidden><svg class="ic-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h16v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/><path d="M2 10h20v3H2z"/><path d="M12 10v11"/><path d="M12 10s-2.8-4.8-4.3-4.8c-1 0-1.7.9-1.7 1.8 0 2 2.3 3 6 3zm0 0s2.8-4.8 4.3-4.8c1 0 1.7.9 1.7 1.8 0 2-2.3 3-6 3z"/></svg> Free tire dressing with this offer</span>
+        <button type="button" class="btn btn-gradient btn-block" id="successClose">Great</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      const $ = (s, c = document) => c.querySelector(s);
+      const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+
+      /* ============================================================
+         BUSINESS SETTINGS — all COVIN data in one place.
+         Local photos: drop the files into the images/ folder next to the HTML —
+         the paths are already set; if a file is missing, a
+         styled gradient placeholder is shown (no broken images).
+         ============================================================ */
+      const MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=COVIN+Warsaw';
+
+      const LOCATIONS = {
+        m1: {
+          label: 'Warsaw, Puławska 12 (Mokotów)',
+          short: 'Warsaw, Puławska 12',
+          city: 'Warsaw',
+          area: 'Mokotów',
+          phone: '+48 22 500 10 20',
+          phoneHref: 'tel:+48225001020',
+          hours: 'Daily 09:00–21:00',
+          maps: 'https://www.google.com/maps/search/?api=1&query=COVIN+Warsaw+Pu%C5%82awska+12'
+        },
+        m2: {
+          label: 'Warsaw, Wolska 84 (Wola)',
+          short: 'Warsaw, Wolska 84',
+          city: 'Warsaw',
+          area: 'Wola',
+          phone: '+48 22 500 10 20',
+          phoneHref: 'tel:+48225001020',
+          hours: 'Daily 09:00–21:00',
+          maps: 'https://www.google.com/maps/search/?api=1&query=COVIN+Warsaw+Wolska+84'
+        },
+        cb: {
+          label: 'Warsaw, Jagiellońska 55 (Praga)',
+          short: 'Warsaw, Jagiellońska 55',
+          city: 'Warsaw',
+          area: 'Praga',
+          phone: '+48 22 500 10 21',
+          phoneHref: 'tel:+48225001021',
+          hours: 'Daily 09:00–21:00',
+          maps: 'https://www.google.com/maps/search/?api=1&query=COVIN+Warsaw+Jagiello%C5%84ska+55'
+        }
+      };
+      const LOC_STATUS = {
+        m1: { level: 'free', html: 'Available now: <b>2 bays</b> · next booking in <b>15 min</b>' },
+        m2: { level: 'warn', html: 'Now <b>1 bay</b> available · next booking in <b>20 min</b>' },
+        cb: { level: 'free', html: 'Available now: <b>3 bays</b> · next booking in <b>10 min</b>' }
+      };
+      const PRICES = {
+        sedan:     { express: 450,  complex: 850,  detailing: 2500 },
+        crossover: { express: 550,  complex: 950,  detailing: 3000 },
+        suv:       { express: 650,  complex: 1100, detailing: 3500 },
+        van:       { express: 750,  complex: 1300, detailing: 4000 }
+      };
+      const ADDONS = {
+        wax:   { label: 'Wax',         price: 150 },
+        tires: { label: 'Tire dressing', price: 100, gift: true },
+        rain:  { label: 'Rain repellent',    price: 300 }
+      };
+      const PACKAGES = {
+        express:   { title: 'Express Wash',     price: 450 },
+        complex:   { title: 'Luxe Full Wash',      price: 850 },
+        engine:    { title: 'Engine Wash',    price: 1500 },
+        detailing: { title: 'Deep Interior Cleaning', price: 2500 }
+      };
+      const BODY_LABEL = { sedan: 'Sedan', crossover: 'Crossover', suv: 'SUV', van: 'Van' };
+      const SERVICE_LABEL = { express: 'Express', complex: 'Full wash', detailing: 'Interior' };
+      const DURATION = { express: '≈ 20 min', complex: '≈ 40 min', detailing: 'from 2 hours' };
+
+      const state = { location: 'm1', body: 'crossover', service: 'complex', addons: new Set(), mode: 'covin' };
+      /* Base amounts below are in eurocents (1 = €0.01); fmt converts them to euros for display. */
+      const fmt = n => '€' + (n * 0.01).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      /* ---------- Calculator ---------- */
+      const headerLocation = $('#headerLocation');
+      const calcLocation = $('#calcLocation');
+      const priceOld = $('#priceOld');
+      const priceNew = $('#priceNew');
+      const priceNote = $('#priceNote');
+
+      function currentTotal() {
+        const base = PRICES[state.body][state.service];
+        let extra = 0;
+        const labels = [];
+        [...state.addons].forEach(key => {
+          const a = ADDONS[key];
+          labels.push(a.gift ? a.label + ' (included)' : a.label);
+          if (!a.gift) extra += a.price;
+        });
+        const full = base + extra;
+        const disc = Math.round(full * 0.9);
+        return { base, extra, full, disc, labels };
+      }
+
+      function recalc() {
+        const t = currentTotal();
+        priceOld.textContent = fmt(t.full);
+        priceNew.textContent = fmt(t.disc);
+        const parts = [BODY_LABEL[state.body], SERVICE_LABEL[state.service]];
+        if (t.labels.length) parts.push(t.labels.join(' + '));
+        parts.push(DURATION[state.service]);
+        priceNote.innerHTML = parts.join(' · ') + ' · <b>−10% online</b>';
+        priceNew.classList.remove('bump');
+        void priceNew.offsetWidth;
+        priceNew.classList.add('bump');
+      }
+
+      function renderTypes() {
+        $$('.type-btn[data-body]').forEach(b => {
+          const on = b.dataset.body === state.body;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      }
+      function renderSegmented() {
+        $$('.seg-btn[data-service]').forEach(b => {
+          const on = b.dataset.service === state.service;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+      }
+
+      $$('.type-btn[data-body]').forEach(b =>
+        b.addEventListener('click', () => { state.body = b.dataset.body; renderTypes(); recalc(); }));
+      $$('.seg-btn[data-service]').forEach(b =>
+        b.addEventListener('click', () => { state.service = b.dataset.service; renderSegmented(); recalc(); }));
+
+      $$('.addon input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          if (inp.checked) state.addons.add(inp.dataset.addon);
+          else state.addons.delete(inp.dataset.addon);
+          inp.closest('.addon').classList.toggle('on', inp.checked);
+          recalc();
+        });
+      });
+
+      /* ---------- Single source of truth for location ---------- */
+      const headerPhone = $('#headerPhone');
+      const mobilePhone = $('#mobilePhone');
+      const modalBranchName = $('#modalBranchName');
+      const modalBranchPhone = $('#modalBranchPhone');
+      const reviewsGis = $('#reviewsGis');
+      const liveStatus = $('#liveStatus');
+      const lsDot = $('#lsDot');
+      const lsText = $('#lsText');
+      const lsMeta = $('#lsMeta');
+
+      function nowTime() {
+        return new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function updateLiveStatus() {
+        const s = LOC_STATUS[state.location];
+        liveStatus.classList.add('fade');
+        setTimeout(() => {
+          liveStatus.classList.toggle('warn', s.level === 'warn');
+          lsDot.className = 'ls-dot';
+          lsText.innerHTML = s.html;
+          lsMeta.textContent = LOCATIONS[state.location].short + ' · updated at ' + nowTime();
+          liveStatus.classList.remove('fade');
+        }, 220);
+      }
+
+      function setLocation(val) {
+        const loc = LOCATIONS[val];
+        if (!loc) return;
+        state.location = val;
+        headerLocation.value = val;
+        calcLocation.value = val;
+        headerPhone.classList.add('swap');
+        setTimeout(() => {
+          headerPhone.textContent = loc.phone;
+          headerPhone.href = loc.phoneHref;
+          headerPhone.classList.remove('swap');
+        }, 200);
+        mobilePhone.textContent = loc.phone;
+        mobilePhone.href = loc.phoneHref;
+        updateLiveStatus();
+        reviewsGis.href = loc.maps;
+        $$('.map-pin').forEach(p => p.classList.toggle('is-active', p.dataset.loc === val));
+        $$('.loc-card').forEach(card => {
+          const on = card.dataset.loc === val;
+          card.classList.toggle('is-active', on);
+          card.querySelector('.loc-chosen').hidden = !on;
+        });
+      }
+      headerLocation.addEventListener('change', () => setLocation(headerLocation.value));
+      calcLocation.addEventListener('change', () => setLocation(calcLocation.value));
+
+      $$('.map-pin').forEach(pin => {
+        pin.addEventListener('click', () => setLocation(pin.dataset.loc));
+        pin.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLocation(pin.dataset.loc); }
+        });
+      });
+      $$('.loc-card').forEach(card => {
+        card.addEventListener('click', e => {
+          if (e.target.closest('a')) return;
+          setLocation(card.dataset.loc);
+        });
+        card.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLocation(card.dataset.loc); }
+        });
+      });
+
+      /* Google Maps links */
+      $$('.loc-card').forEach(card => {
+        const loc = LOCATIONS[card.dataset.loc];
+        card.querySelector('.loc-gis').href = loc.maps;
+        card.querySelector('.loc-vk').href = loc.maps;
+      });
+      $('#footerVk').href = MAPS_URL;
+      $('#year').textContent = new Date().getFullYear();
+
+      setInterval(() => {
+        lsMeta.textContent = LOCATIONS[state.location].short + ' · updated at ' + nowTime();
+      }, 30000);
+
+      /* ---------- MODE switch (Before / After background) ---------- */
+      const modeTrack = $('#modeTrack');
+      const modeStatus = $('#modeStatus');
+      const modeStatusText = $('#modeStatusText');
+      const calcCard = $('#calcCard');
+      const MODE_TEXT = {
+        rain: 'Body covered in road grime and dust — the way it starts',
+        covin: 'Mirror shine + hydrophobic wax in 25 minutes'
+      };
+
+      function applyMode(mode) {
+        state.mode = mode;
+        document.body.classList.toggle('mode-rain', mode === 'rain');
+        document.body.classList.toggle('mode-clean', mode === 'covin');
+        modeTrack.classList.toggle('is-rain', mode === 'rain');
+        $$('.mode-btn').forEach(b => {
+          const on = b.dataset.mode === mode;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+        modeStatus.classList.add('swap');
+        setTimeout(() => {
+          modeStatus.classList.toggle('is-clean', mode === 'covin');
+          modeStatusText.textContent = MODE_TEXT[mode];
+          modeStatus.classList.remove('swap');
+        }, 200);
+        fxMode = mode;
+        if (mode === 'covin') sparkBurst();
+        calcCard.classList.remove('glow-flash');
+        void calcCard.offsetWidth;
+        calcCard.classList.add('glow-flash');
+      }
+      $$('.mode-btn').forEach(b => b.addEventListener('click', () => applyMode(b.dataset.mode)));
+
+      /* ---------- Before / After slider: local photo pairs ---------- */
+      const CASES = {
+        body: {
+          title: 'Gentle body wash',
+          text: 'Touchless, thorough body wash for a mirror shine with no streaks.',
+          before: 'images/wash-before.webp',
+          after: 'images/wash-after.webp'
+        },
+        interior: {
+          title: 'Deep Interior Cleaning',
+          text: 'We remove stubborn stains, ingrained dirt and odors — fabric and leather look like new.',
+          before: 'images/interior-before.webp',
+          after: 'images/interior-after.webp'
+        },
+        engine: {
+          title: 'Engine wash',
+          text: 'Safe dielectric cleaning of the engine bay, with plastic dressing.',
+          before: 'images/engine-before.webp',
+          after: 'images/engine-after.webp'
+        },
+        cabin: {
+          title: 'Complete interior clean-up',
+          text: 'Vacuum, glass, plastics, floor mats — a fast, careful clean-up of the whole cabin.',
+          before: 'images/clean-before.webp',
+          after: 'images/clean-after.webp'
+        }
+      };
+
+      const baSlider = $('#baSlider');
+      const baHandle = $('#baHandle');
+      const baAfter = $('#baAfter');
+      const baBefore = $('#baBefore');
+      const baAfterPh = $('#baAfterPh');
+      const baBeforePh = $('#baBeforePh');
+      const caseTitle = $('#caseTitle');
+      const caseText = $('#caseText');
+      let caseKey = null;
+
+      function setBaPos(p) {
+        const pos = Math.max(2, Math.min(98, p));
+        baSlider.style.setProperty('--pos', pos + '%');
+        baHandle.setAttribute('aria-valuenow', String(Math.round(pos)));
+      }
+
+      function loadCase(key) {
+        if (!CASES[key]) return;
+        if (key === caseKey) return;
+        caseKey = key;
+        const c = CASES[key];
+        caseTitle.textContent = c.title;
+        caseText.textContent = c.text;
+        $$('.case-tab').forEach(t => {
+          const on = t.dataset.case === key;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', String(on));
+        });
+        baAfterPh.textContent = c.after;
+        baBeforePh.textContent = c.before;
+        baAfter.classList.remove('img-missing');
+        baBefore.classList.remove('img-missing');
+        baAfter.src = c.after;
+        baBefore.src = c.before;
+        setBaPos(50);
+      }
+      $$('.case-tab').forEach(t => t.addEventListener('click', () => loadCase(t.dataset.case)));
+
+      let baDragging = false;
+      function baFromClientX(clientX) {
+        const r = baSlider.getBoundingClientRect();
+        return ((clientX - r.left) / r.width) * 100;
+      }
+      baSlider.addEventListener('pointerdown', e => {
+        baDragging = true;
+        baSlider.classList.add('dragging');
+        baSlider.setPointerCapture(e.pointerId);
+        setBaPos(baFromClientX(e.clientX));
+      });
+      baSlider.addEventListener('pointermove', e => {
+        if (baDragging) setBaPos(baFromClientX(e.clientX));
+      });
+      const baEnd = () => { baDragging = false; baSlider.classList.remove('dragging'); };
+      baSlider.addEventListener('pointerup', baEnd);
+      baSlider.addEventListener('pointercancel', baEnd);
+      baHandle.addEventListener('keydown', e => {
+        const cur = parseInt(baHandle.getAttribute('aria-valuenow'), 10) || 50;
+        if (e.key === 'ArrowLeft') { setBaPos(cur - 5); e.preventDefault(); }
+        if (e.key === 'ArrowRight') { setBaPos(cur + 5); e.preventDefault(); }
+      });
+
+      /* ---------- Modal window ---------- */
+      const overlay = $('#overlay');
+      const form = $('#bookForm');
+      const formWrap = $('#modalFormWrap');
+      const successBox = $('#successBox');
+      const successText = $('#successText');
+      const successGift = $('#successGift');
+      const fName = $('#fName');
+      const fPhone = $('#fPhone');
+      const formError = $('#formError');
+      const chipAddress = $('#chipAddress');
+      const chipService = $('#chipService');
+      const chipPrice = $('#chipPrice');
+      let lastFocus = null;
+
+      function openModal(presetKey) {
+        lastFocus = document.activeElement;
+        const loc = LOCATIONS[state.location];
+        const pkg = PACKAGES[presetKey];
+        chipAddress.textContent = loc.short;
+        if (pkg) {
+          chipService.textContent = pkg.title;
+          chipPrice.textContent = fmt(Math.round(pkg.price * 0.9));
+        } else {
+          const t = currentTotal();
+          chipService.textContent = BODY_LABEL[state.body] + ' · ' + SERVICE_LABEL[state.service] +
+            (t.labels.length ? ' · ' + t.labels.join(' + ') : '');
+          chipPrice.textContent = fmt(t.disc);
+        }
+        modalBranchName.textContent = loc.area + ' · ' + loc.short;
+        modalBranchPhone.textContent = loc.phone;
+        modalBranchPhone.href = loc.phoneHref;
+        formWrap.hidden = false;
+        successBox.hidden = true;
+        form.reset();
+        fName.classList.remove('invalid');
+        fPhone.classList.remove('invalid');
+        formError.style.display = 'none';
+        overlay.hidden = false;
+        document.body.classList.add('no-scroll');
+        requestAnimationFrame(() => {
+          overlay.classList.add('show');
+          fName.focus();
+        });
+      }
+
+      function closeModal() {
+        overlay.classList.remove('show');
+        document.body.classList.remove('no-scroll');
+        setTimeout(() => { overlay.hidden = true; }, 250);
+        if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      }
+
+      $$('.js-book').forEach(b => b.addEventListener('click', () => openModal()));
+      $$('.js-book-pkg').forEach(b => b.addEventListener('click', () => openModal(b.dataset.package)));
+      $('#modalClose').addEventListener('click', closeModal);
+      $('#successClose').addEventListener('click', closeModal);
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && !overlay.hidden) closeModal(); });
+
+      /* ---------- Phone mask ---------- */
+      function formatPhone(value) {
+        const digits = value.replace(/\D/g, '');
+        const d = digits.startsWith('48') ? digits.slice(2, 11) : digits.slice(0, 9);
+        if (!d.length) return '';
+        let out = '+48';
+        if (d.length > 0) out += ' ' + d.slice(0, 3);
+        if (d.length >= 4) out += ' ' + d.slice(3, 6);
+        if (d.length >= 7) out += ' ' + d.slice(6, 9);
+        return out;
+      }
+      fPhone.addEventListener('input', () => {
+        fPhone.value = formatPhone(fPhone.value);
+        fPhone.classList.remove('invalid');
+      });
+
+      /* ---------- Form submit ---------- */
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = fName.value.trim();
+        const digits = fPhone.value.replace(/\D/g, '');
+        const phoneOk = (digits.length === 11 && digits.startsWith('48')) || digits.length === 9;
+        const nameOk = name.length >= 2;
+
+        fName.classList.toggle('invalid', !nameOk);
+        fPhone.classList.toggle('invalid', !phoneOk);
+        formError.style.display = (nameOk && phoneOk) ? 'none' : 'block';
+        if (!nameOk) fName.focus();
+        else if (!phoneOk) fPhone.focus();
+        if (!nameOk || !phoneOk) return;
+
+        const loc = LOCATIONS[state.location];
+        successText.innerHTML = '<b>' + name + '</b>, your request is in! We\'ll call you back within 2 minutes at <b>' +
+          fPhone.value + '</b>. Location: <b>' + loc.short + '</b>.';
+        successGift.hidden = !state.addons.has('tires');
+        formWrap.hidden = true;
+        successBox.hidden = false;
+      });
+
+      /* ---------- Mobile menu ---------- */
+      const burger = $('#burger');
+      const panel = $('#mobilePanel');
+      burger.addEventListener('click', () => {
+        const open = panel.classList.toggle('open');
+        burger.classList.toggle('open', open);
+        burger.setAttribute('aria-expanded', String(open));
+      });
+      panel.addEventListener('click', e => {
+        if (e.target.closest('.js-book') || e.target.closest('.mobile-phone')) {
+          panel.classList.remove('open');
+          burger.classList.remove('open');
+          burger.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* ---------- Canvas: sparks and foam ---------- */
+      const canvas = $('#fx');
+      const ctx = canvas.getContext('2d');
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const BUBBLE_COLORS = {
+        covin: ['255,107,0', '255,168,0', '255,215,140', '255,245,225'],
+        rain: ['140,155,175', '110,125,145', '255,168,0']
+      };
+      const SPARK_COLORS = {
+        covin: ['255,170,60', '255,220,140', '255,255,255'],
+        rain: ['150,165,185', '120,135,155']
+      };
+      let fxMode = 'covin';
+      let W = 0, H = 0, parts = [];
+
+      function makeParticle(fromBottom) {
+        const colors = BUBBLE_COLORS[fxMode];
+        const sparkChance = fxMode === 'covin' ? 0.28 : 0.1;
+        const isSpark = Math.random() < sparkChance;
+        const c = isSpark
+          ? SPARK_COLORS[fxMode][(Math.random() * SPARK_COLORS[fxMode].length) | 0]
+          : colors[(Math.random() * colors.length) | 0];
+        return {
+          x: Math.random() * W,
+          y: fromBottom ? H + 12 : Math.random() * H,
+          r: isSpark ? Math.random() * 1.3 + 0.5 : Math.random() * 2.6 + 0.8,
+          vy: isSpark ? -(Math.random() * 1.3 + 0.5) : -(Math.random() * 0.4 + 0.09),
+          vx: isSpark ? (Math.random() - 0.5) * 0.5 : 0,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.012 + 0.004,
+          alpha: isSpark ? Math.random() * 0.5 + 0.25 : Math.random() * 0.16 + 0.05,
+          c: c,
+          spark: isSpark
+        };
+      }
+
+      function sparkBurst() {
+        for (let i = 0; i < 40; i++) {
+          const p = makeParticle(false);
+          p.x = Math.random() * W;
+          p.y = H * (0.55 + Math.random() * 0.4);
+          p.vy = -(Math.random() * 2 + 1);
+          p.vx = (Math.random() - 0.5) * 1.6;
+          p.spark = true;
+          p.c = SPARK_COLORS.covin[(Math.random() * SPARK_COLORS.covin.length) | 0];
+          p.alpha = Math.random() * 0.5 + 0.3;
+          parts.push(p);
+        }
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.width = Math.floor(innerWidth * dpr);
+        H = canvas.height = Math.floor(innerHeight * dpr);
+        canvas.style.width = innerWidth + 'px';
+        canvas.style.height = innerHeight + 'px';
+        const target = Math.min(110, Math.floor((W * H) / 18000));
+        while (parts.length < target) parts.push(makeParticle(false));
+        if (parts.length > target * 2) parts.length = target;
+      }
+
+      function tickFx() {
+        ctx.clearRect(0, 0, W, H);
+        for (let i = parts.length - 1; i >= 0; i--) {
+          const p = parts[i];
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(p.sway) * 0.4;
+          p.sway += p.swaySpeed;
+          if (p.y < -14 || p.x < -14 || p.x > W + 14) { parts.splice(i, 1); continue; }
+          if (p.spark) {
+            ctx.beginPath();
+            ctx.moveTo(p.x - p.vx * 4, p.y - p.vy * 4);
+            ctx.lineTo(p.x, p.y);
+            ctx.strokeStyle = 'rgba(' + p.c + ',' + p.alpha * 0.8 + ')';
+            ctx.lineWidth = p.r * 0.7;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(' + p.c + ',' + p.alpha + ')';
+          ctx.fill();
+        }
+        requestAnimationFrame(tickFx);
+      }
+
+      if (!reduced) {
+        resize();
+        tickFx();
+        window.addEventListener('resize', resize);
+        setInterval(() => { if (parts.length < 130) parts.push(makeParticle(true)); }, 400);
+      }
+
+      /* ---------- Init ---------- */
+      recalc();
+      setLocation('m1');
+      loadCase('body');
+    })();
+  </script>
+</body>
+</html>

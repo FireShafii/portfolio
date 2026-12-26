@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>STAY SHARP — barbershop w Warszawie</title>
+<meta name="description" content="STAY SHARP — klasyczny barbershop w Warszawie: strzyżenie, pielęgnacja brody i golenie brzytwą. Rezerwacja online w 30 sekund.">
+<meta property="og:locale" content="pl_PL">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #0f0c0a;
+    --bg-2: #16110d;
+    --panel: #1c1611;
+    --line: #2e2620;
+    --line-2: #3d3229;
+    --text: #f6efe6;
+    --muted: #b3a395;
+    --accent: #d99a3d;
+    --accent-2: #f0c078;
+    --accent-ink: #1d1205;
+    --danger: #e0603e;
+    --radius: 16px;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --display: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(900px 460px at 85% 0%, rgba(217, 154, 61, .13), transparent 62%),
+      radial-gradient(700px 420px at 0% 30%, rgba(224, 96, 62, .07), transparent 60%),
+      var(--bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  section { scroll-margin-top: 86px; }
+  .display { font-family: var(--display); letter-spacing: -.01em; }
+
+  /* header */
+  header.site { position: sticky; top: 0; z-index: 30; background: rgba(15, 12, 10, .82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent-2); font-family: var(--display); font-size: 20px; font-style: italic; }
+  .brand strong { display: block; font-size: 17px; letter-spacing: .22em; font-weight: 800; }
+  .brand small { display: block; font-size: 10px; letter-spacing: .34em; color: var(--muted); }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; color: var(--muted); }
+  .nav ul a { text-decoration: none; transition: color .2s; }
+  .nav ul a:hover { color: var(--accent-2); }
+  .nav-side { display: flex; align-items: center; gap: 16px; }
+  .phone { font-family: var(--mono); font-size: 14px; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: transform .15s, box-shadow .2s, border-color .2s, background .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: linear-gradient(135deg, var(--accent), #c9822c); color: var(--accent-ink); box-shadow: 0 10px 26px rgba(217, 154, 61, .25); }
+  .btn-line { border-color: var(--line-2); color: var(--text); background: transparent; }
+  .btn-line:hover { border-color: var(--accent); color: var(--accent-2); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 84px; }
+  .hero-bg { position: absolute; inset: 0; background-image: url("img/photo-1503951914875-452162b0f3f1.webp"); background-size: cover; background-position: center 42%; opacity: .32; filter: saturate(.9); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,12,10,.97) 14%, rgba(15,12,10,.74) 55%, rgba(15,12,10,.42)); }
+  .hero-inner { position: relative; z-index: 2; display: grid; gap: 30px; }
+  .tagline { display: inline-flex; align-items: center; gap: 10px; align-self: start; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); font-weight: 700; }
+  .tagline::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+  h1 { font-size: clamp(40px, 6.4vw, 78px); line-height: .98; font-weight: 700; max-width: 780px; }
+  h1 em { font-style: italic; color: var(--accent-2); }
+  .hero p { max-width: 520px; color: #d3c6b8; font-size: 17px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 680px; color: var(--muted); font-size: 13.5px; }
+  .hero-note b { color: var(--text); }
+
+  /* marquee */
+  .marquee { border-block: 1px solid var(--line); background: var(--bg-2); overflow: hidden; }
+  .marquee-track { display: flex; gap: 46px; padding: 16px 0; width: max-content; animation: marquee 26s linear infinite; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .marquee-track span { display: inline-flex; align-items: center; gap: 46px; white-space: nowrap; }
+  .marquee-track b { color: var(--accent); font-weight: 400; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* sections */
+  .section { padding: 86px 0; }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 34px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; margin-top: 8px; }
+  .head p { color: var(--muted); max-width: 460px; }
+
+  /* price list */
+  .price-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 34px; }
+  .price-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s, transform .2s; }
+  .price-item:hover { border-color: rgba(217, 154, 61, .45); transform: translateY(-2px); }
+  .price-item h3 { font-size: 18px; font-family: var(--display); }
+  .price-item .num { font-family: var(--mono); font-size: 17px; color: var(--accent-2); white-space: nowrap; }
+  .price-item p { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; }
+  .price-item .dur { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* masters */
+  .masters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .master { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+  .master img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s; }
+  .master:hover img { transform: scale(1.05); }
+  .master-body { padding: 20px 22px 22px; }
+  .master-body h3 { font-family: var(--display); font-size: 22px; }
+  .master-body span { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .master-body p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+  /* why us */
+  .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .why-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .why-card .n { font-family: var(--mono); color: var(--accent); font-size: 12px; letter-spacing: .1em; }
+  .why-card h3 { font-size: 17px; margin: 10px 0 6px; }
+  .why-card p { color: var(--muted); font-size: 13.5px; }
+
+  /* booking */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px; padding: 42px; border-radius: 22px; border: 1px solid var(--line-2); background: radial-gradient(620px 300px at 90% 0%, rgba(217,154,61,.15), transparent 60%), linear-gradient(160deg, #1a140f, #100c09); }
+  .booking h2 { margin-bottom: 12px; }
+  .booking > div > p { color: var(--muted); }
+  .contacts { display: grid; gap: 14px; margin-top: 24px; }
+  .c-row { display: flex; gap: 12px; align-items: flex-start; }
+  .c-row svg { width: 20px; height: 20px; color: var(--accent); flex: none; margin-top: 3px; }
+  .c-row b { display: block; font-size: 14px; }
+  .c-row span { font-size: 13px; color: var(--muted); }
+  form { display: grid; gap: 14px; }
+  .f { display: grid; gap: 6px; }
+  .f label { font-size: 13px; color: var(--muted); }
+  .f input, .f select, .f textarea { width: 100%; padding: 13px 15px; border-radius: 10px; border: 1px solid var(--line-2); background: #120e0a; color: var(--text); font: inherit; font-size: 14.5px; transition: border-color .2s, box-shadow .2s; }
+  .f textarea { min-height: 80px; resize: vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217,154,61,.14); }
+  .f .err { color: var(--danger); font-size: 12.5px; min-height: 15px; }
+  form .btn { width: 100%; padding: 15px; }
+  .ok { display: none; padding: 15px 17px; border-radius: 10px; border: 1px solid rgba(217,154,61,.45); background: rgba(217,154,61,.1); color: var(--accent-2); font-size: 14px; }
+  .ok.show { display: block; }
+
+  /* reviews */
+  .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .rev { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .rev .stars { color: var(--accent); letter-spacing: 3px; }
+  .rev p { color: #d8cdc0; font-size: 14.5px; margin: 12px 0 18px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .ava { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+  .who b { font-size: 14px; display: block; }
+  .who span { font-size: 12.5px; color: var(--muted); }
+
+  footer.site { border-top: 1px solid var(--line); padding: 44px 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 22px; justify-content: space-between; color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 1000px) {
+    .nav ul { display: none; }
+    .masters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .booking { grid-template-columns: 1fr; padding: 30px; }
+    .price-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .masters, .reviews, .why { grid-template-columns: 1fr; }
+    .phone { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .nav-side .btn { padding: 11px 15px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="STAY SHARP — barbershop">
+      <span class="brand-mark">S</span>
+      <span><strong>STAY SHARP</strong><small>barbershop · od&nbsp;2018</small></span>
+    </a>
+    <nav aria-label="Menu">
+      <ul>
+        <li><a href="#prices">Cennik</a></li>
+        <li><a href="#masters">Barberzy</a></li>
+        <li><a href="#reviews">Opinie</a></li>
+        <li><a href="#booking">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="nav-side">
+      <a class="phone" href="tel:+48225001020">+48 22 500 10 20</a>
+      <a class="btn btn-gold" href="#booking">Zarezerwuj</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="tagline">Klasyczny barbershop · Warszawa</span>
+      <h1 class="display">Strzyżenie to<br><em>rytuał</em>, nie usługa</h1>
+      <p>Gorący ręcznik, brzytwa i barber, który pamięta twoje ostatnie strzyżenie. Bez kolejek, bez ceregieli.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#booking">Rezerwuj online</a>
+        <a class="btn btn-line" href="#prices">Cennik</a>
+      </div>
+      <div class="hero-note">
+        <span><b>4,9</b> w Google</span>
+        <span><b>3</b> doświadczonych barberów</span>
+        <span><b>7</b> lat w Śródmieściu</span>
+        <span><b>0</b> minut czekania</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>strzyżenie <b>✦</b> broda <b>✦</b> golenie brzytwą <b>✦</b> tonowanie siwizny <b>✦</b> strzyżenie dziecięce <b>✦</b></span>
+      <span>strzyżenie <b>✦</b> broda <b>✦</b> golenie brzytwą <b>✦</b> tonowanie siwizny <b>✦</b> strzyżenie dziecięce <b>✦</b></span>
+    </div>
+  </div>
+
+  <section class="section" id="prices">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">01 — cennik</span><h2 class="display">Cennik usług</h2></div>
+        <p>Stałe ceny — bez ukrytych dopłat. 15% zniżki na pierwszą wizytę.</p>
+      </div>
+      <div class="price-list">
+        <article class="price-item"><h3>Strzyżenie męskie</h3><span class="num">95 zł</span><p>Konsultacja, strzyżenie maszynką i nożyczkami, stylizacja. Woda i kawa w cenie.</p><span class="dur">45 minut</span></article>
+        <article class="price-item"><h3>Strzyżenie + broda</h3><span class="num">145 zł</span><p>Kompletny zestaw: strzyżenie, modelowanie brody, gorący ręcznik i olejek.</p><span class="dur">70 minut</span></article>
+        <article class="price-item"><h3>Golenie brzytwą</h3><span class="num">120 zł</span><p>Para, masaż twarzy, brzytwa i balsam na wykończenie. Wyjdziesz stąd innym człowiekiem.</p><span class="dur">50 minut</span></article>
+        <article class="price-item"><h3>Tonowanie siwizny</h3><span class="num">80 zł</span><p>Tonowanie bez ostrej linii — naturalny efekt utrzymuje się do 4 tygodni.</p><span class="dur">40 minut</span></article>
+        <article class="price-item"><h3>Strzyżenie dziecięce (do 12 lat)</h3><span class="num">65 zł</span><p>Bajki na ekranie, spokojny barber i stylizacja. Pierwsze strzyżenie — pamiątkowe zdjęcie w cenie.</p><span class="dur">30 minut</span></article>
+        <article class="price-item"><h3>Pielęgnacja brody</h3><span class="num">60 zł</span><p>Nadanie kształtu, trymer, brzytwa, olejek. Szybko, gdy masz mało czasu.</p><span class="dur">25 minut</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="masters" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">02 — zespół</span><h2 class="display">Nasi barberzy</h2></div>
+        <p>Każdy barber w studiu jest po szkole fryzjerskiej i ma ponad 4 lata doświadczenia.</p>
+      </div>
+      <div class="masters">
+        <article class="master">
+          <img src="img/photo-1585747860715-2ba37e788b70.webp" alt="Barber przy pracy">
+          <div class="master-body"><span>broda i brzytwa</span><h3>Artur</h3><p>Brody, golenia, klasyczne fasony. Trudne brody to jego specjalność.</p></div>
+        </article>
+        <article class="master">
+          <img src="img/photo-1622286342621-4bd786c2447c.webp" alt="Barber strzyżący klienta">
+          <div class="master-body"><span>fade i crop</span><h3>Jan</h3><p>Fade, crop, teksturowana stylizacja. Precyzyjnie i szybko.</p></div>
+        </article>
+        <article class="master">
+          <img src="img/photo-1605497788044-5a32c7078486.webp" alt="Barber z brzytwą">
+          <div class="master-body"><span>klasyka</span><h3>Dawid</h3><p>Klasyka: przedziałek, pompadour, idealnie ostre linie. Fryzura dopasowana do twojego stylu.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">03 — dlaczego my</span><h2 class="display">Jak wygląda wizyta</h2></div>
+        <p>Prosto, bez zbędnych ceregieli — i zawsze kończymy w ciągu 60 minut.</p>
+      </div>
+      <div class="why">
+        <div class="why-card"><span class="n">01</span><h3>Rezerwacja bez telefonu</h3><p>Online w 30 sekund, przypomnienie godzinę przed wizytą — i nikt nie dzwoni z pytaniem: „Na pewno przyjdziesz?”</p></div>
+        <div class="why-card"><span class="n">02</span><h3>Twoje strzyżenie w karcie</h3><p>Barber zapisuje długość, kształt i stylizację — następnym razem odtworzy fryzurę dokładnie taką samą.</p></div>
+        <div class="why-card"><span class="n">03</span><h3>Czyste narzędzia, za każdym razem</h3><p>Narzędzia dezynfekujemy po każdym kliencie — nie tylko na słowo, ale na oczach klientów.</p></div>
+        <div class="why-card"><span class="n">04</span><h3>Nasza własna atmosfera</h3><p>Winyle, kawa i zero pośpiechu. Przyjdź 10 minut wcześniej i odetchnij.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">04 — opinie</span><h2 class="display">Co mówią klienci</h2></div>
+        <p>412 opinii · 4,9 na 5 w Google</p>
+      </div>
+      <div class="reviews">
+        <article class="rev"><div class="stars" aria-label="5 na 5">★★★★★</div><p>„Fryzura trzyma się nawet na moich włosach, które zwykle żyją własnym życiem. Jan wyjaśnił, czym je myć i jak je stylizować — przestałem używać żelu.”</p><div class="who"><span class="ava">MP</span><div><b>Michał P.</b><span>klient od 3 lat</span></div></div></article>
+        <article class="rev"><div class="stars" aria-label="5 na 5">★★★★★</div><p>„Przyszedłem na golenie, a wyszedłem jak po godzinie w spa. Para, gorący ręcznik, ani jednego skaleczenia. Teraz chodzę tylko tutaj.”</p><div class="who"><span class="ava">AG</span><div><b>Aleksander G.</b><span>Golenie brzytwą</span></div></div></article>
+        <article class="rev"><div class="stars" aria-label="5 na 5">★★★★★</div><p>„Mój syn ma 7 lat i to był jego pierwszy barbershop. Siedział spokojnie przez cały czas, a barber rozmawiał z nim o robotach. Równa fryzura, zero łez.”</p><div class="who"><span class="ava">JS</span><div><b>Joanna S.</b><span>strzyżenie dziecięce</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="padding-top:0">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <span class="kicker">05 — rezerwacja</span>
+          <h2 class="display">Twoje krzesło czeka</h2>
+          <p>Poproś o termin, a potwierdzimy go w ciągu 10 minut. 15% zniżki na pierwszą wizytę.</p>
+          <div class="contacts">
+            <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b>ul. Nowy Świat 14, Warszawa</b><span>3 minuty od stacji metra Świętokrzyska</span></div></div>
+            <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><div><b>Codziennie 10:00–22:00</b><span>Ostatnia rezerwacja godzinę przed zamknięciem</span></div></div>
+            <div class="c-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><div><b>+48 22 500 10 20</b><span>WhatsApp: +48 500 100 200</span></div></div>
+          </div>
+        </div>
+        <div>
+          <form id="bookForm" novalidate>
+            <div class="f"><label for="bname">Imię</label><input id="bname" name="name" type="text" placeholder="Jak możemy się do ciebie zwracać?" autocomplete="name"><span class="err" data-err="name"></span></div>
+            <div class="f"><label for="bphone">Telefon</label><input id="bphone" name="phone" type="tel" placeholder="+48 ___ ___ ___" autocomplete="tel"><span class="err" data-err="phone"></span></div>
+            <div class="f"><label for="bservice">Usługa</label>
+              <select id="bservice" name="service"><option>Strzyżenie męskie</option><option>Strzyżenie + broda</option><option>Golenie brzytwą</option><option>Tonowanie siwizny</option><option>Strzyżenie dziecięce</option></select>
+              <span class="err" data-err="service"></span></div>
+            <div class="f"><label for="bdate">Preferowany dzień</label><input id="bdate" name="date" type="date"><span class="err" data-err="date"></span></div>
+            <button class="btn btn-gold" type="submit">Zarezerwuj</button>
+            <div class="ok" id="bookOk" role="status">Zapisano! Potwierdzimy termin SMS-em lub na WhatsAppie w ciągu 10 minut.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+  <span>© 2026 STAY SHARP · ul. Nowy Świat 14, Warszawa</span>
+    <span>Codziennie 10:00–22:00 · +48 22 500 10 20</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const form = document.getElementById('bookForm');
+    if (!form) return;
+    const ok = document.getElementById('bookOk');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+      const name = form.name.value.trim();
+      const phone = form.phone.value.replace(/\D/g, '');
+      const setErr = (k, msg) => { form.querySelector('[data-err="' + k + '"]').textContent = msg || ''; };
+      if (name.length < 2) { setErr('name', 'Podaj imię'); valid = false; } else setErr('name', '');
+      if (phone.length < 9) { setErr('phone', 'Podaj numer telefonu'); valid = false; } else setErr('phone', '');
+      if (!valid) return;
+      ok.classList.add('show');
+      const btn = form.querySelector('button[type="submit"]');
+      btn.textContent = 'Zapisano ✓';
+      btn.disabled = true;
+    });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Суши Sell — доставка суши и роллов за 45 минут</title>
+<meta name="description" content="Суши Sell — дерзкая доставка суши и роллов. Сеты месяца со скидкой 30%, ролл в подарок при первом заказе. Доставим за 45 минут.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="Суши Sell — на главную">
+      <span class="logo-mark">S</span>
+      <span class="logo-text">Суши <em>Sell</em></span>
+    </a>
+
+    <div class="header-meta">
+      <div class="city-wrap">
+        <button class="city-btn" id="cityBtn" aria-haspopup="listbox" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="cityLabel">Москва</span>
+          <svg class="ico ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="city-list" id="cityList" role="listbox" aria-label="Выбор города">
+          <li role="option" data-city="Москва">Москва</li>
+          <li role="option" data-city="Красноярск">Красноярск</li>
+          <li role="option" data-city="Челябинск">Челябинск</li>
+        </ul>
+      </div>
+
+      <div class="header-delivery">
+        <span class="dot-live" aria-hidden="true"></span>
+        Доставим за 45 минут
+      </div>
+
+      <a href="tel:+78005553535" class="header-phone">+7 800 555-35-35</a>
+
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Открыть корзину">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></svg>
+        <span class="cart-btn-label">Корзина</span>
+        <span class="cart-count" id="cartCount">0</span>
+        <span class="cart-total" id="cartTotal">0 ₽</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO / ПРОМО ===== -->
+  <section class="hero" aria-label="Акции">
+    <div class="hero-track" id="heroTrack">
+
+      <article class="promo promo-a" data-slide>
+        <div class="promo-body">
+          <span class="promo-badge">−30%</span>
+          <h1>Сет месяца<br><span class="accent">со скидкой 30%</span></h1>
+          <p>24 кусочка дерзкого вкуса: филадельфия, дракон, темпура с лососем и ещё три хита. Хватит на двоих — и останется на утро.</p>
+          <div class="promo-actions">
+            <a href="#menu" class="btn btn-primary">Смотреть меню</a>
+            <span class="promo-price"><s>2 190 ₽</s> 1 533 ₽</span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <img src="img/photo-1579871494447-9811cf80d66c.webp" alt="Сет роллов с васаби" loading="eager" onerror="this.onerror=null;this.src='img/set.jpg'">
+        </div>
+      </article>
+
+      <article class="promo promo-b" data-slide>
+        <div class="promo-body">
+          <span class="promo-badge promo-badge-yellow">Подарок</span>
+          <h1>Ролл в подарок<br><span class="accent">при первом заказе</span></h1>
+          <p>Заказывай любой сет — второй ролл «Филадельфия классик» отдадим бесплатно. Просто укажи промокод SELL15 в корзине и забери ещё и скидку.</p>
+          <div class="promo-actions">
+            <a href="#menu" class="btn btn-primary">Заказать сейчас</a>
+            <span class="promo-code">Промокод <b>SELL15</b></span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <img src="img/photo-1617196034796-73dfa7b1fd56.webp" alt="Роллы Филадельфия" loading="eager" onerror="this.onerror=null;this.src='img/baked.jpg'">
+        </div>
+      </article>
+
+      <article class="promo promo-c" data-slide>
+        <div class="promo-body">
+          <span class="promo-badge promo-badge-yellow">Хит</span>
+          <h1>Запечённые роллы<br><span class="accent">от 299 ₽</span></h1>
+          <p>Сырная шапка, соус спайси и лосось, который всегда в струе. Запекаем по заказу и привозим горячими — как положено.</p>
+          <div class="promo-actions">
+            <a href="#menu" class="btn btn-primary">Хочу такое</a>
+            <span class="promo-price">от 299 ₽</span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <img src="img/photo-1611143669185-af224c5e3252.webp" alt="Запечённые роллы" loading="eager" onerror="this.onerror=null;this.src='img/cold.jpg'">
+        </div>
+      </article>
+
+    </div>
+
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Слайды акций"></div>
+  </section>
+
+  <!-- ===== CATEGORIES (STICKY) ===== -->
+  <nav class="cats" id="cats" aria-label="Категории меню">
+    <div class="cats-inner" id="catsInner">
+      <button class="cat-tab is-active" data-cat="all">Все</button>
+      <button class="cat-tab" data-cat="sets">Сеты</button>
+      <button class="cat-tab" data-cat="baked">Запечённые роллы</button>
+      <button class="cat-tab" data-cat="cold">Холодные роллы</button>
+      <button class="cat-tab" data-cat="tempura">Темпура</button>
+      <button class="cat-tab" data-cat="snacks">Закуски и напитки</button>
+    </div>
+  </nav>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu" id="menu">
+    <div class="menu-head">
+      <h2>Меню <span class="accent">Sell</span></h2>
+      <div class="search-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Поиск по меню" value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="searchbox" name="sushi_sell_search_nofill" aria-label="Поиск по названию или составу">
+        <button class="search-clear" id="searchClear" aria-label="Очистить поиск" hidden>&times;</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <p class="grid-empty" id="gridEmpty" hidden>
+      <span class="grid-empty-emoji">🍣</span>
+      По этому запросу ничего не нашлось. Попробуй другое блюдо или категорию.
+    </p>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <a href="#top" class="logo logo-footer">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">Суши <em>Sell</em></span>
+      </a>
+      <p class="footer-tag">Дерзкий вкус, честные цены. Готовим по заказу, привозим за 45 минут — или следующий заказ за счёт заведения.</p>
+      <div class="socials" aria-label="Социальные сети">
+        <a href="#" class="social" aria-label="Telegram">TG</a>
+        <a href="#" class="social" aria-label="VK">VK</a>
+        <a href="#" class="social" aria-label="YouTube">YT</a>
+        <a href="#" class="social" aria-label="WhatsApp">WA</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-h">Меню</h3>
+      <a href="#menu" data-goto="all">Все</a>
+      <a href="#menu" data-goto="sets">Сеты</a>
+      <a href="#menu" data-goto="baked">Запечённые роллы</a>
+      <a href="#menu" data-goto="cold">Холодные роллы</a>
+      <a href="#menu" data-goto="tempura">Темпура</a>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-h">Доставка</h3>
+      <p>Москва — 45 минут</p>
+      <p>Красноярск — 50 минут</p>
+      <p>Челябинск — 55 минут</p>
+      <p>Бесплатно от 1 500 ₽</p>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-h">Контакты</h3>
+      <a href="tel:+78005553535" class="footer-phone">+7 800 555-35-35</a>
+      <p>Круглосуточно, без выходных</p>
+      <a href="mailto:hello@sushisell.ru">hello@sushisell.ru</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> ООО «Суши Sell» · ИНН 7700000000 · ОГРН 1177746000000</p>
+    <p class="footer-legal">Информация на сайте не является публичной офертой. Цены указаны в рублях с учётом НДС. <a href="#">Политика обработки персональных данных</a></p>
+  </div>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="drawer" id="drawer" aria-label="Корзина" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Корзина <span class="drawer-count" id="drawerCount">0</span></h2>
+    <button class="icon-btn" id="cartCloseBtn" aria-label="Закрыть корзину">&times;</button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-emoji">🍣</span>
+      <p>Пока пусто. Тут было бы вкуснее.</p>
+      <button class="btn btn-primary" id="cartEmptyBtn">Выбрать роллы</button>
+    </div>
+
+    <div id="cartFilled" hidden>
+      <div class="freebar" id="freebar">
+        <div class="freebar-text" id="freebarText">До бесплатной доставки осталось <b>1 500 ₽</b></div>
+        <div class="freebar-track"><div class="freebar-fill" id="freebarFill"></div></div>
+      </div>
+
+      <ul class="cart-list" id="cartList"></ul>
+
+      <div class="upsell">
+        <h3 class="upsell-title">Добавить к заказу</h3>
+        <div class="upsell-grid" id="upsellGrid"></div>
+      </div>
+
+      <form class="checkout" id="checkoutForm" novalidate>
+        <h3 class="checkout-title">Оформление</h3>
+
+        <div class="field">
+          <label for="fName">Имя</label>
+          <input id="fName" name="name" type="text" placeholder="Как к тебе обращаться" autocomplete="name" required>
+          <span class="field-error" id="errName"></span>
+        </div>
+
+        <div class="field">
+          <label for="fPhone">Телефон</label>
+          <input id="fPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel" required>
+          <span class="field-error" id="errPhone"></span>
+        </div>
+
+        <div class="field">
+          <label for="fAddress">Адрес</label>
+          <input id="fAddress" name="address" type="text" placeholder="Улица, дом, квартира" autocomplete="street-address">
+          <span class="field-error" id="errAddress"></span>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" id="fPickup">
+          <span>Самовывоз вместо доставки</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Оплата</span>
+          <div class="pay-options" role="radiogroup" aria-label="Способ оплаты">
+            <label class="pay-option">
+              <input type="radio" name="pay" value="card" checked>
+              <span class="pay-card">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+                Картой курьеру
+              </span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay" value="sbp">
+              <span class="pay-card">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11l4 4-4 4H8"/><path d="M4 6v12"/></svg>
+                СБП
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Промокод" autocomplete="off" aria-label="Промокод">
+          <button type="button" class="btn btn-outline" id="promoApply">Применить</button>
+        </div>
+        <p class="promo-msg" id="promoMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot" hidden>
+    <div class="sum-row"><span>Товары</span><span id="sumItems">0 ₽</span></div>
+    <div class="sum-row"><span>Доставка</span><span id="sumDelivery">0 ₽</span></div>
+    <div class="sum-row sum-discount" id="discountRow" hidden><span>Скидка по промокоду</span><span id="sumDiscount">0 ₽</span></div>
+    <div class="sum-row sum-total"><span>Итого</span><span id="sumTotal">0 ₽</span></div>
+    <button class="btn btn-primary btn-block" id="orderBtn" type="submit" form="checkoutForm">Оформить заказ</button>
+  </div>
+</aside>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+    </div>
+    <h2 id="successTitle">Заказ принят!</h2>
+    <p class="modal-order">Номер заказа <b id="orderNumber">#0000</b></p>
+    <p class="modal-text" id="successText">Уже готовим. Курьер приедет примерно за 45 минут.</p>
+    <button class="btn btn-primary btn-block" id="successOk">Отлично</button>
+  </div>
+</div>
+
+<!-- ===== MOBILE BOTTOM BAR ===== -->
+<div class="mobilebar" id="mobileBar">
+  <button class="mobilebar-cart" id="mobileBarCart">
+    <span class="mobilebar-label">Корзина</span>
+    <span class="mobilebar-count" id="mobileBarCount">0</span>
+    <span class="mobilebar-total" id="mobileBarTotal">0 ₽</span>
+  </button>
+  <a href="tel:+78005553535" class="mobilebar-call">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.5 1.5 0 0 1-1.6 1.5 18.4 18.4 0 0 1-8-2.9 18.1 18.1 0 0 1-5.6-5.6 18.4 18.4 0 0 1-2.9-8A1.5 1.5 0 0 1 4.4 3h2.6a1.5 1.5 0 0 1 1.5 1.3c.1.8.3 1.6.6 2.3a1.5 1.5 0 0 1-.4 1.6L7.5 9.4a15 15 0 0 0 5.6 5.6l1.2-1.2a1.5 1.5 0 0 1 1.6-.4c.7.3 1.5.5 2.3.6a1.5 1.5 0 0 1 1.3 1.5Z"/></svg>
+    <span>Позвонить</span>
+  </a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

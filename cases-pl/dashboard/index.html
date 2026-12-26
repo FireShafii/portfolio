@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dzienny plan menedżera sprzedaży</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel-2: #1c2129;
+    --border: #2d333b;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #2f81f7;
+    --accent-2: #1f6feb;
+    --green: #3fb950;
+    --amber: #d29922;
+    --red: #f85149;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    background: radial-gradient(1200px 600px at 20% -10%, #1a2332 0%, transparent 60%),
+                radial-gradient(1000px 500px at 110% 10%, #15232e 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 20px 60px;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: .2px;
+  }
+
+  header .date {
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: 0 8px 28px rgba(0,0,0,.35);
+  }
+
+  .card h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    margin-bottom: 16px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  .field .input-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .field input[type="number"] {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 600;
+    padding: 12px 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .field input[type="number"]:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(47,129,247,.25);
+  }
+
+  .field input[type="number"]::-webkit-outer-spin-button,
+  .field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .stepper {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .stepper button {
+    width: 34px;
+    height: 26px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    transition: background .12s, border-color .12s;
+  }
+
+  .stepper button:hover {
+    background: #242b35;
+    border-color: var(--accent);
+  }
+
+  .stepper button:active { transform: translateY(1px); }
+
+  .kpi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+  }
+
+  .kpi-box {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .kpi-box .value {
+    font-size: 30px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 4px;
+  }
+
+  .kpi-box .label {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .kpi-box .value.green { color: var(--green); }
+  .kpi-box .value.amber { color: var(--amber); }
+  .kpi-box .value.red   { color: var(--red); }
+  .kpi-box .value.blue  { color: var(--accent); }
+
+  .progress-section { display: flex; flex-direction: column; gap: 10px; }
+
+  .progress-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 14px;
+  }
+
+  .progress-head .pct {
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar {
+    height: 16px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-2), var(--accent));
+    border-radius: 999px;
+    transition: width .45s cubic-bezier(.22,1,.36,1), background .45s;
+  }
+
+  .bar-fill.good  { background: linear-gradient(90deg, #238636, var(--green)); }
+  .bar-fill.warn  { background: linear-gradient(90deg, #9e6a03, var(--amber)); }
+  .bar-fill.bad   { background: linear-gradient(90deg, #b62324, var(--red)); }
+
+  .goal-note {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .plan-editor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  .plan-editor .field { flex: 1 1 180px; }
+
+  .btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .05s;
+    white-space: nowrap;
+  }
+
+  .btn:hover { background: var(--accent-2); }
+  .btn:active { transform: translateY(1px); }
+
+  .btn.ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .btn.ghost:hover { color: var(--text); border-color: var(--muted); }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .reset-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+    text-align: right;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 560px) {
+    .field input[type="number"] { font-size: 17px; }
+    .kpi-box .value { font-size: 25px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>📊 Dzienny plan menedżera sprzedaży</h1>
+    <div class="date" id="dateLabel"></div>
+  </header>
+
+  <!-- Activity inputs -->
+  <section class="card">
+    <h2>Aktywność</h2>
+    <div class="grid">
+      <div class="field">
+        <label for="calls">Telefony</label>
+        <div class="input-row">
+          <input type="number" id="calls" min="0" value="0">
+          <div class="stepper">
+            <button data-target="calls" data-delta="1" title="Zwiększ">+</button>
+            <button data-target="calls" data-delta="-1" title="Zmniejsz">−</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="meetings">Umówione spotkania</label>
+        <div class="input-row">
+          <input type="number" id="meetings" min="0" value="0">
+          <div class="stepper">
+            <button data-target="meetings" data-delta="1" title="Zwiększ">+</button>
+            <button data-target="meetings" data-delta="-1" title="Zmniejsz">−</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="deals">Zamknięte umowy</label>
+        <div class="input-row">
+          <input type="number" id="deals" min="0" value="0">
+          <div class="stepper">
+            <button data-target="deals" data-delta="1" title="Zwiększ">+</button>
+            <button data-target="deals" data-delta="-1" title="Zmniejsz">−</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key metrics -->
+  <section class="card">
+    <h2>Wskaźniki</h2>
+    <div class="kpi">
+      <div class="kpi-box">
+        <div class="value blue" id="convCalls">0%</div>
+        <div class="label">Spotkania → umowy</div>
+      </div>
+      <div class="kpi-box">
+        <div class="value blue" id="convMeetings">0%</div>
+        <div class="label">Telefony → spotkania</div>
+      </div>
+      <div class="kpi-box">
+        <div class="value" id="overallScore">0%</div>
+        <div class="label">Konwersja ogólna</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Plan progress -->
+  <section class="card">
+    <h2>Realizacja planu</h2>
+    <div class="progress-section">
+      <div class="progress-head">
+        <span id="progressText">0 z 0</span>
+        <span class="pct" id="progressPct">0%</span>
+      </div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+      <div class="goal-note">
+        <span>Cel na dziś: <strong id="goalLabel">0</strong></span>
+        <span id="remainingLabel"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Goal setup -->
+  <section class="card">
+    <h2>Cel dzienny</h2>
+    <div class="plan-editor">
+      <div class="field">
+        <label for="goalInput">Cel (zamknięte umowy)</label>
+        <input type="number" id="goalInput" min="1" value="5">
+      </div>
+      <button class="btn" id="saveGoal">Zapisz cel</button>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button class="btn ghost" id="resetBtn">Zresetuj dzień</button>
+  </div>
+
+  <footer>
+    <p>Dane zapisują się automatycznie w localStorage.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "salesManagerDailyPlan";
+
+  var el = {
+    calls: document.getElementById("calls"),
+    meetings: document.getElementById("meetings"),
+    deals: document.getElementById("deals"),
+    convCalls: document.getElementById("convCalls"),
+    convMeetings: document.getElementById("convMeetings"),
+    overallScore: document.getElementById("overallScore"),
+    progressText: document.getElementById("progressText"),
+    progressPct: document.getElementById("progressPct"),
+    barFill: document.getElementById("barFill"),
+    goalLabel: document.getElementById("goalLabel"),
+    remainingLabel: document.getElementById("remainingLabel"),
+    goalInput: document.getElementById("goalInput"),
+    saveGoal: document.getElementById("saveGoal"),
+    resetBtn: document.getElementById("resetBtn"),
+    dateLabel: document.getElementById("dateLabel")
+  };
+
+  // Today's date for the key — so the day starts fresh automatically
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + "-" +
+           String(d.getMonth() + 1).padStart(2, "0") + "-" +
+           String(d.getDate()).padStart(2, "0");
+  }
+
+  function loadState() {
+    var key = STORAGE_KEY + ":" + todayKey();
+    var raw = null;
+    try { raw = localStorage.getItem(key); } catch (e) { /* private mode */ }
+    if (raw) {
+      try { return JSON.parse(raw); } catch (e) { return null; }
+    }
+    return null;
+  }
+
+  function saveState() {
+    var key = STORAGE_KEY + ":" + todayKey();
+    var state = {
+      calls: int(el.calls.value),
+      meetings: int(el.meetings.value),
+      deals: int(el.deals.value),
+      goal: int(el.goalInput.value)
+    };
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) { /* ignore */ }
+  }
+
+  function int(v) {
+    var n = parseInt(v, 10);
+    return isNaN(n) ? 0 : Math.max(0, n);
+  }
+
+  function clampInput(input) {
+    var v = int(input.value);
+    input.value = v;
+  }
+
+  function pct(part, whole) {
+    if (!whole) return 0;
+    return Math.min(100, (part / whole) * 100);
+  }
+
+  function formatPct(n) {
+    var rounded = Math.round(n * 10) / 10;
+    return (rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(1)) + "%";
+  }
+
+  function render() {
+    var calls = int(el.calls.value);
+    var meetings = int(el.meetings.value);
+    var deals = int(el.deals.value);
+    var goal = Math.max(1, int(el.goalInput.value));
+
+    // Conversions
+    var convMeetings = pct(meetings, calls);   // calls -> meetings
+    var convCalls = pct(deals, meetings);      // meetings -> deals
+    var overall = pct(deals, calls);           // calls -> deals
+
+    el.convMeetings.textContent = formatPct(convMeetings);
+    el.convCalls.textContent = formatPct(convCalls);
+    el.overallScore.textContent = formatPct(overall);
+
+    // Plan progress (by closed deals)
+    var progress = pct(deals, goal);
+    el.progressText.textContent = deals + " z " + goal;
+    el.progressPct.textContent = formatPct(progress);
+    el.goalLabel.textContent = goal;
+
+    var remaining = Math.max(0, goal - deals);
+    el.remainingLabel.textContent = remaining > 0
+      ? "Brakuje do celu: " + remaining
+      : "Cel osiągnięty 🎉";
+
+    el.barFill.style.width = progress + "%";
+    el.barFill.classList.remove("good", "warn", "bad");
+    if (progress >= 100) {
+      el.barFill.classList.add("good");
+      el.progressPct.style.color = "var(--green)";
+    } else if (progress >= 50) {
+      el.barFill.classList.add("warn");
+      el.progressPct.style.color = "var(--amber)";
+    } else {
+      el.barFill.classList.add("bad");
+      el.progressPct.style.color = "var(--red)";
+    }
+
+    // Overall conversion color
+    el.overallScore.className = "value";
+    if (overall >= 30) el.overallScore.classList.add("green");
+    else if (overall >= 15) el.overallScore.classList.add("amber");
+    else el.overallScore.classList.add("red");
+
+    saveState();
+  }
+
+  function renderDate() {
+    var d = new Date();
+    var opts = { weekday: "long", day: "numeric", month: "long", year: "numeric" };
+    el.dateLabel.textContent = d.toLocaleDateString("pl-PL", opts);
+  }
+
+  function init() {
+    renderDate();
+    var state = loadState();
+    if (state) {
+      el.calls.value = int(state.calls);
+      el.meetings.value = int(state.meetings);
+      el.deals.value = int(state.deals);
+      if (state.goal) el.goalInput.value = int(state.goal);
+    }
+    render();
+  }
+
+  // Event handlers
+  [el.calls, el.meetings, el.deals].forEach(function (input) {
+    input.addEventListener("input", function () {
+      clampInput(input);
+      render();
+    });
+  });
+
+  document.querySelectorAll(".stepper button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.dataset.target);
+      var delta = parseInt(btn.dataset.delta, 10);
+      input.value = Math.max(0, int(input.value) + delta);
+      render();
+    });
+  });
+
+  el.goalInput.addEventListener("input", function () {
+    clampInput(el.goalInput);
+  });
+
+  el.saveGoal.addEventListener("click", function () {
+    clampInput(el.goalInput);
+    if (int(el.goalInput.value) < 1) el.goalInput.value = 1;
+    render();
+  });
+
+  el.resetBtn.addEventListener("click", function () {
+    if (!confirm("Zresetować wszystkie dzisiejsze liczby?")) return;
+    el.calls.value = 0;
+    el.meetings.value = 0;
+    el.deals.value = 0;
+    render();
+  });
+
+  init();
+})();
+</script>
+</body>
+</html>

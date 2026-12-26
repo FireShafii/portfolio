@@ -1,0 +1,992 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23ff6b35'/%3E%3Ctext x='50' y='64' font-size='42' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23140b06'%3EDR%3C/text%3E%3C/svg%3E">
+<title>Portfolio — Websites for Business | Danil Russkikh</title>
+<meta name="author" content="Danil Russkikh">
+<link rel="alternate" hreflang="ru" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="alternate" hreflang="pl" href="pl/">
+<meta name="description" content="Fast, responsive business websites built in 2–3 days: landing pages, catalogues, online booking and Telegram bots. Clean hand-written code, no website builders.">
+<meta property="og:title" content="Portfolio — Websites for Business">
+<meta property="og:description" content="Landing pages in 2–3 days: food delivery, artisan bakery, sales analytics dashboard.">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Danil Russkikh">
+<meta property="og:image" content="shots/og-cover.jpg">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #0b0d10;
+    --bg-2: #111419;
+    --panel: #151a21;
+    --line: #232b35;
+    --text: #e9eef5;
+    --muted: #94a3b3;
+    --accent: #ff6b35;
+    --accent-2: #ffb35a;
+    --radius: 18px;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    background: radial-gradient(1200px 600px at 85% -10%, #1d2230 0%, transparent 60%),
+                radial-gradient(900px 480px at 0% 20%, #1a1410 0%, transparent 55%),
+                var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap, .card, .card-body, .card-media, section, .services, .steps, .contact, .qa, table { min-width: 0; }
+  .card-body p, .card-body h3, .card-body .meta, .contact-card p, .step span, .service p { overflow-wrap: anywhere; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 22px; }
+  a { color: inherit; }
+
+  /* header */
+  header { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px); background: rgba(11,13,16,.72); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; }
+  .logo-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #140b06; font-family: var(--mono); font-size: 14px; font-weight: 800; letter-spacing: -.06em; line-height: 1; }
+  .logo span small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+  nav { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--text); }
+  .bar-right { display: flex; align-items: center; gap: 10px; }
+  .bar-right .btn-primary { white-space: nowrap; }
+  .lang-switch { position: relative; }
+  .lang-trigger { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg-2); color: var(--text); font: inherit; font-size: 12px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; cursor: pointer; }
+  .lang-current { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-globe { flex: none; }
+  .lang-trigger .caret { width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid currentColor; transition: transform .2s; }
+  .lang-switch.open .lang-trigger .caret { transform: rotate(180deg); }
+  .lang-trigger:hover { border-color: #3a4656; }
+  .lang-trigger:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .lang-menu { position: absolute; top: calc(100% + 8px); right: 0; min-width: 176px; max-height: 360px; overflow-y: auto; margin: 0; padding: 6px; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); box-shadow: 0 18px 44px rgba(0,0,0,.45); opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .16s, transform .16s, visibility .16s; z-index: 40; }
+  .lang-switch.open .lang-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+  .lang-menu a { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 8px 10px; border-radius: 8px; text-decoration: none; color: var(--text); font-size: 13px; font-weight: 600; }
+  .lang-menu a:hover { background: var(--bg-2); }
+  .lang-menu a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
+  .lang-menu a[aria-current="page"] { color: var(--accent-2); }
+  .lang-menu .code { font-weight: 800; letter-spacing: .05em; font-size: 11px; color: var(--muted); }
+  .lang-menu a[aria-current="page"] .code { color: var(--accent-2); }
+  @media (max-width: 640px) {
+    .lang-trigger { padding: 7px 10px; }
+  }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; transition: transform .15s, box-shadow .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), #ff8a4c); color: #140b06; box-shadow: 0 10px 26px rgba(255,107,53,.25); }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: var(--bg-2); }
+  .btn-ghost:hover { border-color: #3a4656; }
+
+  /* hero */
+  .hero { padding: 76px 0 44px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); color: var(--accent-2); font-size: 12px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+  h1 { margin: 20px 0 16px; font-size: clamp(32px, 5vw, 54px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; max-width: 900px; }
+  h1 em { font-style: normal; background: linear-gradient(120deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { max-width: 720px; color: var(--muted); font-size: 17px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 36px; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+  .stat { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -.02em; }
+  .stat span { font-size: 12.5px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 58px 0; }
+  .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 28px; }
+  h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.02em; }
+  .section-head p { color: var(--muted); max-width: 520px; }
+
+  /* projects */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .filter { appearance: none; font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--bg-2); color: var(--muted); font-size: 13px; font-weight: 700; padding: 9px 16px; border-radius: 999px; transition: color .2s, border-color .2s, background .2s, box-shadow .2s; }
+  .filter:hover { color: var(--text); border-color: #3a4656; }
+  .filter.is-active { color: #140b06; border-color: transparent; background: linear-gradient(135deg, var(--accent), #ff8a4c); box-shadow: 0 8px 20px rgba(255,107,53,.22); }
+  .filter:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  .cards { display: grid; gap: 22px; }
+  .card[hidden] { display: none; }
+  .card { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .card-media { position: relative; min-height: 340px; background: radial-gradient(120% 90% at 50% 0%, #1a2029 0%, #0e1218 70%); display: block; overflow: hidden; }
+  .card-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: top center; }
+  .card-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 62%, rgba(11,13,16,.55)); pointer-events: none; }
+  .card-media .tag { position: absolute; top: 14px; left: 14px; z-index: 2; padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: rgba(11,13,16,.75); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(6px); }
+  .card-body { padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .card-body h3 { font-size: 21px; letter-spacing: -.01em; }
+  .card-body .meta { font-size: 12.5px; color: var(--muted); font-family: var(--mono); }
+  .card-body p { color: #c3cedb; font-size: 14.5px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+  .chip { font-size: 11.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); background: var(--bg); }
+  .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .card-links .btn { padding: 9px 15px; font-size: 13px; }
+  .result { display: inline-flex; gap: 6px; align-items: center; font-size: 12.5px; color: var(--accent-2); font-weight: 700; }
+  .block { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; border-left: 2px solid var(--line); background: rgba(255,255,255,.02); }
+  .block b { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .block p { font-size: 13.8px; color: #c3cedb; }
+  .block.task { border-left-color: #6b7a8f; }
+  .block.did { border-left-color: #3f8cff; }
+  .block.sell { border-left-color: var(--accent); }
+  .block.sell p { color: var(--accent-2); font-weight: 600; }
+
+  /* reviews */
+  .reviews { display: grid; gap: 16px; }
+  .review-card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 32px 26px; overflow: hidden; }
+  .review-card::before { content: "\201C"; position: absolute; top: -14px; left: 16px; font-size: 96px; line-height: 1; color: var(--accent); opacity: .28; pointer-events: none; font-family: Georgia, serif; }
+  .review-card blockquote { margin: 0; font-size: 17px; line-height: 1.65; color: var(--text); }
+  .review-card figcaption { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  .review-card figcaption b { color: var(--text); font-weight: 700; }
+
+  /* services */
+  .services { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .service { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .service .n { font-family: var(--mono); color: var(--accent); font-size: 12px; }
+  .service h3 { margin: 10px 0 8px; font-size: 18px; }
+  .service p { color: var(--muted); font-size: 14px; }
+  .service ul { margin-top: 12px; padding-left: 18px; color: #c3cedb; font-size: 13.5px; }
+  .service li { margin-bottom: 4px; }
+
+  /* benefits */
+  .benefits { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  .benefit { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; }
+  .benefit h3 { font-size: 18px; margin-bottom: 8px; }
+  .benefit h3 b { color: var(--accent-2); }
+  .benefit p { color: var(--muted); font-size: 14px; }
+
+  /* process + prices */
+  .steps { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; counter-reset: step; }
+  .step { background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; padding: 20px; position: relative; }
+  .step::before { counter-increment: step; content: "0" counter(step); font-family: var(--mono); font-size: 12px; color: var(--accent); display: block; margin-bottom: 8px; }
+  .step b { display: block; margin-bottom: 6px; }
+  .step span { color: var(--muted); font-size: 13.5px; }
+
+  .price-table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); }
+  .price-table th, .price-table td { padding: 15px 18px; text-align: left; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .price-table th { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #0f1319; }
+  .price-table tr:last-child td { border-bottom: 0; }
+  .price-table td.price { font-weight: 800; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .table-scroll .price-table { min-width: 456px; }
+
+  /* calculator */
+  .calc { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+  .calc h2 { margin-bottom: 6px; }
+  .calc .calc-sub { color: var(--muted); font-size: 14px; margin-bottom: 24px; }
+  .calc-group { margin-bottom: 22px; }
+  .calc-group > b { display: block; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+  .calc-options { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .calc-option { position: relative; display: flex; }
+  .calc-option input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .calc-option label { display: block; flex: 1; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); cursor: pointer; transition: border-color .2s, background .2s; }
+  .calc-option label b { display: block; font-size: 14px; margin-bottom: 2px; }
+  .calc-option label span { color: var(--muted); font-size: 12.5px; }
+  .calc-option input:checked + label { border-color: var(--accent); background: rgba(255,107,53,.08); }
+  .calc-option input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .calc-checks { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+  .calc-check { position: relative; }
+  .calc-check input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .calc-check label { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg-2); cursor: pointer; font-size: 13.5px; transition: border-color .2s, background .2s; }
+  .calc-check label::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1px solid var(--line); background: var(--bg); transition: background .2s, border-color .2s; }
+  .calc-check label .t { flex: 1; }
+  .calc-check label .p { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .calc-check input:checked + label { border-color: var(--accent); background: rgba(255,107,53,.08); }
+  .calc-check input:checked + label::before { background: var(--accent); border-color: var(--accent); }
+  .calc-check input:focus-visible + label { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .calc-check input:disabled + label { cursor: not-allowed; }
+  .calc-check.is-included label { border-style: dashed; border-color: var(--accent); background: rgba(255,107,53,.05); }
+  .calc-check.is-included label::before { opacity: .45; }
+  .calc-check.is-included label .t { color: var(--muted); }
+  .calc-check.is-included label .p { color: var(--accent-2); font-weight: 700; }
+  .calc-hint { display: none; margin-top: 10px; font-size: 12.5px; color: var(--accent-2); }
+  .calc-hint.is-visible { display: block; }
+  .calc-total { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .calc-total b { font-size: 15px; color: var(--muted); }
+  .calc-total .sum { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+  .calc-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .calc-status { display: none; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); color: var(--accent-2); font-size: 13px; }
+  .calc-status.is-visible { display: block; }
+
+  /* contacts */
+  .contact { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 20px; align-items: stretch; }
+  .contact-card { background: linear-gradient(160deg, #171c24, #0f1217); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+  .contact-card h2 { margin-bottom: 12px; }
+  .contact-card p { color: var(--muted); margin-bottom: 22px; }
+  .contact-list { display: flex; flex-direction: column; gap: 10px; }
+  .contact-list a, .contact-list span { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); text-decoration: none; font-size: 14px; }
+  .contact-list a:hover { border-color: #3a4656; }
+  .contact-list small { color: var(--muted); }
+  .contact-card p.contact-status { display: none; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); color: var(--accent-2); font-size: 13px; }
+  .contact-card p.contact-status.is-visible { display: block; }
+  .qa { display: flex; flex-direction: column; gap: 14px; }
+  .qa details { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+  .qa summary { cursor: pointer; font-weight: 700; font-size: 14.5px; }
+  .qa p { margin-top: 10px; color: var(--muted); font-size: 14px; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: 13px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; align-items: center; }
+
+  @media (max-width: 1100px) {
+    nav { gap: 15px; }
+  }
+  @media (max-width: 960px) {
+    .card { grid-template-columns: 1fr; }
+    .card-media { min-height: 0; aspect-ratio: 6 / 5; }
+    .card-media img { object-position: top center; }
+    .services, .steps { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .contact { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    nav { display: none; }
+    .bar-right .btn-primary { padding: 10px 14px; font-size: 13px; white-space: nowrap; }
+    .benefits { grid-template-columns: 1fr; }
+    .calc-options { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .calc-checks { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .services, .steps, .stats { grid-template-columns: 1fr; }
+    .hero { padding-top: 48px; }
+    .calc-options { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .bar-right .btn-primary { display: none; }
+  }
+  @media (max-width: 480px) {
+    .logo span small { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" style="text-decoration:none">
+      <span class="logo-mark">DR</span>
+      <span>Danil Russkikh<span><small>WEBSITES &amp; BUSINESS AUTOMATION</small></span></span>
+    </a>
+    <nav>
+      <a href="#works">Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#services">Services</a>
+      <a href="#prices">Pricing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="bar-right">
+      <div class="lang-switch">
+        <button type="button" class="lang-trigger" aria-expanded="false" aria-controls="lang-menu" aria-label="Site language">
+          <span class="lang-current"><svg class="lang-globe" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg> EN</span><span class="caret" aria-hidden="true"></span>
+        </button>
+        <ul class="lang-menu" id="lang-menu">
+          <li><a href="./" hreflang="ru" lang="ru"><span>Russian</span><span class="code">RU</span></a></li>
+          <li><a href="en/" hreflang="en" lang="en" aria-current="page"><span>English</span><span class="code">EN</span></a></li>
+          <li><a href="pl/" hreflang="pl" lang="pl"><span>Polski</span><span class="code">PL</span></a></li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" href="https://t.me/FireShafi?text=Hi!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Discuss a project</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">● Landing pages in 2–3 days · turnkey</span>
+      <h1>Business websites that <em>win enquiries</em>, not just compliments</h1>
+      <p class="lead">I build fast, responsive landing pages, catalogues, online booking and Telegram bots for businesses. Clean code, no website builders, launch-ready in a couple of days.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/FireShafi?text=Hi!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20for%20my%20business." target="_blank" rel="noopener">Start a project →</a>
+        <a class="btn btn-ghost" href="#works">View my work</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>11</b><span>projects in the portfolio</span></div>
+        <div class="stat"><b>2–3 days</b><span>average landing page turnaround</span></div>
+        <div class="stat"><b>100%</b><span>responsive on every screen</span></div>
+        <div class="stat"><b>€0</b><span>hosting and SSL included</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Work</h2>
+          <p>Eleven projects: a premium detailing studio with a Telegram Mini App, a car wash, a clothing boutique, a food delivery service, a bakery, a barbershop, a detailing centre, an auto repair shop, a games console and controller repair service, an IT project manager's portfolio and a sales dashboard. Click any card to open the live site — not a screenshot.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="tablist" aria-label="Filter projects by sector">
+        <button type="button" class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="filter" data-filter="auto" role="tab" aria-selected="false">Automotive</button>
+        <button type="button" class="filter" data-filter="food" role="tab" aria-selected="false">Food &amp; delivery</button>
+        <button type="button" class="filter" data-filter="shops" role="tab" aria-selected="false">Retail &amp; services</button>
+        <button type="button" class="filter" data-filter="it" role="tab" aria-selected="false">IT &amp; software</button>
+      </div>
+
+      <div class="cards">
+
+        <article class="card" data-category="auto it">
+          <a class="card-media" href="./cases-en/apex-detailing/" target="_blank" rel="noopener">
+            <span class="tag">Detailing &amp; Mini App · premium service</span>
+            <img src="shots-en/apex-detailing.webp" alt="APEX DETAILING — detailing studio and Telegram Mini App" loading="eager" fetchpriority="high" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>APEX DETAILING — Detailing Studio + Telegram Mini App</h3>
+            <div class="meta">web app / Mini App · React / Tailwind / Python FastAPI</div>
+            <div class="block task"><b>Challenge</b><p>A detailing centre needed a premium website and an app inside Telegram so customers could price a package by vehicle class, see their bonuses and book an available bay without back-and-forth messaging.</p></div>
+            <div class="block did"><b>What I built</b><p>An interactive service configurator that recalculates price and duration by body type, a Telegram Mini App with welcome bonuses and a referral programme, and a secure owner admin panel (/admin) with statistics and price management.</p></div>
+            <div class="block sell"><b>What it sells</b><p>A complete turnkey digital service in a dark premium style — customers assemble their package and book a slot in one flow.</p></div>
+            <div class="chips">
+              <span class="chip">Vehicle configurator</span><span class="chip">Telegram Mini App</span><span class="chip">Bonuses &amp; referrals</span><span class="chip">Admin panel</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/apex-detailing/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="auto">
+          <a class="card-media" href="./cases-en/covin/" target="_blank" rel="noopener">
+            <span class="tag">Car wash &amp; dry cleaning · Warsaw</span>
+            <img src="shots-en/covin.webp" alt="COVIN car wash and dry-cleaning chain — homepage" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>COVIN</h3>
+            <div class="meta">multi-page / price calculator · HTML5 / CSS3 / Vanilla JS</div>
+            <p>Website for a car wash and dry-cleaning chain (3 locations). Includes a wash price calculator with location, body type and add-on selection, an interactive before/after slider, live bay availability and quick online booking.</p>
+            <div class="card-links" style="margin-top:auto">
+              <a class="btn btn-primary" href="./cases-en/covin/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="shops">
+          <a class="card-media" href="./cases-en/stilyagi/" target="_blank" rel="noopener">
+            <span class="tag">Clothing boutique · Warsaw</span>
+            <img src="shots-en/stilyagi.webp" alt="Stilyagi clothing boutique website — homepage" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Stilyagi</h3>
+            <div class="meta">landing page · HTML5 / CSS3 / Vanilla JS</div>
+            <p>Built the boutique's website in its brand colours with a gift-card denomination selector. Also refreshed the cover image, avatar and menu for their social media community. Delivered in one day.</p>
+            <div class="card-links" style="margin-top:auto">
+              <a class="btn btn-primary" href="./cases-en/stilyagi/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="food">
+          <a class="card-media" href="./cases-en/sushi/" target="_blank" rel="noopener">
+            <span class="tag">Food delivery · commercial project</span>
+            <img src="shots-en/sushi-sell.webp" alt="Sushi Sell delivery landing page — homepage" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Sushi Sell — delivery in 45 minutes</h3>
+            <div class="meta">e-commerce landing page · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>In delivery, price and speed decide the order — and a PDF menu is unreadable on a phone, so orders get lost on phone calls.</p></div>
+            <div class="block did"><b>What I built</b><p>A set-based catalogue with prices on every card, a cart with live totals, city selection and a promo slider offering −30%.</p></div>
+            <div class="block sell"><b>What it sells</b><p>Ordering in three taps without a phone call — customers build their order and see the total.</p></div>
+            <div class="chips">
+              <span class="chip">Cart</span><span class="chip">City selection</span><span class="chip">Promo slider</span><span class="chip">Mobile layout</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/sushi/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="food">
+          <a class="card-media" href="./cases-en/pekarnya/" target="_blank" rel="noopener">
+            <span class="tag">Bakery · local business</span>
+            <img src="shots-en/pekarnya.webp" alt="Ziarno &amp; Karmel bakery website — homepage" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Ziarno &amp; Karmel — artisan bakery</h3>
+            <div class="meta">landing page + catalogue · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>A local bakery wanted to stand apart from the chains: show hand-made bread and make the price point clear from the start.</p></div>
+            <div class="block did"><b>What I built</b><p>A categorised catalogue with prices, a cart with a live counter and a warm craft identity with vintage typography.</p></div>
+            <div class="block sell"><b>What it sells</b><p>The feeling of a neighbourhood bakery — ordering from home while the baguettes are still warm in the window.</p></div>
+            <div class="chips">
+              <span class="chip">Catalogue</span><span class="chip">Cart</span><span class="chip">Brand identity</span><span class="chip">Animations</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/pekarnya/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="shops">
+          <a class="card-media" href="./cases-en/barbershop/" target="_blank" rel="noopener">
+            <span class="tag">Barbershop · local business</span>
+            <img src="shots-en/barbershop.webp" alt="STAY SHARP barbershop landing page — homepage" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>STAY SHARP — barbershop in the city centre</h3>
+            <div class="meta">landing page + booking · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>The barbershop was losing time answering price questions in messengers and on calls for every booking.</p></div>
+            <div class="block did"><b>What I built</b><p>A price menu with price and duration, barber cards, and a booking form with phone validation and date selection.</p></div>
+            <div class="block sell"><b>What it sells</b><p>Prices visible before calling and booking without messaging — staff keep their day for customers in the chair.</p></div>
+            <div class="chips">
+              <span class="chip">Price menu</span><span class="chip">Team</span><span class="chip">Booking form</span><span class="chip">Marquee</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/barbershop/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="auto">
+          <a class="card-media" href="./cases-en/detailing/" target="_blank" rel="noopener">
+            <span class="tag">Detailing · premium service</span>
+            <img src="shots-en/detailing.webp" alt="ZARYAD detailing studio landing page — homepage" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>ZARYAD — Detailing Studio</h3>
+            <div class="meta">promo landing page · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>The biggest blocker for a detailing studio is 'how much for a polish?' — by the time the answer arrives, the customer has gone looking for a cheaper option.</p></div>
+            <div class="block did"><b>What I built</b><p>Service packages with prices and lead times, a before/after gallery and a booking form that pre-selects the chosen service.</p></div>
+            <div class="block sell"><b>What it sells</b><p>Choosing a package from an 'I want that too' gallery — the enquiry arrives for a specific service.</p></div>
+            <div class="chips">
+              <span class="chip">Service packages</span><span class="chip">Before/after gallery</span><span class="chip">Service pre-selection</span><span class="chip">Gradients</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/detailing/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="auto">
+          <a class="card-media" href="./cases-en/auto-serwis-krakow/" target="_blank" rel="noopener">
+            <span class="tag">Auto repair · Kraków</span>
+            <img src="shots-en/auto-serwis-krakow.webp" alt="AutoSerwis Kraków auto repair website — homepage with online estimate" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>AutoSerwis Kraków — Auto Repair in Kraków</h3>
+            <div class="meta">landing page + online calculator · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>The workshop has a 4.9 rating on Google and 140+ reviews, but enquiries were lost to 'call us for a price'.</p></div>
+            <div class="block did"><b>What I built</b><p>A 15-second cost calculator: make + service → indicative price, phone field and a success modal. Plus WhatsApp and Telegram buttons.</p></div>
+            <div class="block sell"><b>What it sells</b><p>An instant estimate instead of a phone call: the customer sees a number and leaves an enquiry.</p></div>
+            <div class="chips">
+              <span class="chip">Online estimate</span><span class="chip">Modals</span><span class="chip">Validation</span><span class="chip">Google rating</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/auto-serwis-krakow/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="shops">
+          <a class="card-media" href="./cases-en/gamer-help/" target="_blank" rel="noopener">
+            <span class="tag">Service centre · Warsaw</span>
+            <picture>
+              <source media="(max-width: 960px)" srcset="shots-en/gamer-help-mobile.webp">
+              <img src="shots-en/gamer-help.webp" alt="Gamer Help website — console and gamepad repair in Warsaw" loading="lazy" decoding="async">
+            </picture>
+          </a>
+          <div class="card-body">
+            <h3>Gamer Help — console and controller repair</h3>
+            <div class="meta">landing page + calculator · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>The service had no single price list on social media and faced the same questions every day: “How much is a PS5 cleaning or a stick replacement?”</p></div>
+            <div class="block did"><b>What I built</b><p>A site with a 15-second calculator: pick the device (PS5/PS4, Xbox, Switch, Steam Deck or a gamepad), the fault and the handover method — in person or by courier across Poland. The request opens in WhatsApp with the details pre-filled, with prices starting from €20.</p></div>
+            <div class="block sell"><b>What it sells</b><p>An instant estimate instead of a string of messages: the customer sees the price and turnaround before calling and sends a ready-made request via WhatsApp.</p></div>
+            <div class="chips">
+              <span class="chip">15-second calculator</span><span class="chip">PS5 / Xbox / Switch</span><span class="chip">WhatsApp request</span><span class="chip">Transparent pricing</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/gamer-help/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="it">
+          <a class="card-media" href="./cases-en/legaltech-pm/" target="_blank" rel="noopener">
+            <span class="tag">Portfolio · IT Project Manager</span>
+            <img src="shots-en/legaltech-pm.webp" alt="Portfolio of Alexey Kanatov, IT Project Manager in LegalTech" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Alexey Kanatov — IT PM, LegalTech</h3>
+            <div class="meta">personal portfolio · HTML5 / CSS3 / Vanilla JS</div>
+            <div class="block task"><b>Challenge</b><p>An IT manager needed to prove experience through projects — a CV alone doesn't show depth or the role played in a team.</p></div>
+            <div class="block did"><b>What I built</b><p>A project catalogue: each card opens a modal with the challenge, the role and the outcome. A profile block with metrics — 7+ years, 15+ products, 98% delivered on time.</p></div>
+            <div class="block sell"><b>What it sells</b><p>A five-minute portfolio instead of a two-page PDF — you can see who you're dealing with.</p></div>
+            <div class="chips">
+              <span class="chip">Project catalogue</span><span class="chip">Modal cards</span><span class="chip">Metrics</span><span class="chip">Contact form</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/legaltech-pm/" target="_blank" rel="noopener">Open website</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="it">
+          <a class="card-media" href="./cases-en/dashboard/" target="_blank" rel="noopener">
+            <span class="tag">Analytics · sales team</span>
+            <img src="shots-en/dashboard.webp" alt="Sales manager daily plan dashboard" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h3>Sales Manager Dashboard</h3>
+            <div class="meta">web app · HTML / CSS / JS + localStorage</div>
+            <div class="block task"><b>Challenge</b><p>The manager tracked conversion and targets by hand in Excel — stale numbers and formula errors.</p></div>
+            <div class="block did"><b>What I built</b><p>A single-page app: enter calls, meetings and deals; conversion and progress against target calculate automatically and persist between visits.</p></div>
+            <div class="block sell"><b>What it sells</b><p>Numbers updated in one click instead of a spreadsheet formula — the manager sees their target in real time.</p></div>
+            <div class="chips">
+              <span class="chip">Metric calculation</span><span class="chip">localStorage</span><span class="chip">Progress bar</span><span class="chip">Dark theme</span>
+            </div>
+            <div class="card-links">
+              <a class="btn btn-primary" href="./cases-en/dashboard/" target="_blank" rel="noopener">Open demo</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Reviews</h2>
+          <p>What clients say after launch.</p>
+        </div>
+      </div>
+      <div class="reviews">
+        <figure class="review-card">
+          <blockquote>“Thank you so much! Everything was delivered faster than agreed. I'm delighted with the result — and grateful for the speed.”</blockquote>
+          <figcaption><b>Elena</b>, owner of the Stilyagi boutique</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>What I do</h2>
+          <p>I take on the work a business actually needs and lead the project from concept to live domain.</p>
+        </div>
+      </div>
+      <div class="services">
+        <div class="service">
+          <span class="n">01</span>
+          <h3>Launch-ready landing page</h3>
+          <p>A single page built to convert: a strong first screen, clear benefits, social proof and an enquiry form.</p>
+          <ul><li>Design tailored to your sector</li><li>Form → Telegram / email</li><li>Responsive and fast</li></ul>
+        </div>
+        <div class="service">
+          <span class="n">02</span>
+          <h3>Improvements and performance</h3>
+          <p>Fix an existing website: layout, mobile version, page speed, an enquiry form page.</p>
+          <ul><li>Audit of what's breaking</li><li>Prioritised fix list within a day</li><li>Fixes that don't break the design</li></ul>
+        </div>
+        <div class="service">
+          <span class="n">03</span>
+          <h3>Mini-tools and dashboards</h3>
+          <p>Analytics, calculators and internal tools — the things that save your team hours.</p>
+          <ul><li>Metric calculations</li><li>Browser-based storage (localStorage)</li><li>Dark-theme dashboards</li></ul>
+        </div>
+        <div class="service">
+          <span class="n">04</span>
+          <h3>Telegram bots for enquiries</h3>
+          <p>A bot to take orders, book customers and send instant notifications, either integrated with your website or standalone.</p>
+          <ul><li>Enquiries and orders 24/7</li><li>Instant notifications to the owner in Telegram</li><li>Promotions and reminders to your customer base</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>How we work</h2><p>Straightforward and no bureaucracy — four steps.</p></div>
+      </div>
+      <div class="steps">
+        <div class="step"><b>Brief</b><span>15 minutes in chat (Telegram or email): the task, references and budget.</span></div>
+        <div class="step"><b>Prototype</b><span>Page structure and first screen within one day.</span></div>
+        <div class="step"><b>Build</b><span>Code, content, testing on mobile and desktop.</span></div>
+        <div class="step"><b>Launch</b><span>Domain, hosting and handover of all files.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="benefits">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Why a custom site beats a website builder</h2>
+          <p>Three reasons a hand-built site on your own hosting works for you — not against you.</p>
+        </div>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <h3><b>€0</b> per month</h3>
+          <p>You pay once for the build. No monthly platform fee, unlike typical website builders.</p>
+        </div>
+        <div class="benefit">
+          <h3>Enquiries straight to your phone</h3>
+          <p>The customer submits their details and a second later you get a notification in Telegram.</p>
+        </div>
+        <div class="benefit">
+          <h3>Fast on 4G</h3>
+          <p>Clean code with no unnecessary scripts: the page opens instantly even on a slow connection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="section-head">
+        <div><h2>Price guide</h2><p>Exact price and timeline agreed before we start — no hidden extras.</p></div>
+      </div>
+      <div class="calc">
+        <h2>Quick cost estimate</h2>
+        <p class="calc-sub">Select one or more project types and any options — the total updates instantly. This is an estimate; I'll confirm a fixed price after our brief.</p>
+
+        <div class="calc-group">
+          <b>Project type</b>
+          <div class="calc-options" role="group" aria-label="Project type">
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-mini" value="190" data-usd="210">
+              <label for="calc-mini"><b>Mini landing page</b><span>1 screen + enquiry form · €190 / $210</span></label>
+            </div>
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-landing" value="490" data-usd="540" checked>
+              <label for="calc-landing"><b>Launch-ready landing page</b><span>5–8 sections + responsive · €490 / $540</span></label>
+            </div>
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-catalog" value="790" data-usd="860">
+              <label for="calc-catalog"><b>Business card site / catalogue</b><span>3–5 pages · €790 / $860</span></label>
+            </div>
+            <div class="calc-option">
+              <input type="checkbox" name="calc-type" id="calc-bot" value="190" data-usd="210">
+              <label for="calc-bot"><b>Telegram bot for enquiries</b><span>enquiry capture + notifications · €190 / $210</span></label>
+            </div>
+          </div>
+          <span class="calc-hint" id="calc-hint" role="status" aria-live="polite">Select at least one project type</span>
+        </div>
+
+        <div class="calc-group">
+          <b>Additional options</b>
+          <div class="calc-checks">
+            <div class="calc-check">
+              <input type="checkbox" id="calc-opt-calc" value="90" data-usd="100">
+              <label for="calc-opt-calc"><span class="t">Online service calculator for your website</span><span class="p">+€90 / $100</span></label>
+            </div>
+            <div class="calc-check" id="calc-check-bot">
+              <input type="checkbox" id="calc-opt-bot" value="55" data-usd="60">
+              <label for="calc-opt-bot"><span class="t">Telegram bot integration with your website</span><span class="p" id="calc-opt-bot-price">+€55 / $60</span></label>
+            </div>
+            <div class="calc-check">
+              <input type="checkbox" id="calc-opt-urgent" value="120" data-usd="130">
+              <label for="calc-opt-urgent"><span class="t">24-hour rush delivery</span><span class="p">+€120 / $130</span></label>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-total">
+          <b>Estimated investment</b>
+          <span class="sum" id="calc-sum">€490 / $540</span>
+        </div>
+
+        <div class="calc-actions">
+          <a class="btn btn-primary" id="calc-tg" href="https://t.me/FireShafi?text=Hi!%20I%27d%20like%20to%20discuss%20a%20website%20project." target="_blank" rel="noopener">Discuss in Telegram</a>
+          <a class="btn btn-ghost" id="calc-mail" href="mailto:globaltaser08@gmail.com?subject=Website%20project%20quote%20%28~%E2%82%AC490%29&body=Hi%21%0D%0A%0D%0AI%27d%20like%20a%20website%20project%20quote.%0D%0A%0D%0AProject%20type%3A%20Launch-ready%20landing%20page%0D%0AAdd-ons%3A%20no%20add-ons%0D%0AEstimated%20budget%3A%20~%E2%82%AC490%0D%0A%0D%0APlease%20confirm%20the%20final%20price%20and%20timeline.">Send an email</a>
+          <a class="btn btn-ghost" id="calc-ig" href="https://instagram.com" target="_blank" rel="noopener" title="Copies the quote and opens Instagram">Copy &amp; open Instagram</a>
+        </div>
+        <p class="calc-status" id="calc-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="table-scroll">
+        <table class="price-table">
+          <thead><tr><th>Service</th><th>What's included</th><th>Timeline</th><th>Price</th></tr></thead>
+          <tbody>
+            <tr><td><b>Mini landing page</b></td><td>1 screen, enquiry form, responsive</td><td>1 day</td><td class="price">from €190 / $210</td></tr>
+            <tr><td><b>Launch-ready landing page</b></td><td>5–8 sections, cart/form, Telegram notifications</td><td>2–3 days</td><td class="price">from €490 / $540</td></tr>
+            <tr><td><b>Business card site</b></td><td>3–5 pages, catalogue, contact details, basic SEO</td><td>3–5 days</td><td class="price">from €790 / $860</td></tr>
+            <tr><td><b>Improvements / fixes</b></td><td>Per your list: layout, speed, mobile</td><td>same day</td><td class="price">from €60 / $65</td></tr>
+            <tr><td><b>Telegram bot, turnkey</b></td><td>Menu, enquiry/booking capture, admin notifications</td><td>2–4 days</td><td class="price">from €190 / $210</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div class="contact-card">
+          <h2>Ready to build your website</h2>
+          <p>Message me on Telegram, email or Instagram: what you need (a landing page, a bot or improvements), your deadline and budget. I reply within an hour.</p>
+          <div class="contact-list">
+            <a href="https://t.me/FireShafi?text=Hi!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20for%20my%20business." target="_blank" rel="noopener"><span>Telegram</span><small>@FireShafi →</small></a>
+            <a href="mailto:globaltaser08@gmail.com?subject=Website%20project%20enquiry&body=Hi%21%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20website%20for%20my%20business."><span>Email</span><small>globaltaser08@gmail.com →</small></a>
+            <a id="instagram-contact" href="https://www.instagram.com/fireshafi/" target="_blank" rel="noopener" title="Copies a ready message and opens Instagram"><span>Instagram</span><small>@fireshafi · Copy message &amp; open IG →</small></a>
+          </div>
+          <p class="contact-status" id="instagram-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="qa">
+          <details open><summary>How is custom code different from a website builder?</summary><p>You own the code: the site loads faster, there are no design limits, and you receive all files. I set up hosting with free SSL for you.</p></details>
+          <details><summary>Do you work internationally?</summary><p>Yes — I work remotely with clients worldwide. We can communicate in English or Russian, whichever suits you.</p></details>
+          <details><summary>How do payments work?</summary><p>50% to start, 50% once the finished site is live on hosting. There are no extra charges for files or rights.</p></details>
+          <details><summary>How quickly do you turn around changes?</summary><p>Small text and price changes: same day. New sections: 1–2 days, agreed in writing beforehand.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;width:100%">
+    <a class="logo" href="#top" style="text-decoration:none">
+      <span class="logo-mark">DR</span>
+      <span>Danil Russkikh<span><small>WEBSITES &amp; BUSINESS AUTOMATION</small></span></span>
+    </a>
+    <span>© 2026 Danil Russkikh — websites for business, hand-built.</span>
+    <span>Responsive · fast · clean HTML/CSS/JS</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var filters = document.querySelectorAll('.filter');
+    var cards = document.querySelectorAll('.cards .card');
+    if (!filters.length || !cards.length) return;
+    filters.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var cat = btn.getAttribute('data-filter');
+        filters.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var cats = (card.getAttribute('data-category') || '').split(/\s+/);
+          card.hidden = !(cat === 'all' || cats.indexOf(cat) !== -1);
+        });
+      });
+    });
+  })();
+  (function () {
+    var sumEl = document.getElementById('calc-sum');
+    var tgEl = document.getElementById('calc-tg');
+    var mailEl = document.getElementById('calc-mail');
+    var igCalcEl = document.getElementById('calc-ig');
+    var calcStatusEl = document.getElementById('calc-status');
+    var lastMsg = '';
+    var calcStatusTimer = null;
+    if (!sumEl) return;
+    var fmt = function (eur, usd) { return '€' + eur.toLocaleString('en-US') + ' / $' + usd.toLocaleString('en-US'); };
+
+    var typeInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="calc-type"]'));
+    var optChecks = Array.prototype.slice.call(document.querySelectorAll('.calc-checks input[type="checkbox"]'));
+    var botType = document.getElementById('calc-bot');
+    var botOpt = document.getElementById('calc-opt-bot');
+    var botOptWrap = document.getElementById('calc-check-bot');
+    var botOptPrice = document.getElementById('calc-opt-bot-price');
+    var hintEl = document.getElementById('calc-hint');
+    var hintTimer = null;
+
+    function syncBotOption() {
+      if (!botType || !botOpt) return;
+      if (botType.checked) {
+        botOpt.checked = false;
+        botOpt.disabled = true;
+        if (botOptWrap) botOptWrap.classList.add('is-included');
+        if (botOptPrice) botOptPrice.textContent = 'included with the bot';
+      } else {
+        botOpt.disabled = false;
+        if (botOptWrap) botOptWrap.classList.remove('is-included');
+        if (botOptPrice) botOptPrice.textContent = '+€55 / $60';
+      }
+    }
+
+    function showHint() {
+      if (!hintEl) return;
+      hintEl.classList.add('is-visible');
+      clearTimeout(hintTimer);
+      hintTimer = setTimeout(function () { hintEl.classList.remove('is-visible'); }, 2200);
+    }
+
+    function showCalcStatus(text) {
+      if (!calcStatusEl) return;
+      calcStatusEl.textContent = text;
+      calcStatusEl.classList.add('is-visible');
+      clearTimeout(calcStatusTimer);
+      calcStatusTimer = setTimeout(function () { calcStatusEl.classList.remove('is-visible'); }, 6000);
+    }
+
+    function fallbackCopy(text) {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    function recalc() {
+      syncBotOption();
+
+      var baseEur = 0;
+      var baseUsd = 0;
+      var typeNames = [];
+      typeInputs.forEach(function (i) {
+        if (!i.checked) return;
+        baseEur += parseInt(i.value, 10) || 0;
+        baseUsd += parseInt(i.getAttribute('data-usd'), 10) || 0;
+        typeNames.push(i.closest('.calc-option').querySelector('b').textContent.trim());
+      });
+
+      var extraEur = 0;
+      var extraUsd = 0;
+      var optionNames = [];
+      optChecks.forEach(function (c) {
+        if (!c.checked || c.disabled) return;
+        extraEur += parseInt(c.value, 10) || 0;
+        extraUsd += parseInt(c.getAttribute('data-usd'), 10) || 0;
+        optionNames.push(c.closest('.calc-check').querySelector('.t').textContent.trim());
+      });
+
+      var totalEur = baseEur + extraEur;
+      var totalUsd = baseUsd + extraUsd;
+      sumEl.textContent = fmt(totalEur, totalUsd);
+
+      var typesText = typeNames.length ? typeNames.join(' + ') : 'project type not selected';
+      var optionsText = optionNames.length ? optionNames.join(', ') : 'no add-ons';
+      var totalEurText = totalEur.toLocaleString('en-US');
+      var msg = 'Hi! I\'d like to discuss a website project: ' + typesText + ', options: ' + optionsText + '. Estimated budget ~€' + totalEurText + '.';
+      lastMsg = msg;
+
+      var mailBody = 'Hi!' + '\r\n\r\n' +
+        'I\'d like a website project quote.' + '\r\n\r\n' +
+        'Project type: ' + typesText + '\r\n' +
+        'Add-ons: ' + optionsText + '\r\n' +
+        'Estimated budget: ~€' + totalEurText + '\r\n\r\n' +
+        'Please confirm the final price and timeline.';
+      var encoded = encodeURIComponent(msg);
+
+      if (tgEl) tgEl.href = 'https://t.me/FireShafi?text=' + encoded;
+      if (mailEl) mailEl.href = 'mailto:globaltaser08@gmail.com?subject=' + encodeURIComponent('Website project quote (~€' + totalEurText + ')') + '&body=' + encodeURIComponent(mailBody);
+    }
+
+    typeInputs.forEach(function (i) {
+      i.addEventListener('change', function () {
+        var anyChecked = typeInputs.some(function (t) { return t.checked; });
+        if (!anyChecked) {
+          i.checked = true;
+          showHint();
+        }
+        recalc();
+      });
+    });
+    optChecks.forEach(function (c) {
+      c.addEventListener('change', recalc);
+    });
+    if (igCalcEl) {
+      igCalcEl.addEventListener('click', function () {
+        var text = lastMsg;
+        function copied() {
+          showCalcStatus('Quote copied — paste it in the Instagram chat.');
+        }
+        function failed() {
+          if (fallbackCopy(text)) {
+            copied();
+          } else {
+            showCalcStatus('Could not copy automatically. Copy this quote: ' + text);
+          }
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied, failed);
+        } else {
+          failed();
+        }
+      });
+    }
+    recalc();
+  })();
+  (function () {
+    var igLink = document.getElementById('instagram-contact');
+    var status = document.getElementById('instagram-status');
+    if (!igLink || !status) return;
+
+    var message = 'Hi! I saw your portfolio and would like to discuss a website for my business.';
+    var statusTimer = null;
+
+    function showStatus(text) {
+      status.textContent = text;
+      status.classList.add('is-visible');
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(function () { status.classList.remove('is-visible'); }, 7000);
+    }
+
+    function fallbackCopy() {
+      var area = document.createElement('textarea');
+      area.value = message;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(area);
+      return ok;
+    }
+
+    igLink.addEventListener('click', function () {
+      function copied() {
+        showStatus('Message copied — paste it in the Instagram chat.');
+      }
+      function failed() {
+        if (fallbackCopy()) {
+          copied();
+        } else {
+          showStatus('Could not copy automatically. Copy this message: ' + message);
+        }
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).then(copied, failed);
+      } else {
+        failed();
+      }
+    });
+  })();
+
+  (function () {
+    var wrap = document.querySelector('.lang-switch');
+    if (!wrap) return;
+    var trigger = wrap.querySelector('.lang-trigger');
+    var menu = wrap.querySelector('.lang-menu');
+    if (!trigger || !menu) return;
+    function close() {
+      wrap.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      wrap.classList.add('open');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (wrap.classList.contains('open')) close(); else open();
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && wrap.classList.contains('open')) { close(); trigger.focus(); }
+    });
+  })();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gamer Help — naprawa konsol do gier i padów w Warszawie</title>
+  <meta name="description" content="Gamer Help — naprawa PlayStation, Xbox, Nintendo Switch, Steam Deck i padów w Warszawie. Bezpłatna diagnostyka, naprawa w dniu zgłoszenia.">
+  <meta name="theme-color" content="#0C0E10">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:site_name" content="Gamer Help">
+  <meta property="og:title" content="Gamer Help — znowu w grze. Naprawa konsol i padów w Warszawie">
+  <meta property="og:description" content="Bezpłatna diagnostyka, naprawa w dniu zgłoszenia, gwarancja na prace. PlayStation, Xbox, Nintendo Switch, Steam Deck i pady. Przyjmujemy urządzenia z innych miast.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gamer Help — naprawa konsol do gier i padów w Warszawie">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gamer Help — znowu w grze">
+  <meta name="twitter:description" content="Naprawa PlayStation, Xbox, Nintendo Switch, Steam Deck i padów w Warszawie. Diagnostyka — 0 zł.">
+  <meta name="twitter:image" content="assets/og-cover.jpg">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-lat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-lat.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Gamer Help",
+    "alternateName": "Serwis Gamer Help",
+    "description": "Serwis naprawy konsol do gier i padów: PlayStation, Xbox, Nintendo Switch, Steam Deck. Bezpłatna diagnostyka, gwarancja na prace, przyjmowanie urządzeń z innych miast.",
+    "image": "assets/og-cover.jpg",
+    "logo": "assets/favicon.svg",
+    "telephone": "+48-500-100-200",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ul. Puławska 57/2, lokal 4",
+      "addressLocality": "Warszawa",
+      "addressRegion": "mazowieckie",
+      "postalCode": "02-595",
+      "addressCountry": "PL"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 52.1939,
+      "longitude": 21.016
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Saturday", "Sunday"],
+        "opens": "10:00",
+        "closes": "18:00"
+      }
+    ],
+    "areaServed": ["Warszawa", "Polska"],
+    "sameAs": ["https://wa.me/48500100200", "https://www.messenger.com/new"]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05M12 22.08V12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Gamer Help — strona główna">
+        <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect class="brand__mark-bg" width="32" height="32" rx="2"/>
+          <path class="brand__mark-play" d="M9 8l14 8-14 8V8z"/>
+          <rect class="brand__mark-bar" x="23" y="8" width="3" height="16"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Gamer Help</span>
+          <span class="brand__sub">serwis konsol · Warszawa</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Nawigacja główna">
+        <a href="#calc">Kalkulator</a>
+        <a href="#services">Usługi</a>
+        <a href="#process">Jak pracujemy</a>
+        <a href="#contacts">Kontakt</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="header__phone" href="tel:+48500100200">+48 500 100 200</a>
+        <a class="btn btn--primary btn--sm header__cta" href="#calc" data-preset-device="ps5" data-preset-service="diagnostics">Diagnostyka 0 zł</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid container" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="container hero__layout">
+        <div class="hero__copy">
+          <p class="eyebrow">
+            <span class="eyebrow__index">01</span>
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            <span>Serwis konsol · Warszawa</span>
+          </p>
+
+          <h1 class="hero__title" id="hero-title"><span class="sr-only">Naprawa konsol do gier i padów w Warszawie — </span>Znowu <span class="hero__hl">w grze<span class="hero__dot">.</span></span></h1>
+
+          <p class="hero__lead">Naprawiamy PlayStation, Xbox, Nintendo Switch, Steam Deck i pady. Bezpłatna diagnostyka, naprawa w dniu zgłoszenia i gwarancja na prace.</p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#calc">Oblicz koszt naprawy <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
+            <a class="btn btn--ghost" href="tel:+48500100200"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Zadzwoń do serwisanta</a>
+          </div>
+
+          <ul class="hero__facts" aria-label="Atuty serwisu">
+            <li>Diagnostyka 0 zł</li>
+            <li>Puławska 57/2</li>
+            <li>Przyjmujemy z innych miast</li>
+          </ul>
+
+        </div>
+
+        <div class="hero__calc">
+          <section class="calc" id="calc" aria-labelledby="calc-title">
+            <div class="calc__top">
+              <div class="calc__top-left">
+                <span class="calc__live" aria-hidden="true"></span>
+                <h2 class="calc__title" id="calc-title" tabindex="-1">Kalkulator naprawy</h2>
+              </div>
+              <p class="calc__time">≈ 15 sekund</p>
+            </div>
+
+            <div class="calc__body">
+              <fieldset class="calc-group">
+                <legend>01 / Urządzenie</legend>
+                <div class="device-options">
+                  <label class="device-chip">
+                    <input class="sr-only" type="radio" name="device" value="ps5" id="device-ps5" checked>
+                    <span class="device-chip__body"><span class="device-chip__name">PlayStation 5 / PS4</span></span>
+                  </label>
+                  <label class="device-chip">
+                    <input class="sr-only" type="radio" name="device" value="xbox" id="device-xbox">
+                    <span class="device-chip__body"><span class="device-chip__name">Xbox Series / One</span></span>
+                  </label>
+                  <label class="device-chip">
+                    <input class="sr-only" type="radio" name="device" value="switch" id="device-switch">
+                    <span class="device-chip__body"><span class="device-chip__name">Nintendo Switch</span><span class="device-chip__sub">Lite / OLED</span></span>
+                  </label>
+                  <label class="device-chip">
+                    <input class="sr-only" type="radio" name="device" value="steamdeck" id="device-steamdeck">
+                    <span class="device-chip__body"><span class="device-chip__name">Steam Deck</span></span>
+                  </label>
+                  <label class="device-chip">
+                    <input class="sr-only" type="radio" name="device" value="gamepad" id="device-gamepad">
+                    <span class="device-chip__body"><span class="device-chip__name">Pad</span><span class="device-chip__sub">DualSense / Xbox / Joy-Con</span></span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="calc-group">
+                <legend>02 / Co się stało</legend>
+                <div class="fault-options" id="faultOptions">
+                  <label class="fault-option" data-service="drift" hidden>
+                    <input class="sr-only" type="radio" name="fault" value="drift" id="fault-drift">
+                    <span class="fault-option__dot" aria-hidden="true"></span>
+                    <span class="fault-option__name">Usuwanie dryftu / czujniki Halla</span>
+                    <span class="fault-option__price">od 90 zł</span>
+                  </label>
+                  <label class="fault-option" data-service="cleaning">
+                    <input class="sr-only" type="radio" name="fault" value="cleaning" id="fault-cleaning" checked>
+                    <span class="fault-option__dot" aria-hidden="true"></span>
+                    <span class="fault-option__name">Pełne czyszczenie + pasta termoprzewodząca / ciekły metal</span>
+                    <span class="fault-option__price">od 115 zł</span>
+                  </label>
+                  <label class="fault-option" data-service="port">
+                    <input class="sr-only" type="radio" name="fault" value="port" id="fault-port">
+                    <span class="fault-option__dot" aria-hidden="true"></span>
+                    <span class="fault-option__name">Naprawa HDMI / ładowania Type-C</span>
+                    <span class="fault-option__price">od 160 zł</span>
+                  </label>
+                  <label class="fault-option" data-service="screen" hidden>
+                    <input class="sr-only" type="radio" name="fault" value="screen" id="fault-screen">
+                    <span class="fault-option__dot" aria-hidden="true"></span>
+                    <span class="fault-option__name">Naprawa ekranu / przycisków / akumulatora</span>
+                    <span class="fault-option__price">od 140 zł</span>
+                  </label>
+                  <label class="fault-option" data-service="firmware">
+                    <input class="sr-only" type="radio" name="fault" value="firmware" id="fault-firmware">
+                    <span class="fault-option__dot" aria-hidden="true"></span>
+                    <span class="fault-option__name">Wgrywanie firmware / montaż chipa</span>
+                    <span class="fault-option__price">od 160 zł</span>
+                  </label>
+                  <label class="fault-option" data-service="diagnostics">
+                    <input class="sr-only" type="radio" name="fault" value="diagnostics" id="fault-diagnostics">
+                    <span class="fault-option__dot" aria-hidden="true"></span>
+                    <span class="fault-option__name">Nie włącza się / darmowa diagnostyka</span>
+                    <span class="fault-option__price">0 zł</span>
+                  </label>
+                </div>
+                <p class="calc__hint" id="servicesHint">Urządzenie „PlayStation 5 / PS4”: dostępne 4 usługi.</p>
+              </fieldset>
+
+              <fieldset class="calc-group">
+                <legend>03 / Jak przekażesz urządzenie</legend>
+                <div class="delivery-options">
+                  <label class="delivery-option">
+                    <input class="sr-only" type="radio" name="delivery" value="local" id="delivery-local" checked>
+                    <span class="delivery-option__body">Przyniosę do serwisu w Warszawie</span>
+                  </label>
+                  <label class="delivery-option">
+                    <input class="sr-only" type="radio" name="delivery" value="delivery" id="delivery-delivery">
+                    <span class="delivery-option__body">Wyślę kurierem lub Paczkomatem InPost</span>
+                  </label>
+                </div>
+                <p class="calc-place">
+                  <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+                  <span id="calcPlaceText">Warszawa, ul. Puławska 57/2, lokal 4</span>
+                </p>
+              </fieldset>
+
+              <div class="calc-result" id="calcResult">
+                <div class="calc-result__row">
+                  <div class="calc-result__price-block">
+                    <p class="calc-result__kicker">Orientacyjny koszt</p>
+                    <p class="calc-result__price"><span class="sr-only" id="priceSr">Orientacyjny koszt: od 115 zł.</span><span class="calc-result__price-visual" aria-hidden="true"><span class="calc-result__prefix" id="pricePrefix">od</span> <span id="priceValue">115</span> <span class="calc-result__rub">zł</span></span></p>
+                    <p class="calc-result__note" id="priceNote">Dokładny koszt potwierdzi serwisant po bezpłatnej diagnostyce.</p>
+                  </div>
+                  <div class="calc-result__term-block">
+                    <p class="calc-result__kicker">Termin naprawy</p>
+                    <p class="calc-result__term" id="termValue">w dniu zgłoszenia</p>
+                    <p class="calc-result__note" id="termNote">Termin potwierdzimy po diagnostyce.</p>
+                  </div>
+                </div>
+
+                <div class="calc-result__actions">
+                  <a class="btn btn--primary js-wa-cta" id="waRequest" href="https://wa.me/48500100200" target="_blank" rel="noopener noreferrer">
+                    <span>Wyślij zgłoszenie na WhatsApp</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
+                  </a>
+                  <a class="btn btn--ghost" href="tel:+48500100200">
+                    <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
+                    <span>Zadzwoń do serwisanta</span>
+                  </a>
+                </div>
+
+                <p class="calc-result__hint" id="waHint">
+                  <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                  <span id="waHintText">WhatsApp wypełni treść zgłoszenia automatycznie. Do Messengera skopiujemy ją — wklej ją w czacie.</span>
+                </p>
+                <p class="sr-only" id="calcStatus" role="status" aria-live="polite"></p>
+              </div>
+
+              <noscript>
+                <p class="calc__noscript">Do obliczeń potrzebny jest JavaScript. Aktualne ceny i usługi znajdziesz w sekcji <a href="#services">„Usługi i ceny”</a>, a zapisać się możesz telefonicznie pod numerem <a href="tel:+48500100200">+48 500 100 200</a>.</p>
+              </noscript>
+            </div>
+          </section>
+        </div>
+
+        <div class="hero__bench">
+          <figure class="bench-photo">
+            <img src="assets/img/bench.webp" width="1200" height="760" alt="Serwisant Gamer Help rozkłada konsolę na stanowisku diagnostycznym" fetchpriority="high">
+            <figcaption>
+              <span>01 / Otwarcie</span>
+              <span>02 / Diagnostyka</span>
+              <span>03 / Naprawa</span>
+            </figcaption>
+          </figure>
+          <aside class="bench-note" aria-label="Przyjmowanie urządzeń z innych miast">
+            <p class="bench-note__kicker">Przyjęcie</p>
+            <p class="bench-note__title">Z całej Polski</p>
+            <p class="bench-note__text">InPost Paczkomat · DPD · DHL</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow">
+              <span class="eyebrow__index">02</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Usługi i ceny</span>
+            </p>
+            <h2 class="section-title" id="services-title">Ceny bez ukrytych opłat<span class="accent-dot">.</span></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="section-lead">Podane kwoty to ceny od. Dokładną cenę serwisant poda po bezpłatnej diagnostyce i uzgodni przed rozpoczęciem prac.</p>
+          </div>
+        </header>
+
+        <div class="services__layout">
+          <div class="services__media">
+            <figure class="board-photo">
+              <img src="assets/img/board.webp" width="1100" height="820" loading="lazy" alt="Płyta główna konsoli do gier w zbliżeniu">
+              <figcaption class="board-photo__caption">
+                <span class="board-photo__tag">BENCH / BOARD</span>
+                <strong>Najpierw znajdujemy przyczynę. Potem podajemy cenę.</strong>
+              </figcaption>
+            </figure>
+            <div class="promise-card">
+              <p class="promise-card__num">0 zł</p>
+              <div>
+                <p class="promise-card__title">Diagnostyka</p>
+                <p class="promise-card__text">Bezpłatnie znajdziemy przyczynę i uzgodnimy koszt przed rozpoczęciem prac.</p>
+              </div>
+            </div>
+          </div>
+
+          <ol class="price-list">
+            <li class="price-row">
+              <span class="price-row__num">01</span>
+              <div class="price-row__main">
+                <h3 class="price-row__title">Dryft gałek / wymiana na czujniki Halla</h3>
+                <p class="price-row__desc">Usuniemy dryft gałki, a w padach DualSense i Xbox oraz w Joy-Conach zamontujemy czujniki Halla.</p>
+                <p class="price-row__meta">Pady — od 40 minut · Joy-Con i Steam Deck — od 1 godziny</p>
+              </div>
+              <div class="price-row__side">
+                <p class="price-row__price"><span>od</span> 90 zł</p>
+                <button class="price-row__cta" type="button" data-preset-device="gamepad" data-preset-service="drift" aria-label="Wstaw usługę „Dryft gałek” do kalkulatora">Do kalkulatora <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </li>
+            <li class="price-row">
+              <span class="price-row__num">02</span>
+              <div class="price-row__main">
+                <h3 class="price-row__title">Pełne czyszczenie + pasta termoprzewodząca / ciekły metal</h3>
+                <p class="price-row__desc">Rozbierzemy konsolę, oczyścimy ją z kurzu, wymienimy pastę termoprzewodzącą lub ciekły metal i sprawdzimy urządzenie po złożeniu.</p>
+                <p class="price-row__meta">PS5, PS4, Xbox, Switch, Steam Deck · w dniu zgłoszenia</p>
+              </div>
+              <div class="price-row__side">
+                <p class="price-row__price"><span>od</span> 115 zł</p>
+                <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="cleaning" aria-label="Wstaw usługę „Czyszczenie i pasta termoprzewodząca” do kalkulatora">Do kalkulatora <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </li>
+            <li class="price-row">
+              <span class="price-row__num">03</span>
+              <div class="price-row__main">
+                <h3 class="price-row__title">Naprawa HDMI / ładowania Type-C</h3>
+                <p class="price-row__desc">Wymienimy złącze, sprawdzimy lutowanie i zasilanie urządzenia po naprawie.</p>
+                <p class="price-row__meta">Konsole i pady · w dniu zgłoszenia</p>
+              </div>
+              <div class="price-row__side">
+                <p class="price-row__price"><span>od</span> 160 zł</p>
+                <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="port" aria-label="Wstaw usługę „Naprawa HDMI / Type-C” do kalkulatora">Do kalkulatora <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </li>
+            <li class="price-row">
+              <span class="price-row__num">04</span>
+              <div class="price-row__main">
+                <h3 class="price-row__title">Naprawa ekranu / przycisków / akumulatora</h3>
+                <p class="price-row__desc">Wymienimy ekran, przyciski lub akumulator i przetestujemy urządzenie po złożeniu.</p>
+                <p class="price-row__meta">Switch, Steam Deck, pady · w dniu zgłoszenia</p>
+              </div>
+              <div class="price-row__side">
+                <p class="price-row__price"><span>od</span> 140 zł</p>
+                <button class="price-row__cta" type="button" data-preset-device="switch" data-preset-service="screen" aria-label="Wstaw usługę „Ekran, przyciski lub akumulator” do kalkulatora">Do kalkulatora <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </li>
+            <li class="price-row">
+              <span class="price-row__num">05</span>
+              <div class="price-row__main">
+                <h3 class="price-row__title">Wgrywanie firmware / montaż chipa</h3>
+                <p class="price-row__desc">Zaktualizujemy lub przywrócimy firmware, zamontujemy chip i sprawdzimy stabilność po pracach.</p>
+                <p class="price-row__meta">PS5, PS4, Xbox, Switch, Steam Deck · w dniu zgłoszenia</p>
+              </div>
+              <div class="price-row__side">
+                <p class="price-row__price"><span>od</span> 160 zł</p>
+                <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="firmware" aria-label="Wstaw usługę „Wgrywanie firmware / montaż chipa” do kalkulatora">Do kalkulatora <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </li>
+            <li class="price-row">
+              <span class="price-row__num">06</span>
+              <div class="price-row__main">
+                <h3 class="price-row__title">Nie włącza się / darmowa diagnostyka</h3>
+                <p class="price-row__desc">Nie włącza się lub zachowuje się dziwnie? Znajdziemy przyczynę i podamy cenę przed rozpoczęciem naprawy.</p>
+                <p class="price-row__meta">Wszystkie urządzenia · 15–30 minut</p>
+              </div>
+              <div class="price-row__side">
+                <p class="price-row__price"><span>diagnostyka</span> 0 zł</p>
+                <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="diagnostics" aria-label="Wstaw darmową diagnostykę do kalkulatora">Do kalkulatora <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section devices" id="devices" aria-labelledby="devices-title">
+      <div class="container">
+        <header class="section-head section-head--rail">
+          <div class="section-head__main">
+            <p class="eyebrow">
+              <span class="eyebrow__index">03</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Zakres</span>
+            </p>
+            <h2 class="section-title" id="devices-title">Naprawiamy to, w co grasz<span class="accent-dot">.</span></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="section-lead">PlayStation, Xbox, Nintendo Switch, Steam Deck i pady. Wybierz swoje urządzenie — albo od razu oblicz koszt naprawy.</p>
+            <div class="rail-controls" aria-label="Sterowanie listą urządzeń">
+              <button class="rail-btn" type="button" id="railPrev" aria-label="Przewiń urządzenia wstecz">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg>
+              </button>
+              <button class="rail-btn" type="button" id="railNext" aria-label="Przewiń urządzenia dalej">
+                <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+      </div>
+
+      <div class="rail-wrap">
+        <div class="device-rail" id="deviceRail" role="region" aria-label="Obsługiwane urządzenia — przewiń listę w bok" tabindex="0">
+          <article class="device-card device-card--ps">
+            <div class="device-card__media">
+              <img src="assets/img/ps5.webp" width="900" height="680" loading="lazy" alt="PlayStation 5 z padem DualSense">
+              <span class="device-card__num">01</span>
+            </div>
+            <div class="device-card__body">
+              <p class="device-card__meta">Sony</p>
+              <h3 class="device-card__title">PlayStation 5 / PS4</h3>
+              <p class="device-card__text">Czyszczenie i pasta termoprzewodząca, HDMI, firmware, diagnostyka.</p>
+            </div>
+          </article>
+
+          <article class="device-card device-card--xbox">
+            <div class="device-card__media">
+              <img src="assets/img/xbox.webp" width="900" height="680" loading="lazy" alt="Xbox Series X z bezprzewodowym padem">
+              <span class="device-card__num">02</span>
+            </div>
+            <div class="device-card__body">
+              <p class="device-card__meta">Microsoft</p>
+              <h3 class="device-card__title">Xbox Series / One</h3>
+              <p class="device-card__text">Czyszczenie, HDMI, firmware, diagnostyka.</p>
+            </div>
+          </article>
+
+          <article class="device-card device-card--switch">
+            <div class="device-card__media">
+              <img src="assets/img/switch.webp" width="900" height="680" loading="lazy" alt="Nintendo Switch z Joy-Conami">
+              <span class="device-card__num">03</span>
+            </div>
+            <div class="device-card__body">
+              <p class="device-card__meta">Nintendo</p>
+              <h3 class="device-card__title">Nintendo Switch <span>Lite / OLED</span></h3>
+              <p class="device-card__text">Dryft Joy-Conów i gałek, ekran, Type-C, akumulator, firmware.</p>
+            </div>
+          </article>
+
+          <article class="device-card device-card--gamepad">
+            <div class="device-card__media">
+              <img src="assets/img/gamepad.webp" width="900" height="680" loading="lazy" alt="Bezprzewodowy pad PlayStation na limonkowym tle">
+              <span class="device-card__num">04</span>
+            </div>
+            <div class="device-card__body">
+              <p class="device-card__meta">DualSense / Xbox / Joy-Con</p>
+              <h3 class="device-card__title">Pady</h3>
+              <p class="device-card__text">Dryft i czujniki Halla, przyciski, akumulator, Type-C.</p>
+            </div>
+          </article>
+
+          <article class="device-card device-card--steamdeck">
+            <div class="device-card__media device-card__media--art">
+              <div class="steamdeck-art" role="img" aria-label="Ilustracja techniczna Steam Deck">
+                <svg viewBox="0 0 480 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                  <rect class="sd-body" x="44" y="40" width="392" height="180" rx="48"/>
+                  <rect class="sd-screen" x="152" y="57" width="176" height="110" rx="4"/>
+                  <path class="sd-screen-line" d="M164 76h56M164 88h84M164 100h40M164 112h70"/>
+                  <rect class="sd-screen-bar" x="290" y="146" width="24" height="5" rx="2.5"/>
+                  <circle class="sd-stick" cx="106" cy="92" r="20"/>
+                  <circle class="sd-stick-inner" cx="106" cy="92" r="10"/>
+                  <rect class="sd-pad" x="86" y="124" width="40" height="40" rx="7"/>
+                  <path class="sd-pad-line" d="M106 131v26M93 144h26"/>
+                  <rect class="sd-trackpad" x="82" y="176" width="48" height="26" rx="6"/>
+                  <circle class="sd-button" cx="380" cy="84" r="6.5"/>
+                  <circle class="sd-button" cx="398" cy="102" r="6.5"/>
+                  <circle class="sd-button" cx="362" cy="102" r="6.5"/>
+                  <circle class="sd-button" cx="380" cy="120" r="6.5"/>
+                  <circle class="sd-stick" cx="372" cy="150" r="20"/>
+                  <circle class="sd-stick-inner" cx="372" cy="150" r="10"/>
+                  <rect class="sd-trackpad" x="350" y="176" width="48" height="26" rx="6"/>
+                  <path class="sd-accent" d="M64 230h56M360 230h56"/>
+                  <circle class="sd-led" cx="240" cy="200" r="2.5"/>
+                </svg>
+              </div>
+              <span class="device-card__num">05</span>
+            </div>
+            <div class="device-card__body">
+              <p class="device-card__meta">Valve</p>
+              <h3 class="device-card__title">Steam Deck</h3>
+              <p class="device-card__text">Dryft gałek, ekran, Type-C, akumulator, firmware.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow">
+              <span class="eyebrow__index">04</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Jak pracujemy</span>
+            </p>
+            <h2 class="section-title" id="process-title">Trzy kroki do „działa”<span class="accent-dot">.</span></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="section-lead">Bez „zostawcie, sprawdzimy” i niespodzianek na rachunku. Cenę i termin znasz przed rozpoczęciem prac.</p>
+          </div>
+        </header>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <p class="step__meta">0 zł · 15–30 minut</p>
+            <h3 class="step__title">Diagnostyka</h3>
+            <p class="step__text">Otwieramy urządzenie, znajdujemy przyczynę i uzgadniamy cenę przed rozpoczęciem prac. Jeśli naprawa nie jest potrzebna, za diagnostykę nie zapłacisz.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <p class="step__meta">W dniu zgłoszenia</p>
+            <h3 class="step__title">Naprawa</h3>
+            <p class="step__text">Wykonujemy pracę, wymieniamy uszkodzone elementy i testujemy urządzenie po złożeniu. Termin zależy od usterki i dostępności części — dokładny podamy po diagnostyce.</p>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <p class="step__meta">Gwarancja na prace</p>
+            <h3 class="step__title">Test i wydanie</h3>
+            <p class="step__text">Testujemy urządzenie i zapisujemy gwarancję na prace w zleceniu. Do innego miasta wysyłamy InPost Paczkomatem lub kurierem DPD/DHL.</p>
+          </li>
+        </ol>
+
+        <div class="process__note">
+          <svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
+          <p><strong>Z innego miasta?</strong> Przyjmujemy konsole z całej Polski. Napisz lub zadzwoń — podpowiemy, jak zapakować i gdzie wysłać.</p>
+          <a class="text-link js-wa-cta" href="https://wa.me/48500100200" target="_blank" rel="noopener noreferrer">Omów wysyłkę <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow">
+              <span class="eyebrow__index">05</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Gwarancja i kontakt</span>
+            </p>
+            <h2 class="section-title" id="contacts-title">Twoja konsola — pod opieką<span class="accent-dot">.</span></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="section-lead">Przyjdź do serwisu na Puławskiej lub wyślij urządzenie przesyłką. Serwisant podpowie, co dalej.</p>
+          </div>
+        </header>
+
+        <div class="contacts__layout">
+          <div class="contacts__info">
+            <div class="guarantee">
+              <div class="guarantee__head">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+                <h3>Gwarancja na prace — w zleceniu</h3>
+              </div>
+              <p>Termin i warunki gwarancji zapisujemy w zleceniu przed rozpoczęciem naprawy. Cenę uzgadniamy wcześniej, a po złożeniu testujemy urządzenie.</p>
+              <ul class="check-list">
+                <li>Bezpłatna diagnostyka</li>
+                <li>Cena uzgadniana przed rozpoczęciem prac</li>
+                <li>Gwarancja na wykonane prace</li>
+              </ul>
+            </div>
+
+            <dl class="contact-list">
+              <div class="contact-list__row">
+                <dt>Adres</dt>
+                <dd>Warszawa, ul. Puławska 57/2, lokal 4</dd>
+              </div>
+              <div class="contact-list__row">
+                <dt>Godziny</dt>
+                <dd>
+                  <p class="open-status" id="openStatus" hidden></p>
+                  <ul class="schedule" aria-label="Godziny pracy">
+                    <li class="schedule__row" data-days="1,2,3,4,5">
+                      <span class="schedule__days">Pn–Pt</span>
+                      <span class="schedule__hours">10:00–20:00</span>
+                      <span class="schedule__today" hidden>dzisiaj</span>
+                    </li>
+                    <li class="schedule__row" data-days="6,0">
+                      <span class="schedule__days">Sb–Nd</span>
+                      <span class="schedule__hours">10:00–18:00</span>
+                      <span class="schedule__today" hidden>dzisiaj</span>
+                    </li>
+                  </ul>
+                </dd>
+              </div>
+              <div class="contact-list__row">
+                <dt>Telefon</dt>
+                <dd><a class="contact-list__phone" href="tel:+48500100200">+48 500 100 200</a></dd>
+              </div>
+              <div class="contact-list__row">
+                <dt>WhatsApp</dt>
+                <dd><a class="contact-list__link js-wa-cta" href="https://wa.me/48500100200" target="_blank" rel="noopener noreferrer">+48 500 100 200 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd>
+              </div>
+              <div class="contact-list__row">
+                <dt>Messenger</dt>
+                <dd><a class="contact-list__link js-msg-cta" href="https://www.messenger.com/new" target="_blank" rel="noopener noreferrer">messenger.com <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd>
+              </div>
+            </dl>
+
+            <div class="contacts__actions">
+              <a class="btn btn--primary" href="tel:+48500100200"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Zadzwoń do serwisanta</a>
+              <a class="btn btn--ghost js-wa-cta" href="https://wa.me/48500100200" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              <a class="btn btn--ghost js-msg-cta" href="https://www.messenger.com/new" target="_blank" rel="noopener noreferrer">Napisz na Messengerze <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+            </div>
+          </div>
+
+          <div class="contacts__map">
+            <figure class="map">
+              <div class="map__canvas">
+                <iframe class="map__frame" src="https://www.google.com/maps?q=Warszawa%2C%20ul.%20Pu%C5%82awska%2057%2F2&amp;output=embed" title="Mapa: Gamer Help, ul. Puławska 57/2 w Warszawie" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <span class="map__pin" aria-hidden="true">
+                  <span class="map__pin-dot"></span>
+                  <span class="map__pin-label">Gamer Help · Puławska 57/2</span>
+                </span>
+              </div>
+              <figcaption class="map__caption">
+                <span class="map__address">ul. Puławska 57/2, lokal 4</span>
+                <span class="map__links">
+                  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Warszawa%2C%20ul.%20Pu%C5%82awska%2057%2F2" target="_blank" rel="noopener noreferrer">Trasa <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                  <span class="map__credit">© Google Maps</span>
+                </span>
+              </figcaption>
+            </figure>
+            <p class="map-note"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Obok metra Racławicka. Wejście — lokal 4.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section-head">
+          <div class="section-head__main">
+            <p class="eyebrow">
+              <span class="eyebrow__index">06</span>
+              <span class="eyebrow__line" aria-hidden="true"></span>
+              <span>Pytania</span>
+            </p>
+            <h2 class="section-title" id="faq-title">Krótko i na temat<span class="accent-dot">.</span></h2>
+          </div>
+          <div class="section-head__aside">
+            <p class="section-lead">Nie znalazłeś odpowiedzi? Zadzwoń do serwisanta — podpowie w Twojej sytuacji.</p>
+          </div>
+        </header>
+
+        <div class="faq__layout">
+          <div class="faq__list">
+            <details class="faq-item" open>
+              <summary>Czy diagnostyka jest naprawdę bezpłatna?</summary>
+              <div class="faq-item__body"><p>Tak. Bezpłatnie znajdujemy przyczynę usterki i podajemy koszt naprawy. Jeśli zdecydujesz się nie naprawiać urządzenia, za diagnostykę nie zapłacisz.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Ile czasu zajmie naprawa?</summary>
+              <div class="faq-item__body"><p>Popularne prace wykonujemy w dniu zgłoszenia: na przykład czyszczenie, wymianę złączy lub wgranie firmware. Dokładny termin serwisant poda po diagnostyce — zależy on od usterki i dostępności części. Orientacyjny czas dla Twojej sytuacji pokaże kalkulator.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Czy można wysłać konsolę z innego miasta?</summary>
+              <div class="faq-item__body"><p>Tak. Przyjmujemy urządzenia z całej Polski: InPost Paczkomat · DPD · DHL. Napisz lub zadzwoń — podpowiemy, jak zapakować i gdzie wysłać.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Co obejmuje gwarancja?</summary>
+              <div class="faq-item__body"><p>Gwarancja obejmuje wykonane prace. Jej termin i warunki zapisujemy w zleceniu przed rozpoczęciem naprawy, żebyś od razu wiedział, na co możesz liczyć.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Naprawiacie pady?</summary>
+              <div class="faq-item__body"><p>Tak: DualSense, pady Xbox i Joy-Con. Usuwamy dryft gałek, wymieniamy przyciski i akumulatory, naprawiamy złącze ładowania Type-C. Montaż czujników Halla — od 90 zł.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Jak się zapisać?</summary>
+              <div class="faq-item__body"><p>Zadzwoń pod numer <a href="tel:+48500100200">+48 500 100 200</a> lub napisz na WhatsAppie albo Messengerze. Możesz przyjść do serwisu przy ul. Puławskiej 57/2, lokal 4 — albo wysłać urządzenie przesyłką.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__layout">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Gamer Help — do góry">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect class="brand__mark-bg" width="32" height="32" rx="2"/>
+            <path class="brand__mark-play" d="M9 8l14 8-14 8V8z"/>
+            <rect class="brand__mark-bar" x="23" y="8" width="3" height="16"/>
+          </svg>
+          <span class="brand__text">
+            <span class="brand__name">Gamer Help</span>
+            <span class="brand__sub">Gamer Help · Warszawa</span>
+          </span>
+        </a>
+        <p class="footer__lead">Naprawa konsol do gier i padów. Diagnostyka — 0 zł, naprawa — w dniu zgłoszenia.</p>
+        <a class="footer__phone" href="tel:+48500100200">+48 500 100 200</a>
+      </div>
+
+      <nav class="footer__nav" aria-label="Nawigacja w stopce">
+        <p class="footer__label">Sekcje</p>
+        <a href="#calc">Kalkulator</a>
+        <a href="#services">Usługi i ceny</a>
+        <a href="#process">Jak pracujemy</a>
+        <a href="#contacts">Gwarancja i kontakt</a>
+        <a href="#faq">Pytania</a>
+      </nav>
+
+      <div class="footer__contacts">
+        <p class="footer__label">Serwis</p>
+        <p>Warszawa,<br>ul. Puławska 57/2, lokal 4</p>
+        <p>Pn–Pt 10:00–20:00<br>Sb–Nd 10:00–18:00</p>
+        <a class="footer__wa js-wa-cta" href="https://wa.me/48500100200" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>© <span id="year">2026</span> Gamer Help. Ceny na stronie są orientacyjne i nie stanowią wiążącej oferty.</p>
+      <p class="footer__credits">Zdjęcia: <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer">Unsplash</a> · Mapa: <a href="https://www.google.com/maps/" target="_blank" rel="noopener noreferrer">Google Maps</a></p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="complementary" aria-label="Szybki kontakt">
+    <a class="btn btn--ghost" href="tel:+48500100200"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Zadzwoń</a>
+    <a class="btn btn--primary js-wa-cta" href="https://wa.me/48500100200" target="_blank" rel="noopener noreferrer">Napisz na WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>
+    <span id="toastText"></span>
+  </div>
+
+  <dialog class="copy-dialog" id="copyDialog" aria-labelledby="copyDialogTitle">
+    <div class="copy-dialog__inner">
+      <button class="copy-dialog__close" type="button" id="copyDialogClose" aria-label="Zamknij okno">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+      <p class="eyebrow"><span class="eyebrow__index">GH</span><span class="eyebrow__line" aria-hidden="true"></span><span>Zgłoszenie</span></p>
+      <h2 id="copyDialogTitle">Skopiuj treść zgłoszenia</h2>
+      <p class="copy-dialog__text">Automatyczne kopiowanie jest niedostępne. Zaznacz tekst, skopiuj go i wklej w Messengerze.</p>
+      <textarea id="copyDialogText" rows="7" readonly aria-label="Treść zgłoszenia"></textarea>
+      <p class="copy-dialog__status" id="copyDialogStatus" role="status" aria-live="polite"></p>
+      <div class="copy-dialog__actions">
+        <button class="btn btn--primary" type="button" id="copyDialogCopy"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Skopiuj</button>
+        <a class="btn btn--ghost" id="copyDialogMsg" href="https://www.messenger.com/new" target="_blank" rel="noopener noreferrer">Otwórz Messenger <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="calculator.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# HTTPS redirect for Sprinthost: nginx terminates TLS and proxies to Apache,
+# so Apache sees HTTP plus the X-Forwarded-Proto header. Checking both avoids
+# a redirect loop. The host and path (including the query string) are kept.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Let's Encrypt HTTP-01 validation must stay reachable over plain HTTP.
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+
+    # Sprinthost technical domains (*.xsph.ru) are HTTP-only: HTTPS is not
+    # served for them and Let's Encrypt is not issued for the free xsph.ru
+    # zone. Never force HTTPS there, or the site becomes unreachable.
+    RewriteCond %{HTTP_HOST} !^f1353012\.xsph\.ru$ [NC]
+
+    RewriteCond %{HTTP:X-Forwarded-Proto} !^https [NC]
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# After a real domain is attached and Let's Encrypt is active, redirect old
+# technical-domain links to it (replace example.ru with the real domain and
+# uncomment the block):
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTP_HOST} ^f1353012\.xsph\.ru$ [NC]
+#     RewriteRule ^ https://example.ru%{REQUEST_URI} [R=301,L]
+# </IfModule>

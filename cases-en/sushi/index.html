@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sushi Sell — sushi and rolls delivered in 45 minutes</title>
+<meta name="description" content="Sushi Sell — bold sushi and roll delivery. Sets of the month at 30% off, a free roll with your first order. Delivered in 45 minutes.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="Sushi Sell — home">
+      <span class="logo-mark">S</span>
+      <span class="logo-text">Sushi <em>Sell</em></span>
+    </a>
+
+    <div class="header-meta">
+      <div class="city-wrap">
+        <button class="city-btn" id="cityBtn" aria-haspopup="listbox" aria-expanded="false">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.686-7-11a7 7 0 1 1 14 0c0 5.314-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="cityLabel">Warsaw</span>
+          <svg class="ico ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="city-list" id="cityList" role="listbox" aria-label="Choose your city">
+          <li role="option" data-city="Warsaw">Warsaw</li>
+          <li role="option" data-city="Kraków">Kraków</li>
+          <li role="option" data-city="Gdańsk">Gdańsk</li>
+        </ul>
+      </div>
+
+      <div class="header-delivery">
+        <span class="dot-live" aria-hidden="true"></span>
+        Delivered in 45 minutes
+      </div>
+
+      <a href="tel:+48225001020" class="header-phone">+48 22 500 10 20</a>
+
+      <button class="cart-btn" id="cartOpenBtn" aria-label="Open cart">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2.5 3h2.2l2.4 11.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 7H6"/></svg>
+        <span class="cart-btn-label">Cart</span>
+        <span class="cart-count" id="cartCount">0</span>
+        <span class="cart-total" id="cartTotal">€0.00</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO / PROMO ===== -->
+  <section class="hero" aria-label="Promotions">
+    <div class="hero-track" id="heroTrack">
+
+      <article class="promo promo-a" data-slide>
+        <div class="promo-body">
+          <span class="promo-badge">−30%</span>
+          <h1>Set of the month<br><span class="accent">30% off</span></h1>
+          <p>24 pieces of bold flavor: Philadelphia, Dragon, salmon tempura and three more hits. Enough for two — with leftovers for the morning.</p>
+          <div class="promo-actions">
+            <a href="#menu" class="btn btn-primary">View menu</a>
+            <span class="promo-price"><s>€21.90</s> €15.33</span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <img src="img/photo-1579871494447-9811cf80d66c.webp" alt="Roll set with wasabi" loading="eager" onerror="this.onerror=null;this.src='img/set.jpg'">
+        </div>
+      </article>
+
+      <article class="promo promo-b" data-slide>
+        <div class="promo-body">
+          <span class="promo-badge promo-badge-yellow">Gift</span>
+          <h1>Free roll<br><span class="accent">with your first order</span></h1>
+          <p>Order any set and the second roll, Philadelphia Classic, is free. Just enter promo code SELL15 in your cart to get a discount too.</p>
+          <div class="promo-actions">
+            <a href="#menu" class="btn btn-primary">Order now</a>
+            <span class="promo-code">Promo code <b>SELL15</b></span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <img src="img/photo-1617196034796-73dfa7b1fd56.webp" alt="Philadelphia rolls" loading="eager" onerror="this.onerror=null;this.src='img/baked.jpg'">
+        </div>
+      </article>
+
+      <article class="promo promo-c" data-slide>
+        <div class="promo-body">
+          <span class="promo-badge promo-badge-yellow">Bestseller</span>
+          <h1>Baked rolls<br><span class="accent">from €2.99</span></h1>
+          <p>A cheesy crust, spicy sauce and salmon that's always on point. Baked to order and delivered hot — the way it should be.</p>
+          <div class="promo-actions">
+            <a href="#menu" class="btn btn-primary">I want this</a>
+            <span class="promo-price">from €2.99</span>
+          </div>
+        </div>
+        <div class="promo-art" aria-hidden="true">
+          <img src="img/photo-1611143669185-af224c5e3252.webp" alt="Baked rolls" loading="eager" onerror="this.onerror=null;this.src='img/cold.jpg'">
+        </div>
+      </article>
+
+    </div>
+
+    <div class="hero-dots" id="heroDots" role="tablist" aria-label="Promo slides"></div>
+  </section>
+
+  <!-- ===== CATEGORIES (STICKY) ===== -->
+  <nav class="cats" id="cats" aria-label="Menu categories">
+    <div class="cats-inner" id="catsInner">
+      <button class="cat-tab is-active" data-cat="all">All</button>
+      <button class="cat-tab" data-cat="sets">Sets</button>
+      <button class="cat-tab" data-cat="baked">Baked rolls</button>
+      <button class="cat-tab" data-cat="cold">Cold rolls</button>
+      <button class="cat-tab" data-cat="tempura">Tempura</button>
+      <button class="cat-tab" data-cat="snacks">Snacks &amp; drinks</button>
+    </div>
+  </nav>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu" id="menu">
+    <div class="menu-head">
+      <h2>Menu <span class="accent">Sell</span></h2>
+      <div class="search-wrap">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="searchInput" placeholder="Search the menu" value="" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" role="searchbox" name="sushi_sell_search_nofill" aria-label="Search by name or ingredients">
+        <button class="search-clear" id="searchClear" aria-label="Clear search" hidden>&times;</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+    <p class="grid-empty" id="gridEmpty" hidden>
+      <span class="grid-empty-emoji">🍣</span>
+      Nothing matches your search. Try another dish or category.
+    </p>
+  </section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <a href="#top" class="logo logo-footer">
+        <span class="logo-mark">S</span>
+        <span class="logo-text">Sushi <em>Sell</em></span>
+      </a>
+      <p class="footer-tag">Bold flavor, honest prices. Made to order, delivered in 45 minutes — or your next order is on us.</p>
+      <div class="socials" aria-label="Social media">
+        <a href="https://t.me/sushisell" class="social" aria-label="Telegram" target="_blank" rel="noopener">TG</a>
+        <a href="https://www.instagram.com/sushisell/" class="social" aria-label="Instagram" target="_blank" rel="noopener">IG</a>
+        <a href="https://www.youtube.com/@sushisell" class="social" aria-label="YouTube" target="_blank" rel="noopener">YT</a>
+        <a href="https://wa.me/48500100200" class="social" aria-label="WhatsApp" target="_blank" rel="noopener">WA</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-h">Menu</h3>
+      <a href="#menu" data-goto="all">All</a>
+      <a href="#menu" data-goto="sets">Sets</a>
+      <a href="#menu" data-goto="baked">Baked rolls</a>
+      <a href="#menu" data-goto="cold">Cold rolls</a>
+      <a href="#menu" data-goto="tempura">Tempura</a>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-h">Delivery</h3>
+      <p>Warsaw — 45 minutes</p>
+      <p>Kraków — 50 minutes</p>
+      <p>Gdańsk — 55 minutes</p>
+      <p>Free from €15.00</p>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-h">Contacts</h3>
+      <a href="tel:+48225001020" class="footer-phone">+48 22 500 10 20</a>
+      <p>Open 24/7, every day</p>
+      <a href="mailto:hello@sushisell.pl">hello@sushisell.pl</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Sushi Sell sp. z o.o. · KRS 0000123456</p>
+    <p class="footer-legal">The information on this website does not constitute a public offer. Prices are in euros, including VAT. <a href="#">Privacy Policy</a></p>
+  </div>
+</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="overlay" id="overlay" hidden></div>
+
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>Cart <span class="drawer-count" id="drawerCount">0</span></h2>
+    <button class="icon-btn" id="cartCloseBtn" aria-label="Close cart">&times;</button>
+  </div>
+
+  <div class="drawer-body" id="drawerBody">
+
+    <div class="cart-empty" id="cartEmpty">
+      <span class="cart-empty-emoji">🍣</span>
+      <p>Nothing here yet. It would taste better with something in it.</p>
+      <button class="btn btn-primary" id="cartEmptyBtn">Choose rolls</button>
+    </div>
+
+    <div id="cartFilled" hidden>
+      <div class="freebar" id="freebar">
+        <div class="freebar-text" id="freebarText">You're <b>€15.00</b> away from free delivery</div>
+        <div class="freebar-track"><div class="freebar-fill" id="freebarFill"></div></div>
+      </div>
+
+      <ul class="cart-list" id="cartList"></ul>
+
+      <div class="upsell">
+        <h3 class="upsell-title">Add to your order</h3>
+        <div class="upsell-grid" id="upsellGrid"></div>
+      </div>
+
+      <form class="checkout" id="checkoutForm" novalidate>
+        <h3 class="checkout-title">Checkout</h3>
+
+        <div class="field">
+          <label for="fName">Name</label>
+          <input id="fName" name="name" type="text" placeholder="What should we call you" autocomplete="name" required>
+          <span class="field-error" id="errName"></span>
+        </div>
+
+        <div class="field">
+          <label for="fPhone">Phone</label>
+          <input id="fPhone" name="phone" type="tel" placeholder="+48 ___ ___ ___" inputmode="tel" autocomplete="tel" required>
+          <span class="field-error" id="errPhone"></span>
+        </div>
+
+        <div class="field">
+          <label for="fAddress">Address</label>
+          <input id="fAddress" name="address" type="text" placeholder="Street, building, apartment" autocomplete="street-address">
+          <span class="field-error" id="errAddress"></span>
+        </div>
+
+        <label class="checkbox">
+          <input type="checkbox" id="fPickup">
+          <span>Pick up instead of delivery</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Payment</span>
+          <div class="pay-options" role="radiogroup" aria-label="Payment method">
+            <label class="pay-option">
+              <input type="radio" name="pay" value="card" checked>
+              <span class="pay-card">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></svg>
+                Card to courier
+              </span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="pay" value="sbp">
+              <span class="pay-card">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h11l4 4-4 4H8"/><path d="M4 6v12"/></svg>
+                SBP transfer
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code" autocomplete="off" aria-label="Promo code">
+          <button type="button" class="btn btn-outline" id="promoApply">Apply</button>
+        </div>
+        <p class="promo-msg" id="promoMsg" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="drawer-foot" id="drawerFoot" hidden>
+    <div class="sum-row"><span>Items</span><span id="sumItems">€0.00</span></div>
+    <div class="sum-row"><span>Delivery</span><span id="sumDelivery">€0.00</span></div>
+    <div class="sum-row sum-discount" id="discountRow" hidden><span>Promo discount</span><span id="sumDiscount">€0.00</span></div>
+    <div class="sum-row sum-total"><span>Total</span><span id="sumTotal">€0.00</span></div>
+    <button class="btn btn-primary btn-block" id="orderBtn" type="submit" form="checkoutForm">Place order</button>
+  </div>
+</aside>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div class="modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5 5L20 6.5"/></svg>
+    </div>
+    <h2 id="successTitle">Order placed!</h2>
+    <p class="modal-order">Order number <b id="orderNumber">#0000</b></p>
+    <p class="modal-text" id="successText">We're already cooking. Your courier will arrive in about 45 minutes.</p>
+    <button class="btn btn-primary btn-block" id="successOk">Great</button>
+  </div>
+</div>
+
+<!-- ===== MOBILE BOTTOM BAR ===== -->
+<div class="mobilebar" id="mobileBar">
+  <button class="mobilebar-cart" id="mobileBarCart">
+    <span class="mobilebar-label">Cart</span>
+    <span class="mobilebar-count" id="mobileBarCount">0</span>
+    <span class="mobilebar-total" id="mobileBarTotal">€0.00</span>
+  </button>
+  <a href="tel:+48225001020" class="mobilebar-call">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.9v2.6a1.5 1.5 0 0 1-1.6 1.5 18.4 18.4 0 0 1-8-2.9 18.1 18.1 0 0 1-5.6-5.6 18.4 18.4 0 0 1-2.9-8A1.5 1.5 0 0 1 4.4 3h2.6a1.5 1.5 0 0 1 1.5 1.3c.1.8.3 1.6.6 2.3a1.5 1.5 0 0 1-.4 1.6L7.5 9.4a15 15 0 0 0 5.6 5.6l1.2-1.2a1.5 1.5 0 0 1 1.6-.4c.7.3 1.5.5 2.3.6a1.5 1.5 0 0 1 1.3 1.5Z"/></svg>
+    <span>Call</span>
+  </a>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
