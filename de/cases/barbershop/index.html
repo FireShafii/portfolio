@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>STAY SHARP – Barbershop in Berlin</title>
+<meta name="description" content="STAY SHARP – ein klassischer Barbershop in Berlin: Haarschnitte, Bartpflege und Rasuren mit dem Rasiermesser. Buchen Sie online in 30 Sekunden.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #0f0c0a;
+    --bg-2: #16110d;
+    --panel: #1c1611;
+    --line: #2e2620;
+    --line-2: #3d3229;
+    --text: #f6efe6;
+    --muted: #b3a395;
+    --accent: #d99a3d;
+    --accent-2: #f0c078;
+    --accent-ink: #1d1205;
+    --danger: #e0603e;
+    --radius: 16px;
+    --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    --display: "Georgia", "Palatino Linotype", "Book Antiqua", serif;
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background:
+      radial-gradient(900px 460px at 85% 0%, rgba(217, 154, 61, .13), transparent 62%),
+      radial-gradient(700px 420px at 0% 30%, rgba(224, 96, 62, .07), transparent 60%),
+      var(--bg);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+  section { scroll-margin-top: 86px; }
+  .display { font-family: var(--display); letter-spacing: -.01em; }
+
+  /* header */
+  header.site { position: sticky; top: 0; z-index: 30; background: rgba(15, 12, 10, .82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .brand-mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--accent); color: var(--accent-2); font-family: var(--display); font-size: 20px; font-style: italic; }
+  .brand strong { display: block; font-size: 17px; letter-spacing: .22em; font-weight: 800; }
+  .brand small { display: block; font-size: 10px; letter-spacing: .34em; color: var(--muted); }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; color: var(--muted); }
+  .nav ul a { text-decoration: none; transition: color .2s; }
+  .nav ul a:hover { color: var(--accent-2); }
+  .nav-side { display: flex; align-items: center; gap: 16px; }
+  .phone { font-family: var(--mono); font-size: 14px; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 14px; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: inherit; transition: transform .15s, box-shadow .2s, border-color .2s, background .2s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-gold { background: linear-gradient(135deg, var(--accent), #c9822c); color: var(--accent-ink); box-shadow: 0 10px 26px rgba(217, 154, 61, .25); }
+  .btn-line { border-color: var(--line-2); color: var(--text); background: transparent; }
+  .btn-line:hover { border-color: var(--accent); color: var(--accent-2); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 84px; }
+  .hero-bg { position: absolute; inset: 0; background-image: url("img/photo-1503951914875-452162b0f3f1.webp"); background-size: cover; background-position: center 42%; opacity: .32; filter: saturate(.9); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15,12,10,.97) 14%, rgba(15,12,10,.74) 55%, rgba(15,12,10,.42)); }
+  .hero-inner { position: relative; z-index: 2; display: grid; gap: 30px; }
+  .tagline { display: inline-flex; align-items: center; gap: 10px; align-self: start; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-2); font-weight: 700; }
+  .tagline::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+  h1 { font-size: clamp(40px, 6.4vw, 78px); line-height: .98; font-weight: 700; max-width: 780px; }
+  h1 em { font-style: italic; color: var(--accent-2); }
+  .hero p { max-width: 520px; color: #d3c6b8; font-size: 17px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero-note { display: flex; flex-wrap: wrap; gap: 10px 26px; padding-top: 22px; border-top: 1px solid var(--line); max-width: 680px; color: var(--muted); font-size: 13.5px; }
+  .hero-note b { color: var(--text); }
+
+  /* marquee */
+  .marquee { border-block: 1px solid var(--line); background: var(--bg-2); overflow: hidden; }
+  .marquee-track { display: flex; gap: 46px; padding: 16px 0; width: max-content; animation: marquee 26s linear infinite; font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+  .marquee-track span { display: inline-flex; align-items: center; gap: 46px; white-space: nowrap; }
+  .marquee-track b { color: var(--accent); font-weight: 400; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* sections */
+  .section { padding: 86px 0; }
+  .head { display: flex; align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 34px; }
+  .kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  h2 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; margin-top: 8px; }
+  .head p { color: var(--muted); max-width: 460px; }
+
+  /* price list */
+  .price-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 34px; }
+  .price-item { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s, transform .2s; }
+  .price-item:hover { border-color: rgba(217, 154, 61, .45); transform: translateY(-2px); }
+  .price-item h3 { font-size: 18px; font-family: var(--display); }
+  .price-item .num { font-family: var(--mono); font-size: 17px; color: var(--accent-2); white-space: nowrap; }
+  .price-item p { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; }
+  .price-item .dur { grid-column: 1 / -1; font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+  /* masters */
+  .masters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .master { position: relative; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); }
+  .master img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s; }
+  .master:hover img { transform: scale(1.05); }
+  .master-body { padding: 20px 22px 22px; }
+  .master-body h3 { font-family: var(--display); font-size: 22px; }
+  .master-body span { display: block; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+  .master-body p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+
+  /* why us */
+  .why { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .why-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .why-card .n { font-family: var(--mono); color: var(--accent); font-size: 12px; letter-spacing: .1em; }
+  .why-card h3 { font-size: 17px; margin: 10px 0 6px; }
+  .why-card p { color: var(--muted); font-size: 13.5px; }
+
+  /* booking */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px; padding: 42px; border-radius: 22px; border: 1px solid var(--line-2); background: radial-gradient(620px 300px at 90% 0%, rgba(217,154,61,.15), transparent 60%), linear-gradient(160deg, #1a140f, #100c09); }
+  .booking h2 { margin-bottom: 12px; }
+  .booking > div > p { color: var(--muted); }
+  .contacts { display: grid; gap: 14px; margin-top: 24px; }
+  .c-row { display: flex; gap: 12px; align-items: flex-start; }
+  .c-row svg { width: 20px; height: 20px; color: var(--accent); flex: none; margin-top: 3px; }
+  .c-row b { display: block; font-size: 14px; }
+  .c-row span { font-size: 13px; color: var(--muted); }
+  form { display: grid; gap: 14px; }
+  .f { display: grid; gap: 6px; }
+  .f label { font-size: 13px; color: var(--muted); }
+  .f input, .f select, .f textarea { width: 100%; padding: 13px 15px; border-radius: 10px; border: 1px solid var(--line-2); background: #120e0a; color: var(--text); font: inherit; font-size: 14.5px; transition: border-color .2s, box-shadow .2s; }
+  .f textarea { min-height: 80px; resize: vertical; }
+  .f input:focus, .f select:focus, .f textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(217,154,61,.14); }
+  .f .err { color: var(--danger); font-size: 12.5px; min-height: 15px; }
+  form .btn { width: 100%; padding: 15px; }
+  .ok { display: none; padding: 15px 17px; border-radius: 10px; border: 1px solid rgba(217,154,61,.45); background: rgba(217,154,61,.1); color: var(--accent-2); font-size: 14px; }
+  .ok.show { display: block; }
+
+  /* reviews */
+  .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .rev { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .rev .stars { color: var(--accent); letter-spacing: 3px; }
+  .rev p { color: #d8cdc0; font-size: 14.5px; margin: 12px 0 18px; }
+  .who { display: flex; align-items: center; gap: 12px; }
+  .ava { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+  .who b { font-size: 14px; display: block; }
+  .who span { font-size: 12.5px; color: var(--muted); }
+
+  footer.site { border-top: 1px solid var(--line); padding: 44px 0; }
+  .foot { display: flex; flex-wrap: wrap; gap: 22px; justify-content: space-between; color: var(--muted); font-size: 13.5px; }
+
+  @media (max-width: 1000px) {
+    .nav ul { display: none; }
+    .masters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .why { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .booking { grid-template-columns: 1fr; padding: 30px; }
+    .price-list { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .masters, .reviews, .why { grid-template-columns: 1fr; }
+    .phone { display: none; }
+    .hero { padding: 64px 0 56px; }
+    .nav-side .btn { padding: 11px 15px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="STAY SHARP – Barbershop">
+      <span class="brand-mark">S</span>
+      <span><strong>STAY SHARP</strong><small>Barbershop · seit 2018</small></span>
+    </a>
+    <nav aria-label="Navigation">
+      <ul>
+        <li><a href="#prices">Preise</a></li>
+        <li><a href="#masters">Friseure</a></li>
+        <li><a href="#reviews">Rezensionen</a></li>
+        <li><a href="#booking">Kontakt</a></li>
+      </ul>
+    </nav>
+    <div class="nav-side">
+      <a class="phone" href="tel:+493012345678">+49 30 12345678</a>
+      <a class="btn btn-gold" href="#booking">Jetzt buchen</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <span class="tagline">Klassischer Barbershop · Berlin</span>
+      <h1 class="display">Ein Haarschnitt ist ein<br><em>Ritual</em>, kein Service</h1>
+      <p>Ein heißes Handtuch, ein Rasiermesser und ein Friseur, der sich an Ihren letzten Haarschnitt erinnert. Keine Warteschlangen, kein Stress.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#booking">Buchen Sie online</a>
+        <a class="btn btn-line" href="#prices">Preise</a>
+      </div>
+      <div class="hero-note">
+        <span><b>4,9</b> auf Google Maps</span>
+        <span><b>3</b> Friseurmeister</span>
+        <span><b>7</b> Jahre in Berlin-Mitte</span>
+        <span><b>0</b> Minuten warten</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Haarschnitt <b>✦</b> Bart <b>✦</b> Rasur mit dem Rasiermesser <b>✦</b> Graumischung <b>✦</b> Kinderhaarschnitt <b>✦</b></span>
+      <span>Haarschnitt <b>✦</b> Bart <b>✦</b> Rasur mit dem Rasiermesser <b>✦</b> Graumischung <b>✦</b> Kinderhaarschnitt <b>✦</b></span>
+    </div>
+  </div>
+
+  <section class="section" id="prices">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">01 — Preise</span><h2 class="display">Servicemenü</h2></div>
+        <p>Festpreise – keine versteckten Extras. 15 % Rabatt auf Ihren ersten Besuch.</p>
+      </div>
+      <div class="price-list">
+        <article class="price-item"><h3>Herrenhaarschnitt</h3><span class="num">22 €</span><p>Beratung, Haar- und Scherenschnitt, Styling. Wasser und Kaffee auf uns.</p><span class="dur">45 Minuten</span></article>
+        <article class="price-item"><h3>Haarschnitt + Bart</h3><span class="num">34 €</span><p>Der komplette Look: Haarschnitt, Bartformung, heißes Handtuch und Öl.</p><span class="dur">70 Minuten</span></article>
+        <article class="price-item"><h3>Königliche Rasur</h3><span class="num">28 €</span><p>Dampf, Gesichtsmassage, Rasiermesser, Balsam zum Abschluss. Du wirst als ein anderer Mann rausgehen.</p><span class="dur">50 Minuten</span></article>
+        <article class="price-item"><h3>Graumischung</h3><span class="num">19 €</span><p>Tonisierung ohne harte Linien – sieht natürlich aus und hält bis zu 4 Wochen.</p><span class="dur">40 Minuten</span></article>
+        <article class="price-item"><h3>Kinderhaarschnitt (unter 12)</h3><span class="num">15 €</span><p>Cartoons auf dem Bildschirm, ein ruhiger Friseur und Styling. Erster Haarschnitt – kostenloses Foto inklusive.</p><span class="dur">30 Minuten</span></article>
+        <article class="price-item"><h3>Bartpflege</h3><span class="num">14 €</span><p>Form, Trimmer, Rasierer, Öl. Schnell, wenn die Zeit knapp ist.</p><span class="dur">25 Minuten</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="masters" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">02 – Mannschaft</span><h2 class="display">Unsere Friseure</h2></div>
+        <p>Jeder Friseur im Studio ist schulisch ausgebildet und verfügt über mehr als 4 Jahre Erfahrung.</p>
+      </div>
+      <div class="masters">
+        <article class="master">
+          <img src="img/photo-1585747860715-2ba37e788b70.webp" alt="Friseur bei der Arbeit">
+          <div class="master-body"><span>Bart und Rasiermesser</span><h3>Artjom</h3><p>Bärte, Rasuren, klassische Formen. Schwierige Bärte sind seine Spezialität.</p></div>
+        </article>
+        <article class="master">
+          <img src="img/photo-1622286342621-4bd786c2447c.webp" alt="Friseur schneidet einem Kunden die Haare">
+          <div class="master-body"><span>verblassen und zuschneiden</span><h3>Iwan</h3><p>Fades, Crops, strukturiertes Styling. Präzise und schnell.</p></div>
+        </article>
+        <article class="master">
+          <img src="img/photo-1605497788044-5a32c7078486.webp" alt="Friseur mit Rasiermesser">
+          <div class="master-body"><span>Klassiker</span><h3>Dmitri</h3><p>Klassisch: Seitenscheitel, Pompadour, messerscharfe Linien. Ein Haarschnitt, der zu Ihrem Stil passt.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">03 — warum wir</span><h2 class="display">So funktioniert ein Besuch</h2></div>
+        <p>Einfach, unkompliziert – und immer innerhalb von 60 Minuten fertig.</p>
+      </div>
+      <div class="why">
+        <div class="why-card"><span class="n">01</span><h3>Buchen Sie ohne Anruf</h3><p>In 30 Sekunden online, eine Stunde vorher eine Erinnerung – und niemand ruft an und fragt: „Kommst du auf jeden Fall?“</p></div>
+        <div class="why-card"><span class="n">02</span><h3>Ihr Schnitt, aktenkundig</h3><p>Ihr Friseur zeichnet Länge, Form und Styling auf, damit er sie beim nächsten Mal exakt nachbilden kann.</p></div>
+        <div class="why-card"><span class="n">03</span><h3>Jedes Mal saubere Werkzeuge</h3><p>Werkzeuge werden nach jedem Kunden desinfiziert – nicht nur versprochen, sondern deutlich sichtbar.</p></div>
+        <div class="why-card"><span class="n">04</span><h3>Eine ganz eigene Atmosphäre</h3><p>Schallplatten, Kaffee und keine Eile. Kommen Sie 10 Minuten früher an und atmen Sie durch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="reviews" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="kicker">04 – Rezensionen</span><h2 class="display">Was Kunden sagen</h2></div>
+        <p>412 Bewertungen · 4,9 von 5 auf Google Maps</p>
+      </div>
+      <div class="reviews">
+        <article class="rev"><div class="stars" aria-label="5 von 5">★★★★★</div><p>„Der Schnitt hält sogar bei meinen Haaren, die normalerweise ein Eigenleben haben. Ivan hat mir erklärt, womit ich es wäscht und wie ich es stylen soll – ich habe aufgehört, Gel zu verwenden.“</p><div class="who"><span class="ava">Abgeordneter</span><div><b>Michail P.</b><span>Kunde seit 3 ​​Jahren</span></div></div></article>
+        <article class="rev"><div class="stars" aria-label="5 von 5">★★★★★</div><p>„Ich kam zum Rasieren vorbei und fühlte mich, als hätte ich eine Stunde in einem Spa verbracht. Dampf, ein heißes Handtuch, keine einzige Kerbe. Ich komme erst jetzt hierher.“</p><div class="who"><span class="ava">AG</span><div><b>Alexander G.</b><span>Königliche Rasur</span></div></div></article>
+        <article class="rev"><div class="stars" aria-label="5 von 5">★★★★★</div><p>„Mein Sohn ist 7 Jahre alt und dies war sein erster Barbershop. Er saß die ganze Zeit still, während der Friseur ihn ständig über Roboter redete. Ein sauberer Schnitt, keine Tränen.“</p><div class="who"><span class="ava">ES</span><div><b>Elena S.</b><span>Kinderhaarschnitt</span></div></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="padding-top:0">
+    <div class="wrap">
+      <div class="booking">
+        <div>
+          <span class="kicker">05 – Buchung</span>
+          <h2 class="display">Ihr Stuhl wartet</h2>
+          <p>Fordern Sie einen Termin an und wir bestätigen ihn innerhalb von 10 Minuten. 15 % Rabatt auf Ihren ersten Besuch.</p>
+          <div class="contacts">
+            <div class="c-row"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.7-7-11a7 7 0 1 1 14 0c0 5.3-7 11-7 11Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg><div><b>Musterstraße 14, Berlin</b><span>3 Minuten von der U-Bahn entfernt</span></div></div>
+            <div class="c-row"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3.5 2"></path></svg><div><b>Täglich 10:00–22:00 Uhr</b><span>Letzte Buchung eine Stunde vor Schließung</span></div></div>
+            <div class="c-row"><svg viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"></path></svg><div><b>+49 30 12345678</b><span>Telegram: @staysharp_berlin</span></div></div>
+          </div>
+        </div>
+        <div>
+          <form id="bookForm" novalidate>
+            <div class="f"><label for="bname">Name</label><input id="bname" name="name" type="text" placeholder="Wie sollen wir dich nennen?" autocomplete="name"><span class="err" data-err="name"></span></div>
+            <div class="f"><label for="bphone">Telefon</label><input id="bphone" name="phone" type="tel" placeholder="+49 151 23456789" autocomplete="tel"><span class="err" data-err="phone"></span></div>
+            <div class="f"><label for="bservice">Service</label>
+              <select id="bservice" name="service"><option>Herrenhaarschnitt</option><option>Haarschnitt + Bart</option><option>Königliche Rasur</option><option>Graumischung</option><option>Kinderhaarschnitt</option></select>
+              <span class="err" data-err="service"></span></div>
+            <div class="f"><label for="bdate">Bevorzugter Tag</label><input id="bdate" name="date" type="date"><span class="err" data-err="date"></span></div>
+            <button class="btn btn-gold" type="submit">Jetzt buchen</button>
+            <div class="ok" id="bookOk" role="status">Termin gebucht! Wir bestätigen Ihren Termin innerhalb von 10 Minuten per SMS oder WhatsApp.</div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <span>© 2026 STAY SHARP · Musterstraße 14, Berlin</span>
+    <span>Täglich 10:00–22:00 · +49 30 12345678</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    const form = document.getElementById('bookForm');
+    if (!form) return;
+    const ok = document.getElementById('bookOk');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+      const name = form.name.value.trim();
+      const phone = form.phone.value.replace(/\D/g, '');
+      const setErr = (k, msg) => { form.querySelector('[data-err="' + k + '"]').textContent = msg || ''; };
+      if (name.length < 2) { setErr('name', 'Bitte geben Sie Ihren Namen ein'); valid = false; } else setErr('name', '');
+      if (phone.length < 9) { setErr('phone', 'Bitte geben Sie Ihre Telefonnummer ein'); valid = false; } else setErr('phone', '');
+      if (!valid) return;
+      ok.classList.add('show');
+      const btn = form.querySelector('button[type="submit"]');
+      btn.textContent = 'Termin gebucht ✓';
+      btn.disabled = true;
+    });
+  })();
+</script>
+</body>
+</html>
