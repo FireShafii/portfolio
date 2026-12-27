@@ -14,7 +14,7 @@
   const PROMO_CODES = {
     SELL15: { discount: 0.15, label: "15%" },
     SELL10: { discount: 0.10, label: "10%" },
-    ROLLFREE: { discount: 0.0, label: "freies Rollen" }
+    ROLLFREE: { discount: 0.0, label: "Gratisrolle" }
   };
 
   const CURRENCY = (n) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(n);
@@ -22,62 +22,62 @@
 
   /* ---------- Catalog ---------- */
   const PRODUCTS = [
-    { id: 1, cat: "sets", name: "Fettes Verkaufsset", weight: 1100, price: 21.90,
+    { id: 1, cat: "sets", name: "Großes Verkaufsset", weight: 1100, price: 44.90,
       badges: ["hit"], desc: "24 Stück: Philadelphia, Dragon, Lachs-Tempura, California, Baked Roll und Maki.",
       img: "img/photo-1579871494447-9811cf80d66c.webp" },
-    { id: 2, cat: "sets", name: "Philadelphia-Party-Set", weight: 960, price: 18.90,
+    { id: 2, cat: "sets", name: "Philadelphia-Party-Set", weight: 960, price: 34.90,
       badges: ["hit"], desc: "20 Stück der Klassiker: vier Sorten Philadelphia mit Lachs, Aal und Frischkäse.",
       img: "img/photo-1617196034796-73dfa7b1fd56.webp" },
-    { id: 3, cat: "sets", name: "Mini-Bro-Set", weight: 520, price: 9.90,
-      badges: ["new"], desc: "8 Stück – nur für dich, damit du es nicht teilen musst. Philadelphia und Kalifornien.",
+    { id: 3, cat: "sets", name: "Mini-Set für eine Person", weight: 520, price: 19.90,
+      badges: ["new"], desc: "8 Stück – nur für Sie, damit Sie nicht teilen müssen. Philadelphia und Kalifornien.",
       img: "img/photo-1583623025817-d180a2221d0a.webp" },
-    { id: 4, cat: "baked", name: "Gebackenes „Käsefeuer“", weight: 290, price: 3.99,
+    { id: 4, cat: "baked", name: "Gebackenes „Käsefeuer“", weight: 290, price: 11.90,
       badges: ["spicy"], desc: "Lachs, scharfe Soße, Käsekruste und Röstzwiebeln. Scharf und würzig.",
       img: "img/photo-1611143669185-af224c5e3252.webp" },
-    { id: 5, cat: "baked", name: "Gebackener „Unagi Crunch“", weight: 300, price: 4.29,
+    { id: 5, cat: "baked", name: "Gebackener „Unagi Crunch“", weight: 300, price: 13.90,
       badges: ["hit"], desc: "Aal, Unagi-Sauce, Käse und knuspriges Tempura. Eine süß-herzhafte Kombination.",
       img: "img/photo-1625938144755-652e08e359b7.webp" },
-    { id: 6, cat: "baked", name: "Gebackenes „Teriyaki-Huhn“", weight: 280, price: 3.49,
+    { id: 6, cat: "baked", name: "Gebackenes „Teriyaki-Huhn“", weight: 280, price: 12.90,
       badges: [], desc: "Teriyaki-Hähnchen, Mozzarella, scharfe Sauce und Sesam.",
       img: "img/photo-1607301406259-dfb186e15de8.webp" },
-    { id: 7, cat: "cold", name: "Philadelphia-Klassiker", weight: 250, price: 4.39,
+    { id: 7, cat: "cold", name: "Philadelphia-Klassiker", weight: 250, price: 11.90,
       badges: ["hit"], desc: "Lachs, Frischkäse, Gurke. Der Goldstandard, mit dem alles begann.",
       img: "img/photo-1617196035154-1e7e6e28b0db.webp" },
-    { id: 8, cat: "cold", name: "Kalifornien mit Krabben", weight: 260, price: 4.19,
+    { id: 8, cat: "cold", name: "Kalifornien mit Krabben", weight: 260, price: 12.90,
       badges: [], desc: "Krabben, Avocado, Gurke, Tobiko-Rogen. Außen mit Reis gerollt.",
       img: "img/photo-1553621042-f6e147245754.webp" },
-    { id: 9, cat: "cold", name: "Drache mit Aal", weight: 280, price: 4.69,
+    { id: 9, cat: "cold", name: "Drache mit Aal", weight: 280, price: 14.90,
       badges: ["new"], desc: "Aal, Avocado, Gurke, Unagi-Sauce. Ein glänzendes Finish mit Sesamkörnern.",
       img: "img/photo-1615361200141-f45040f367be.webp" },
-    { id: 10, cat: "tempura", name: "Lachs-Tempura", weight: 270, price: 4.49,
+    { id: 10, cat: "tempura", name: "Lachs-Tempura", weight: 270, price: 13.90,
       badges: ["spicy"], desc: "Lachs in knusprigem Tempura, würziger Sauce, Frühlingszwiebeln und Sesam.",
       img: "img/photo-1579584425555-c3ce17fd4351.webp" },
-    { id: 11, cat: "tempura", name: "Tempura „XL Garnelen“", weight: 290, price: 4.79,
+    { id: 11, cat: "tempura", name: "Tempura „XL Garnelen“", weight: 290, price: 15.90,
       badges: ["hit"], desc: "Ganze Tigergarnelen in Tempura, Käse, Avocado und scharfer Sauce.",
       img: "img/photo-1611143669185-af224c5e3252.webp" },
-    { id: 12, cat: "tempura", name: "Hähnchen-Tempura", weight: 260, price: 3.79,
+    { id: 12, cat: "tempura", name: "Hähnchen-Tempura", weight: 260, price: 12.90,
       badges: [], desc: "Teriyaki-Hähnchen, Käse, Avocado, scharfe Sauce. Herzhaft und gutbürgerlich.",
       img: "img/photo-1607301406259-dfb186e15de8.webp" },
-    { id: 13, cat: "snacks", name: "Kartoffeln nach asiatischer Art", weight: 200, price: 1.99,
+    { id: 13, cat: "snacks", name: "Kartoffeln nach asiatischer Art", weight: 200, price: 5.90,
       badges: ["new"], desc: "Knusprige Kartoffeln mit scharfer Sauce und Sesamkörnern.",
       img: "img/photo-1573080496219-bb080dd4f877.webp" },
-    { id: 14, cat: "snacks", name: "Teriyaki-Huhn", weight: 250, price: 3.49,
+    { id: 14, cat: "snacks", name: "Teriyaki-Huhn", weight: 250, price: 8.90,
       badges: [], desc: "Hähnchenschenkel in Teriyaki-Sauce, Sesam und Frühlingszwiebeln.",
       img: "img/photo-1607301406259-dfb186e15de8.webp" },
-    { id: 15, cat: "snacks", name: "Miso-Suppe", weight: 300, price: 1.89,
+    { id: 15, cat: "snacks", name: "Miso-Suppe", weight: 300, price: 4.90,
       badges: [], desc: "Klassische Miso-Suppe mit Tofu, Seetang und Frühlingszwiebeln.",
       img: "img/photo-1547592166-23ac45744acd.webp" },
-    { id: 16, cat: "snacks", name: "Sojasauce mit Wasabi", weight: 60, price: 0.39,
+    { id: 16, cat: "snacks", name: "Sojasauce mit Wasabi", weight: 60, price: 0.50,
       badges: [], desc: "Die klassische Kombination für jede Rolle.",
       img: "img/photo-1617196034796-73dfa7b1fd56.webp" }
   ];
 
   /* ---------- Upsell ---------- */
   const UPSELL = [
-    { id: "u1", name: "Sojasauce", price: 0.39 },
-    { id: "u2", name: "Ginger", price: 0.39 },
-    { id: "u3", name: "Wasabi", price: 0.39 },
-    { id: "u4", name: "Chopsticks", price: 0 }
+    { id: "u1", name: "Sojasauce", price: 0.50 },
+    { id: "u2", name: "Ingwer", price: 0.50 },
+    { id: "u3", name: "Wasabi", price: 0.50 },
+    { id: "u4", name: "Essstäbchen", price: 0 }
   ];
 
   /* ---------- State ---------- */
@@ -175,7 +175,7 @@
   function loadCity() {
     try {
       const c = localStorage.getItem(CITY_KEY);
-      const allowed = ["Hamburg", "Berlin", "München"];
+      const allowed = ["Hamburg", "Berlin", "München", "Köln"];
       if (c && allowed.includes(c)) return c;
     } catch (e) { /* ignore */ }
     return "Hamburg";
@@ -227,8 +227,8 @@
 
   const BADGE_MAP = {
     hit: { label: "Bestseller", cls: "badge-hit" },
-    spicy: { label: "Spicy", cls: "badge-spicy" },
-    new: { label: "New", cls: "badge-new" }
+    spicy: { label: "Scharf", cls: "badge-spicy" },
+    new: { label: "Neu", cls: "badge-new" }
   };
   const CAT_SET_MAP = { sets: "Set" };
 
@@ -364,7 +364,7 @@
 
     /* totals */
     dom.sumItems.textContent = CURRENCY(t.items);
-    dom.sumDelivery.textContent = t.delivery === 0 ? "Free" : CURRENCY(t.delivery);
+    dom.sumDelivery.textContent = t.delivery === 0 ? "Kostenlos" : CURRENCY(t.delivery);
     dom.discountRow.hidden = t.discount === 0;
     dom.sumDiscount.textContent = "−" + CURRENCY(t.discount);
     dom.sumTotal.textContent = CURRENCY(t.total);
@@ -382,7 +382,7 @@
       (u) => `<div class="upsell-item">
         <div class="upsell-info">
           <span class="upsell-name">${escapeHtml(u.name)}</span>
-          <span class="upsell-price">${u.price === 0 ? "free" : CURRENCY(u.price)}</span>
+          <span class="upsell-price">${u.price === 0 ? "gratis" : CURRENCY(u.price)}</span>
         </div>
         <button class="upsell-add" data-upsell="${u.id}">Hinzufügen</button>
       </div>`
@@ -492,13 +492,18 @@
   function applyPhoneMask(input) {
     input.addEventListener("input", function () {
       let digits = input.value.replace(/\D/g, "");
-      if (input.value.trim().startsWith("+49") || digits.length > 9) digits = digits.slice(2);
-      digits = digits.slice(0, 9);
+      if (digits.startsWith("49")) digits = digits.slice(2);
+      else if (digits.startsWith("0")) digits = digits.slice(1);
+      digits = digits.slice(0, 11);
 
       let out = "+49";
-      if (digits.length > 0) out += " " + digits.slice(0, 3);
-      if (digits.length >= 4) out += " " + digits.slice(3, 6);
-      if (digits.length >= 7) out += " " + digits.slice(6, 9);
+      if (digits.length === 11) {
+        out += " " + digits.slice(0, 3) + " " + digits.slice(3, 7) + " " + digits.slice(7, 11);
+      } else if (digits.length > 0) {
+        out += " " + digits.slice(0, 2);
+        if (digits.length > 2) out += " " + digits.slice(2, 6);
+        if (digits.length > 6) out += " " + digits.slice(6, 10);
+      }
 
       input.value = digits.length === 0 ? "" : out;
     });
@@ -520,6 +525,13 @@
 
   function phoneDigits() {
     return dom.fPhone.value.replace(/\D/g, "");
+  }
+
+  function nationalPhoneDigits() {
+    let digits = phoneDigits();
+    if (digits.startsWith("49")) digits = digits.slice(2);
+    if (digits.startsWith("0")) digits = digits.slice(1);
+    return digits;
   }
 
   /* =========================================================
@@ -547,8 +559,9 @@
     }
 
     const phoneWrap = dom.fPhone.closest(".field");
-    if (phoneDigits().length !== 11) {
-      setError(phoneWrap, dom.errPhone, "Die Telefonnummer muss 11 Ziffern haben");
+    const nationalDigits = nationalPhoneDigits().length;
+    if (nationalDigits < 10 || nationalDigits > 11) {
+      setError(phoneWrap, dom.errPhone, "Bitte geben Sie eine gültige Telefonnummer mit 10 oder 11 Ziffern ein");
       ok = false;
     } else {
       setError(phoneWrap, dom.errPhone, "");

@@ -40,7 +40,7 @@
   let railFrame = 0;
 
   function pluralServices(count) {
-    return count === 1 ? 'service' : 'services';
+    return count === 1 ? 'Dienst' : 'Dienste';
   }
 
   function syncInputs() {
@@ -98,7 +98,7 @@
       ui.calcStatus.textContent =
         'Geschätzte Kosten: ' +
         estimate.priceLabel +
-        '. Repair time: ' +
+        '. Bearbeitungszeit: ' +
         estimate.term +
         (estimate.isDelivery ? '. Ich sende das Gerät per Versand.' : '.');
     }, prefersReducedMotion ? 0 : 320);
@@ -172,7 +172,7 @@
     }
     if (ui.calcPlaceText) {
       ui.calcPlaceText.textContent = estimate.isDelivery
-        ? Calc.DELIVERY_CARRIERS + '. Die Lieferung wird separat berechnet.'
+        ? Calc.DELIVERY_CARRIERS + '. Der Versand wird separat berechnet.'
         : Calc.ADDRESS;
     }
     if (ui.calcPlaceUse) {
@@ -185,7 +185,7 @@
         estimate.availableCount +
         ' ' +
         pluralServices(estimate.availableCount) +
-        ' available.';
+        ' verfügbar.';
     }
 
     resetVkHint();
@@ -525,6 +525,22 @@
     openVkTab(Calc.VK_URL + '?text=' + encodeURIComponent(text));
   }
 
+  function handleMailClick(event) {
+    const link = event.currentTarget;
+    const inCalculator = Boolean(link.closest('#calc'));
+    const text = inCalculator ? Calc.buildRequestText(state) : Calc.GENERIC_VK_TEXT;
+    const subject = inCalculator ? 'Reparaturanfrage Gamer Help' : 'Anfrage an Gamer Help';
+    link.href = 'mailto:' + Calc.EMAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(text);
+  }
+
+  function initMailButtons() {
+    $$('.js-mail-cta').forEach(function (link) {
+      link.addEventListener('click', handleMailClick);
+    });
+  }
+
   function initVkButtons() {
     $$('.js-vk-cta').forEach(function (link) {
       link.addEventListener('click', handleVkClick);
@@ -622,5 +638,6 @@
   initSchedule();
   initYear();
   initVkButtons();
+  initMailButtons();
   initScrollspy();
 })();

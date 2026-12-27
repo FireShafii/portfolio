@@ -57,6 +57,13 @@
   // ===== Certificate value switcher =====
   var certValue = document.getElementById('certValue');
   var certBtns = document.querySelectorAll('.cert__btn');
+  var certCta = document.getElementById('certCta');
+  var certMessage = 'Hallo! Ich würde gerne einen Geschenkgutschein über %s € reservieren.';
+
+  function updateCertificateCta(value) {
+    if (!certCta) return;
+    certCta.href = 'https://wa.me/493089416205?text=' + encodeURIComponent(certMessage.replace('%s', value));
+  }
 
   certBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -66,11 +73,15 @@
       btn.classList.add('is-active');
       var label = btn.getAttribute('data-label');
       certValue.textContent = label + ' €';
+      updateCertificateCta(label);
       certValue.classList.remove('is-bump');
       void certValue.offsetWidth;
       certValue.classList.add('is-bump');
     });
   });
+
+  var activeCert = document.querySelector('.cert__btn.is-active');
+  if (activeCert) updateCertificateCta(activeCert.getAttribute('data-label') || '50');
 
   // ===== Reveal blocks on scroll =====
   var revealEls = document.querySelectorAll(

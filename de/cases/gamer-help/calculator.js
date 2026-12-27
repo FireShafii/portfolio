@@ -11,11 +11,12 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
 
-  const PHONE = '+49 341 12345678';
-  const PHONE_HREF = 'tel:+4934112345678';
-  const VK_URL = 'https://wa.me/4934112345678';
-  const ADDRESS = 'Leipzig, Musterstraße 57, Eingang 4';
-  const TIME_ZONE = 'Europe/Leipzig';
+  const PHONE = '+49 341 6829 4510';
+  const PHONE_HREF = 'tel:+4934168294510';
+  const VK_URL = 'https://wa.me/4934168294510';
+  const EMAIL = 'hallo@gamer-help.de';
+  const ADDRESS = 'Leipzig, Grimmaische Straße 21, 04109 Leipzig';
+  const TIME_ZONE = 'Europe/Berlin';
 
   const DEVICES = [
     { id: 'ps5', label: 'PlayStation 5 / PS4', short: 'PS5 / PS4' },
@@ -28,8 +29,8 @@
   const SERVICES = [
     {
       id: 'drift',
-      label: 'Stick-Drift-Fix-/Hall-Effekt-Sensoren',
-      price: 20,
+      label: 'Stick-Austausch / Hall-Effekt-Sensoren',
+      price: 39,
       defaultDevice: 'gamepad',
       terms: {
         gamepad: 'ab 40 Min',
@@ -52,7 +53,7 @@
     {
       id: 'port',
       label: 'Reparatur des HDMI-/Typ-C-Ladeanschlusses',
-      price: 35,
+      price: 79,
       defaultDevice: 'ps5',
       terms: {
         ps5: 'am selben Tag',
@@ -65,7 +66,7 @@
     {
       id: 'screen',
       label: 'Bildschirm-/Tasten-/Batteriereparatur',
-      price: 30,
+      price: 49,
       defaultDevice: 'switch',
       terms: {
         switch: 'am selben Tag',
@@ -76,7 +77,7 @@
     {
       id: 'firmware',
       label: 'Firmware-/Chip-Installation',
-      price: 35,
+      price: 49,
       defaultDevice: 'ps5',
       terms: {
         ps5: 'am selben Tag',
@@ -101,8 +102,8 @@
   ];
 
   const DELIVERY = [
-    { id: 'local', label: 'Ich bringe es zum Servicecenter in Leipzig' },
-    { id: 'delivery', label: 'Ich versende es aus einer anderen Stadt' }
+    { id: 'local', label: 'Ich bringe das Gerät zum Servicecenter in Leipzig' },
+    { id: 'delivery', label: 'Ich sende das Gerät per Versand ein' }
   ];
 
   const DELIVERY_CARRIERS = 'DHL Packstation · DPD · Hermes';
@@ -136,13 +137,13 @@
   ];
 
   const DAY_NAMES = [
-    'Sunday',
-    'Monday',
-    'Tuesday',
-    'Wednesday',
-    'Thursday',
-    'Friday',
-    'Saturday'
+    'Sonntag',
+    'Montag',
+    'Dienstag',
+    'Mittwoch',
+    'Donnerstag',
+    'Freitag',
+    'Samstag'
   ];
 
   const GENERIC_VK_TEXT =
@@ -224,14 +225,14 @@
       isFree: isFree,
       price: service.price,
       priceValue: formatNumber(service.price),
-      pricePrefix: isFree ? '' : 'from',
+      pricePrefix: isFree ? '' : 'ab',
       priceLabel: isFree ? '0 €' : 'ab ' + formatNumber(service.price) + ' €',
       term: term,
       termNote: isDelivery
-        ? 'Die Lieferzeit ist nicht inbegriffen – die Reparatur beginnt, sobald das Gerät eintrifft.'
-        : 'Wir bestätigen den Turnaround nach der Diagnose.',
+        ? 'Die Versandzeit ist nicht inbegriffen – die Reparatur beginnt, sobald das Gerät eintrifft.'
+        : 'Die genaue Bearbeitungszeit bestätigen wir nach der Diagnose.',
       deliveryNote: isDelivery
-        ? DELIVERY_CARRIERS + '. Die Lieferung wird separat berechnet.'
+        ? DELIVERY_CARRIERS + '. Der Versand wird separat berechnet.'
         : ADDRESS,
       availableCount: getAvailableServices(device.id).length
     };
@@ -240,25 +241,25 @@
   function buildRequestText(state) {
     const estimate = getEstimate(state);
     const lines = [
-      'Hallo! Ich möchte eine Reparatur bei Gamer Help buchen.',
-      'Device: ' + estimate.device.label,
-      'Issue: ' + estimate.service.label,
+      'Hallo! Ich möchte eine Reparatur bei Gamer Help anfragen.',
+      'Gerät: ' + estimate.device.label,
+      'Anliegen: ' + estimate.service.label,
       'Geschätzte Kosten: ' + estimate.priceLabel,
-      'Reparaturzeit: ' + estimate.term
+      'Bearbeitungszeit: ' + estimate.term
     ];
 
     if (estimate.isDelivery) {
       lines.push('Übergabe: Versand aus einer anderen Stadt (' + DELIVERY_CARRIERS + ')');
-      lines.push('Könnten Sie uns bitte die Bedingungen und die Versandadresse mitteilen?');
+      lines.push('Könnten Sie mir bitte die Bedingungen und die Versandadresse mitteilen?');
     } else {
-      lines.push('Übergabe: Ich bringe es zum Servicecenter — ' + ADDRESS);
-      lines.push('Könnten Sie mir bitte sagen, wann ich reinkommen kann?');
+      lines.push('Übergabe: Ich bringe das Gerät zum Servicecenter — ' + ADDRESS);
+      lines.push('Könnten Sie mir bitte sagen, wann ich vorbeikommen kann?');
     }
 
     return lines.join('\n');
   }
 
-  function getEkaterinburgParts(now) {
+  function getLeipzigParts(now) {
     const date = now instanceof Date ? now : new Date(now || Date.now());
     const formatter = new Intl.DateTimeFormat('en-GB', {
       timeZone: TIME_ZONE,
@@ -283,11 +284,11 @@
   }
 
   function getTodayDayIndex(now) {
-    return getEkaterinburgParts(now).day;
+    return getLeipzigParts(now).day;
   }
 
   function getOpenState(now) {
-    const parts = getEkaterinburgParts(now);
+    const parts = getLeipzigParts(now);
     const today = SCHEDULE.find(function (day) {
       return day.days.indexOf(parts.day) !== -1;
     });
@@ -314,10 +315,10 @@
         return day.days.indexOf(nextDay) !== -1;
       });
       if (schedule) {
-        const when = offset === 1 ? 'tomorrow' : 'on ' + DAY_NAMES[nextDay];
+        const when = offset === 1 ? 'morgen' : 'am ' + DAY_NAMES[nextDay];
         return {
           isOpen: false,
-          text: 'Jetzt geschlossen · öffnet ' + when + ' at ' + schedule.open,
+          text: 'Jetzt geschlossen · öffnet ' + when + ' um ' + schedule.open,
           day: parts.day
         };
       }
@@ -334,6 +335,7 @@
     PHONE: PHONE,
     PHONE_HREF: PHONE_HREF,
     VK_URL: VK_URL,
+    EMAIL: EMAIL,
     ADDRESS: ADDRESS,
     TIME_ZONE: TIME_ZONE,
     DEVICES: DEVICES,
@@ -352,7 +354,7 @@
     formatNumber: formatNumber,
     getEstimate: getEstimate,
     buildRequestText: buildRequestText,
-    getEkaterinburgParts: getEkaterinburgParts,
+    getLeipzigParts: getLeipzigParts,
     getTodayDayIndex: getTodayDayIndex,
     getOpenState: getOpenState
   };

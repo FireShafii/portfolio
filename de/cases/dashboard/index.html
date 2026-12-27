@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Täglicher Vertriebsplan</title>
+<title>Vertriebsleiter-Dashboard – Tagesplan</title>
 <style>
   :root {
     --bg: #0d1117;
@@ -283,13 +283,13 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>📊 Täglicher Vertriebsplan</h1>
+    <h1>Vertriebsleiter-Dashboard</h1>
     <div class="date" id="dateLabel"></div>
   </header>
 
   <!-- Aktivitätseingaben -->
   <section class="card">
-    <h2>Aktivitätseingaben</h2>
+    <h2>Aktivitäten erfassen</h2>
     <div class="grid">
       <div class="field">
         <label for="calls">Anrufe</label>
@@ -321,12 +321,22 @@
           </div>
         </div>
       </div>
+      <div class="field">
+        <label for="revenue">Umsatz (€)</label>
+        <div class="input-row">
+          <input type="number" id="revenue" min="0" step="1" value="0">
+          <div class="stepper">
+            <button data-target="revenue" data-delta="100" title="Erhöhen">+</button>
+            <button data-target="revenue" data-delta="-100" title="Verringern">−</button>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Schlüsselkennzahlen -->
   <section class="card">
-    <h2>Metriken</h2>
+    <h2>Kennzahlen</h2>
     <div class="kpi">
       <div class="kpi-box">
         <div class="value blue" id="convCalls">0%</div>
@@ -338,7 +348,11 @@
       </div>
       <div class="kpi-box">
         <div class="value" id="overallScore">0%</div>
-        <div class="label">Gesamtkonvertierung</div>
+        <div class="label">Gesamtkonversionsrate</div>
+      </div>
+      <div class="kpi-box">
+        <div class="value green" id="revenueKpi">0 €</div>
+        <div class="label">Umsatz heute</div>
       </div>
     </div>
   </section>
@@ -376,7 +390,7 @@
   </div>
 
   <footer>
-    <p>Die Daten werden automatisch im localStorage gespeichert.</p>
+    <p>Die Daten werden automatisch lokal im Browser gespeichert.</p>
   </footer>
 </div>
 
@@ -390,9 +404,11 @@
     calls: document.getElementById("calls"),
     meetings: document.getElementById("meetings"),
     deals: document.getElementById("deals"),
+    revenue: document.getElementById("revenue"),
     convCalls: document.getElementById("convCalls"),
     convMeetings: document.getElementById("convMeetings"),
     overallScore: document.getElementById("overallScore"),
+    revenueKpi: document.getElementById("revenueKpi"),
     progressText: document.getElementById("progressText"),
     progressPct: document.getElementById("progressPct"),
     barFill: document.getElementById("barFill"),
@@ -428,6 +444,7 @@
       calls: int(el.calls.value),
       meetings: int(el.meetings.value),
       deals: int(el.deals.value),
+      revenue: int(el.revenue.value),
       goal: int(el.goalInput.value)
     };
     try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) { /* ignore */ }
@@ -453,10 +470,15 @@
     return (rounded % 1 === 0 ? rounded.toFixed(0) : rounded.toFixed(1)) + "%";
   }
 
+  function formatEuro(n) {
+    return new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+  }
+
   function render() {
     var calls = int(el.calls.value);
     var meetings = int(el.meetings.value);
     var deals = int(el.deals.value);
+    var revenue = int(el.revenue.value);
     var goal = Math.max(1, int(el.goalInput.value));
 
     // Conversions
@@ -467,6 +489,7 @@
     el.convMeetings.textContent = formatPct(convMeetings);
     el.convCalls.textContent = formatPct(convCalls);
     el.overallScore.textContent = formatPct(overall);
+    el.revenueKpi.textContent = formatEuro(revenue);
 
     // Plan progress (by closed deals)
     var progress = pct(deals, goal);
@@ -476,8 +499,8 @@
 
     var remaining = Math.max(0, goal - deals);
     el.remainingLabel.textContent = remaining > 0
-      ? "Zum Schließen übrig: " + remaining
-      : "Ziel erreicht 🎉";
+      ? "Bis zum Tagesziel fehlen: " + remaining
+      : "Tagesziel erreicht.";
 
     el.barFill.style.width = progress + "%";
     el.barFill.classList.remove("good", "warn", "bad");
@@ -514,6 +537,7 @@
       el.calls.value = int(state.calls);
       el.meetings.value = int(state.meetings);
       el.deals.value = int(state.deals);
+      el.revenue.value = int(state.revenue);
       if (state.goal) el.goalInput.value = int(state.goal);
     }
     render();
@@ -525,6 +549,11 @@
       clampInput(input);
       render();
     });
+  });
+
+  el.revenue.addEventListener("input", function () {
+    clampInput(el.revenue);
+    render();
   });
 
   document.querySelectorAll(".stepper button").forEach(function (btn) {
@@ -551,6 +580,7 @@
     el.calls.value = 0;
     el.meetings.value = 0;
     el.deals.value = 0;
+    el.revenue.value = 0;
     render();
   });
 

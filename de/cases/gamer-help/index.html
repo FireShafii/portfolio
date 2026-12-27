@@ -11,7 +11,7 @@
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Gamer Help">
   <meta property="og:title" content="Gamer Help – zurück im Spiel. Konsolen- und Controller-Reparatur in Leipzig">
-  <meta property="og:description" content="Kostenlose Diagnose, Reparaturen am selben Tag und eine Verarbeitungsgarantie. PlayStation, Xbox, Nintendo Switch, Steam Deck und Controller. Wir akzeptieren Geräte aus anderen Städten.">
+  <meta property="og:description" content="Kostenlose Diagnose, Reparaturen am selben Tag und eine Garantie auf die Reparatur. PlayStation, Xbox, Nintendo Switch, Steam Deck und Controller. Wir akzeptieren Geräte aus anderen Städten.">
   <meta property="og:image" content="assets/og-cover.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,13 +29,14 @@
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "name": "Gamer Help",
-  "description": "Servicecenter für die Reparatur von Spielekonsolen und Controllern: PlayStation, Xbox, Nintendo Switch, Steam Deck. Kostenlose Diagnose, Verarbeitungsgarantie und Geräte, die aus anderen Städten akzeptiert werden.",
+  "description": "Servicecenter für die Reparatur von Spielekonsolen und Controllern: PlayStation, Xbox, Nintendo Switch, Steam Deck. Kostenlose Diagnose, Garantie auf die Reparatur und Reparaturen für Geräte aus anderen Städten.",
   "image": "assets/og-cover.jpg",
   "logo": "assets/favicon.svg",
-  "telephone": "+49 341 12345678",
+  "telephone": "+49 341 6829 4510",
+  "email": "hallo@gamer-help.de",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Musterstraße 57, Eingang 4",
+    "streetAddress": "Grimmaische Straße 21, 04109 Leipzig",
     "addressLocality": "Leipzig",
     "addressRegion": "Sachsen",
     "postalCode": "04109",
@@ -74,8 +75,7 @@
     "Deutschland"
   ],
   "sameAs": [
-    "https://wa.me/4934112345678",
-    "https://www.messenger.com/new"
+    "https://wa.me/4934168294510"
   ]
 }
 </script>
@@ -98,6 +98,7 @@
     <symbol id="i-copy" viewbox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></symbol>
     <symbol id="i-close" viewbox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"></path></symbol>
     <symbol id="i-shield" viewbox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M9 12l2 2 4-4"></path></symbol>
+    <symbol id="i-mail" viewbox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></symbol>
   </svg>
 
   <header class="site-header">
@@ -122,7 +123,7 @@
       </nav>
 
       <div class="header__actions">
-        <a class="header__phone" href="tel:+4934112345678">+49 341 12345678</a>
+        <a class="header__phone" href="tel:+4934168294510">+49 341 6829 4510</a>
         <a class="btn btn--primary btn--sm header__cta" href="#calc" data-preset-device="ps5" data-preset-service="diagnostics">Kostenlose Diagnose</a>
       </div>
     </div>
@@ -145,16 +146,16 @@
 
           <h1 class="hero__title" id="hero-title"><span class="sr-only">Reparatur von Spielekonsolen und Controllern in Leipzig — </span>Zurück <span class="hero__hl">im Spiel<span class="hero__dot">.</span></span></h1>
 
-          <p class="hero__lead">Wir reparieren PlayStation, Xbox, Nintendo Switch, Steam Deck und Controller. Kostenlose Diagnose, Reparaturen am selben Tag und eine Verarbeitungsgarantie.</p>
+          <p class="hero__lead">Wir reparieren PlayStation, Xbox, Nintendo Switch, Steam Deck und Controller. Kostenlose Diagnose, Reparaturen am selben Tag und eine Garantie auf die Reparatur.</p>
 
           <div class="hero__actions">
             <a class="btn btn--primary" href="#calc">Holen Sie sich einen Kostenvoranschlag für die Reparatur ein <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></a>
-            <a class="btn btn--ghost" href="tel:+4934112345678"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Rufen Sie den Techniker</a>
+            <a class="btn btn--ghost" href="tel:+4934168294510"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Rufen Sie den Techniker</a>
           </div>
 
           <ul class="hero__facts" aria-label="Service-Highlights">
             <li>Kostenlose Diagnose</li>
-            <li>Musterstraße 57</li>
+            <li>Grimmaische Straße 21</li>
             <li>Wir akzeptieren Geräte aus anderen Städten</li>
           </ul>
 
@@ -192,7 +193,7 @@
                   </label>
                   <label class="device-chip">
                     <input class="sr-only" type="radio" name="device" value="gamepad" id="device-gamepad">
-                    <span class="device-chip__body"><span class="device-chip__name">Regler</span><span class="device-chip__sub">DualSense / Xbox / Joy-Con</span></span>
+                    <span class="device-chip__body"><span class="device-chip__name">Controller</span><span class="device-chip__sub">DualSense / Xbox / Joy-Con</span></span>
                   </label>
                 </div>
               </fieldset>
@@ -203,8 +204,8 @@
                   <label class="fault-option" data-service="drift" hidden>
                     <input class="sr-only" type="radio" name="fault" value="drift" id="fault-drift">
                     <span class="fault-option__dot" aria-hidden="true"></span>
-                    <span class="fault-option__name">Stick-Drift-Fix-/Hall-Effekt-Sensoren</span>
-                    <span class="fault-option__price">ab 20 €</span>
+                    <span class="fault-option__name">Stick-Austausch / Hall-Effekt-Sensoren</span>
+                    <span class="fault-option__price">ab 39 €</span>
                   </label>
                   <label class="fault-option" data-service="cleaning">
                     <input class="sr-only" type="radio" name="fault" value="cleaning" id="fault-cleaning" checked>
@@ -216,19 +217,19 @@
                     <input class="sr-only" type="radio" name="fault" value="port" id="fault-port">
                     <span class="fault-option__dot" aria-hidden="true"></span>
                     <span class="fault-option__name">Reparatur des HDMI-/Typ-C-Ladeanschlusses</span>
-                    <span class="fault-option__price">ab 35 €</span>
+                    <span class="fault-option__price">ab 79 €</span>
                   </label>
                   <label class="fault-option" data-service="screen" hidden>
                     <input class="sr-only" type="radio" name="fault" value="screen" id="fault-screen">
                     <span class="fault-option__dot" aria-hidden="true"></span>
                     <span class="fault-option__name">Bildschirm-/Tasten-/Batteriereparatur</span>
-                    <span class="fault-option__price">ab 30 €</span>
+                    <span class="fault-option__price">ab 49 €</span>
                   </label>
                   <label class="fault-option" data-service="firmware">
                     <input class="sr-only" type="radio" name="fault" value="firmware" id="fault-firmware">
                     <span class="fault-option__dot" aria-hidden="true"></span>
                     <span class="fault-option__name">Firmware-/Chip-Installation</span>
-                    <span class="fault-option__price">ab 35 €</span>
+                    <span class="fault-option__price">ab 49 €</span>
                   </label>
                   <label class="fault-option" data-service="diagnostics">
                     <input class="sr-only" type="radio" name="fault" value="diagnostics" id="fault-diagnostics">
@@ -241,20 +242,20 @@
               </fieldset>
 
               <fieldset class="calc-group">
-                <legend>03 / Wie Sie es übergeben</legend>
+                <legend>03 / Wie möchten Sie das Gerät abgeben?</legend>
                 <div class="delivery-options">
                   <label class="delivery-option">
                     <input class="sr-only" type="radio" name="delivery" value="local" id="delivery-local" checked>
-                    <span class="delivery-option__body">Ich bringe es zum Servicecenter in Leipzig</span>
+                    <span class="delivery-option__body">Ich bringe das Gerät zum Servicecenter in Leipzig</span>
                   </label>
                   <label class="delivery-option">
                     <input class="sr-only" type="radio" name="delivery" value="delivery" id="delivery-delivery">
-                    <span class="delivery-option__body">Ich versende es aus einer anderen Stadt</span>
+                    <span class="delivery-option__body">Ich sende das Gerät per Versand ein</span>
                   </label>
                 </div>
                 <p class="calc-place">
                   <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
-                  <span id="calcPlaceText">Musterstraße 57, Eingang 4, Leipzig</span>
+                  <span id="calcPlaceText">Grimmaische Straße 21, 04109 Leipzig</span>
                 </p>
               </fieldset>
 
@@ -262,22 +263,26 @@
                 <div class="calc-result__row">
                   <div class="calc-result__price-block">
                     <p class="calc-result__kicker">Geschätzte Kosten</p>
-                    <p class="calc-result__price"><span class="sr-only" id="priceSr">Geschätzte Kosten: ab 25 €.</span><span class="calc-result__price-visual" aria-hidden="true"><span class="calc-result__prefix" id="pricePrefix">aus</span> <span class="calc-result__rub">€</span><span id="priceValue">25</span></span></p>
+                    <p class="calc-result__price"><span class="sr-only" id="priceSr">Geschätzte Kosten: ab 25 €.</span><span class="calc-result__price-visual" aria-hidden="true"><span class="calc-result__prefix" id="pricePrefix">ab</span> <span class="calc-result__rub">€</span><span id="priceValue">25</span></span></p>
                     <p class="calc-result__note" id="priceNote">Den genauen Preis bestätigt Ihnen der Techniker nach einer kostenlosen Diagnose.</p>
                   </div>
                   <div class="calc-result__term-block">
                     <p class="calc-result__kicker">Reparaturzeit</p>
                     <p class="calc-result__term" id="termValue">am selben Tag</p>
-                    <p class="calc-result__note" id="termNote">Wir bestätigen den Turnaround nach der Diagnose.</p>
+                    <p class="calc-result__note" id="termNote">Die genaue Bearbeitungszeit bestätigen wir nach der Diagnose.</p>
                   </div>
                 </div>
 
                 <div class="calc-result__actions">
-                  <a class="btn btn--primary js-vk-cta" id="vkRequest" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">
+                  <a class="btn btn--primary js-vk-cta" id="vkRequest" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">
                     <span>Anfrage per WhatsApp senden</span>
                     <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
                   </a>
-                  <a class="btn btn--ghost" href="tel:+4934112345678">
+                  <a class="btn btn--ghost js-mail-cta" id="mailRequest" href="mailto:hallo@gamer-help.de">
+                    <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+                    <span>Anfrage per E-Mail senden</span>
+                  </a>
+                  <a class="btn btn--ghost" href="tel:+4934168294510">
                     <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
                     <span>Rufen Sie den Techniker</span>
                   </a>
@@ -291,7 +296,7 @@
               </div>
 
               <noscript>
-                <p class="calc__noscript">Für die Schätzung ist JavaScript erforderlich. Aktuelle Preise und Leistungen finden Sie unter <a href="#services">Leistungen &amp; Preise</a>, oder rufen Sie an <a href="tel:+4934112345678">+49 341 12345678</a> buchen.</p>
+                <p class="calc__noscript">Für die Schätzung ist JavaScript erforderlich. Aktuelle Preise und Leistungen finden Sie unter <a href="#services">Leistungen &amp; Preise</a>, oder rufen Sie an <a href="tel:+4934168294510">+49 341 6829 4510</a> buchen.</p>
               </noscript>
             </div>
           </section>
@@ -353,12 +358,12 @@
             <li class="price-row">
               <span class="price-row__num">01</span>
               <div class="price-row__main">
-                <h3 class="price-row__title">Austausch des Stick-Drift-/Hall-Effekt-Sensors</h3>
+                <h3 class="price-row__title">Austausch des Stick-Austausch / Hall-Effekt-Sensoren</h3>
                 <p class="price-row__desc">Wir beseitigen die Stick-Drift und installieren für DualSense-, Xbox- und Joy-Con-Controller Hall-Effekt-Sensoren.</p>
                 <p class="price-row__meta">Controller – ab 40 Min. · Joy-Con und Steam Deck – ab 1 Stunde</p>
               </div>
               <div class="price-row__side">
-                <p class="price-row__price"><span>aus</span> 20 €</p>
+                <p class="price-row__price"><span>ab</span> 39 €</p>
                 <button class="price-row__cta" type="button" data-preset-device="gamepad" data-preset-service="drift" aria-label="Fügen Sie dem Rechner die Stick-Drift-Korrektur hinzu">Zum Rechner hinzufügen <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
               </div>
             </li>
@@ -370,7 +375,7 @@
                 <p class="price-row__meta">PS5, PS4, Xbox, Switch, Steam Deck · am selben Tag</p>
               </div>
               <div class="price-row__side">
-                <p class="price-row__price"><span>aus</span> 25 €</p>
+                <p class="price-row__price"><span>ab</span> 25 €</p>
                 <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="cleaning" aria-label="Fügen Sie Reinigungs- und Wärmeleitpaste zum Rechner hinzu">Zum Rechner hinzufügen <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
               </div>
             </li>
@@ -382,7 +387,7 @@
                 <p class="price-row__meta">Konsolen und Controller · am selben Tag</p>
               </div>
               <div class="price-row__side">
-                <p class="price-row__price"><span>aus</span> 35 €</p>
+                <p class="price-row__price"><span>ab</span> 79 €</p>
                 <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="port" aria-label="Fügen Sie dem Rechner HDMI-/Typ-C-Reparatur hinzu">Zum Rechner hinzufügen <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
               </div>
             </li>
@@ -394,7 +399,7 @@
                 <p class="price-row__meta">Switch, Steam Deck, Controller · am selben Tag</p>
               </div>
               <div class="price-row__side">
-                <p class="price-row__price"><span>aus</span> 30 €</p>
+                <p class="price-row__price"><span>ab</span> 49 €</p>
                 <button class="price-row__cta" type="button" data-preset-device="switch" data-preset-service="screen" aria-label="Fügen Sie dem Rechner Bildschirm, Tasten oder Batterie hinzu">Zum Rechner hinzufügen <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
               </div>
             </li>
@@ -406,7 +411,7 @@
                 <p class="price-row__meta">PS5, PS4, Xbox, Switch, Steam Deck · am selben Tag</p>
               </div>
               <div class="price-row__side">
-                <p class="price-row__price"><span>aus</span> 35 €</p>
+                <p class="price-row__price"><span>ab</span> 49 €</p>
                 <button class="price-row__cta" type="button" data-preset-device="ps5" data-preset-service="firmware" aria-label="Fügen Sie dem Rechner eine Firmware-/Chipinstallation hinzu">Zum Rechner hinzufügen <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
               </div>
             </li>
@@ -571,14 +576,14 @@
             <span class="step__num" aria-hidden="true">03</span>
             <p class="step__meta">Garantie auf Verarbeitung</p>
             <h3 class="step__title">Prüfung &amp; Übergabe</h3>
-            <p class="step__text">Wir testen das Gerät und erfassen die Verarbeitungsgarantie im Serviceauftrag. Für andere Städte versenden wir mit dem Spediteur Ihrer Wahl – DHL-Packstation, DPD oder Hermes.</p>
+            <p class="step__text">Wir testen das Gerät und halten die Garantie im Serviceauftrag fest. Für andere Städte versenden wir mit dem Versanddienstleister Ihrer Wahl – DHL Packstation, DPD oder Hermes.</p>
           </li>
         </ol>
 
         <div class="process__note">
           <svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg>
           <p><strong>Aus einer anderen Stadt?</strong> Wir akzeptieren Konsolen aus ganz Deutschland. Schreiben Sie uns eine Nachricht oder rufen Sie uns an – wir erklären Ihnen, wie Sie es verpacken und wohin Sie es senden.</p>
-          <a class="text-link js-vk-cta" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">Besprechen Sie den Versand <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          <a class="text-link js-vk-cta" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">Besprechen Sie den Versand <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
         </div>
       </div>
     </section>
@@ -595,7 +600,7 @@
             <h2 class="section-title" id="contacts-title">Ihre Konsole ist in sicheren Händen<span class="accent-dot">.</span></h2>
           </div>
           <div class="section-head__aside">
-            <p class="section-lead">Kommen Sie in unser Servicecenter in der Musterstraße oder schicken Sie Ihr Gerät per Lieferung ein. Der Techniker wird Ihnen sagen, was als nächstes zu tun ist.</p>
+            <p class="section-lead">Kommen Sie in unser Servicecenter in der Grimmaischen Straße oder senden Sie Ihr Gerät per Versand ein. Der Techniker sagt Ihnen, wie es weitergeht.</p>
           </div>
         </header>
 
@@ -604,7 +609,7 @@
             <div class="guarantee">
               <div class="guarantee__head">
                 <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
-                <h3>Verarbeitungsgarantie – im Serviceauftrag erfasst</h3>
+                <h3>Garantie auf die Reparatur – im Serviceauftrag festgehalten</h3>
               </div>
               <p>Die Garantiebedingungen erfassen wir vor Beginn der Reparatur im Serviceauftrag. Der Preis wird vorab vereinbart und wir testen das Gerät nach dem Zusammenbau.</p>
               <ul class="check-list">
@@ -617,10 +622,10 @@
             <dl class="contact-list">
               <div class="contact-list__row">
                 <dt>Adresse</dt>
-                <dd>Musterstraße 57, Eingang 4, Leipzig</dd>
+                <dd>Grimmaische Straße 21, 04109 Leipzig</dd>
               </div>
               <div class="contact-list__row">
-                <dt>Std</dt>
+                <dt>Zeiten</dt>
                 <dd>
                   <p class="open-status" id="openStatus" hidden></p>
                   <ul class="schedule" aria-label="Öffnungszeiten">
@@ -639,38 +644,43 @@
               </div>
               <div class="contact-list__row">
                 <dt>Telefon</dt>
-                <dd><a class="contact-list__phone" href="tel:+4934112345678">+49 341 12345678</a></dd>
+                <dd><a class="contact-list__phone" href="tel:+4934168294510">+49 341 6829 4510</a></dd>
               </div>
               <div class="contact-list__row">
                 <dt>WhatsApp</dt>
-                <dd><a class="contact-list__link js-vk-cta" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd>
+                <dd><a class="contact-list__link js-vk-cta" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd>
+              </div>
+              <div class="contact-list__row">
+                <dt>E-Mail</dt>
+                <dd><a class="contact-list__link js-mail-cta" href="mailto:hallo@gamer-help.de">hallo@gamer-help.de <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></dd>
               </div>
             </dl>
 
             <div class="contacts__actions">
-              <a class="btn btn--primary" href="tel:+4934112345678"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Rufen Sie den Techniker</a>
-              <a class="btn btn--ghost js-vk-cta" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">Schreiben Sie uns eine Nachricht auf WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              <a class="btn btn--primary" href="tel:+4934168294510"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Rufen Sie den Techniker</a>
+              <a class="btn btn--ghost js-vk-cta" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">Schreiben Sie uns eine Nachricht auf WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+              <a class="btn btn--ghost js-mail-cta" href="mailto:hallo@gamer-help.de">Anfrage per E-Mail senden <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
             </div>
           </div>
 
           <div class="contacts__map">
             <figure class="map">
               <div class="map__canvas">
-                <img src="assets/img/map.webp" width="650" height="400" loading="lazy" alt="Karte von Leipzig mit Gamer Help in der Musterstraße 57/2, in der Nähe der U-Bahn-Station Hauptbahnhof">
+                <img src="assets/img/map.webp" width="650" height="400" loading="lazy" alt="Karte von Leipzig mit Gamer Help in der Grimmaischen Straße 21, in der Nähe des Marktplatzes">
                 <span class="map__pin" aria-hidden="true">
                   <span class="map__pin-dot"></span>
-                  <span class="map__pin-label">Gamer Help · Musterstraße 57</span>
+                  <span class="map__pin-label">Gamer Help · Grimmaische Straße 21</span>
                 </span>
               </div>
               <figcaption class="map__caption">
-                <span class="map__address">Musterstraße 57, Eingang 4</span>
+                <span class="map__address">Grimmaische Straße 21, 04109 Leipzig</span>
                 <span class="map__links">
-                  <a href="https://www.google.com/maps?q=Leipzig%2C%20Musterstra%C3%9Fe%2057" target="_blank" rel="noopener noreferrer">Wegbeschreibung <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+                  <a href="https://www.google.com/maps?q=Leipzig%2C%20Grimmaische%20Stra%C3%9Fe%2021" target="_blank" rel="noopener noreferrer">Wegbeschreibung <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
                   <span class="map__credit">© Google Maps</span>
                 </span>
               </figcaption>
             </figure>
-            <p class="map-note"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> Neben der U-Bahnstation Hauptbahnhof. Eingang: Büro 4.</p>
+            <p class="map-note"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg> In der Leipziger Innenstadt, wenige Minuten vom Markt entfernt.</p>
           </div>
         </div>
       </div>
@@ -700,7 +710,7 @@
             </details>
             <details class="faq-item">
               <summary>Wie lange dauert die Reparatur?</summary>
-              <div class="faq-item__body"><p>Gängige Aufgaben werden noch am selben Tag erledigt: zum Beispiel Reinigung, Port-Austausch oder Firmware-Updates. Der Techniker bestätigt nach der Diagnose den genauen Turnaround – dieser hängt vom Fehler und der Teileverfügbarkeit ab. Der Rechner gibt eine Schätzung für Ihre Situation.</p></div>
+              <div class="faq-item__body"><p>Gängige Aufgaben werden noch am selben Tag erledigt: zum Beispiel Reinigung, Port-Austausch oder Firmware-Updates. Der Techniker bestätigt nach der Diagnose die genaue Bearbeitungszeit – sie hängt vom Fehler und der Teileverfügbarkeit ab. Der Rechner gibt eine Schätzung für Ihre Situation.</p></div>
             </details>
             <details class="faq-item">
               <summary>Kann ich eine Konsole aus einer anderen Stadt schicken?</summary>
@@ -712,11 +722,11 @@
             </details>
             <details class="faq-item">
               <summary>Reparieren Sie Controller?</summary>
-              <div class="faq-item__body"><p>Ja: DualSense, Xbox-Controller und Joy-Con. Wir beheben Stick-Drift, tauschen Tasten und Batterien aus und reparieren Typ-C-Ladeanschlüsse. Installation eines Hall-Effekt-Sensors – ab 20 €.</p></div>
+              <div class="faq-item__body"><p>Ja: DualSense, Xbox-Controller und Joy-Con. Wir beheben Stick-Drift, tauschen Tasten und Batterien aus und reparieren Typ-C-Ladeanschlüsse. Installation eines Hall-Effekt-Sensors – ab 39 €.</p></div>
             </details>
             <details class="faq-item">
               <summary>Wie buche ich eine Reparatur?</summary>
-              <div class="faq-item__body"><p>Anruf <a href="tel:+4934112345678">+49 341 12345678</a> oder schreiben Sie uns eine WhatsApp-Nachricht. Sie können das Servicecenter in der Musterstraße 57, Eingang 4 besuchen oder Ihr Gerät per Lieferung einsenden.</p></div>
+              <div class="faq-item__body"><p>Anruf <a href="tel:+4934168294510">+49 341 6829 4510</a> oder schreiben Sie uns eine WhatsApp-Nachricht. Sie können das Servicecenter in der Grimmaischen Straße 21 besuchen oder Ihr Gerät per Versand einsenden.</p></div>
             </details>
           </div>
         </div>
@@ -739,7 +749,7 @@
           </span>
         </a>
         <p class="footer__lead">Reparatur von Spielekonsolen und Controllern. Diagnose – 0 €, Reparaturen – am selben Tag.</p>
-        <a class="footer__phone" href="tel:+4934112345678">+49 341 12345678</a>
+        <a class="footer__phone" href="tel:+4934168294510">+49 341 6829 4510</a>
       </div>
 
       <nav class="footer__nav" aria-label="Fußzeilennavigation">
@@ -753,9 +763,9 @@
 
       <div class="footer__contacts">
         <p class="footer__label">Service</p>
-        <p>Leipzig,<br>Musterstraße 57, Eingang 4</p>
+        <p>Leipzig,<br>Grimmaische Straße 21, 04109 Leipzig</p>
         <p>Mo–Fr 10:00–20:00 Uhr<br>Sa–So 10:00–18:00 Uhr</p>
-        <a class="footer__vk js-vk-cta" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="footer__vk js-vk-cta" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       </div>
     </div>
 
@@ -766,8 +776,8 @@
   </footer>
 
   <div class="mobile-bar" role="complementary" aria-label="Schneller Kontakt">
-    <a class="btn btn--ghost" href="tel:+4934112345678"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Anruf</a>
-    <a class="btn btn--primary js-vk-cta" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">Schreiben Sie uns eine Nachricht auf WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    <a class="btn btn--ghost" href="tel:+4934168294510"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg> Anruf</a>
+    <a class="btn btn--primary js-vk-cta" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">Schreiben Sie uns eine Nachricht auf WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
@@ -787,7 +797,7 @@
       <p class="copy-dialog__status" id="copyDialogStatus" role="status" aria-live="polite"></p>
       <div class="copy-dialog__actions">
         <button class="btn btn--primary" type="button" id="copyDialogCopy"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg> Kopie</button>
-        <a class="btn btn--ghost" id="copyDialogVk" href="https://wa.me/4934112345678" target="_blank" rel="noopener noreferrer">Öffnen Sie WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        <a class="btn btn--ghost" id="copyDialogVk" href="https://wa.me/4934168294510" target="_blank" rel="noopener noreferrer">Öffnen Sie WhatsApp <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       </div>
     </div>
   </dialog>
